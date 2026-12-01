@@ -68,6 +68,7 @@ export default function SponsorProductsTable({
                 </td>
 
                 <td>{product.price_locale}</td>
+                <td>{product.user_discount?.value ?? <TableEmptyValue />}</td>
 
                 {product?.price_type === 'informational' ? (
                     <td>

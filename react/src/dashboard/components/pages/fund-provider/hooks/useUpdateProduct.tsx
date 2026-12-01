@@ -153,7 +153,7 @@ export default function useUpdateProduct() {
     );
 
     const isProductConfigurable = useCallback((fund: Fund) => {
-        return fund?.show_subsidies || fund?.show_qr_limits || fund?.show_requester_limits;
+        return fund?.show_subsidies || fund?.show_qr_limits || fund?.show_requester_limits || fund?.show_payment_source;
     }, []);
 
     const editProduct = useCallback(

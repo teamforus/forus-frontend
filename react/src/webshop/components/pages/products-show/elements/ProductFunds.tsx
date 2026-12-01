@@ -97,6 +97,25 @@ export default function ProductFunds({
                                     </Fragment>
                                 )}
 
+                                {((fund.payment_source === 'voucher' && fund.user_price.type !== 'informational') ||
+                                    fund.external_payment_required) && (
+                                    <Fragment>
+                                        <div className="product-funds-item-details-prop">
+                                            <em
+                                                className={classNames(
+                                                    'mdi',
+                                                    fund.payment_source === 'external'
+                                                        ? 'mdi-cash-multiple'
+                                                        : 'mdi-wallet-outline',
+                                                )}
+                                                aria-hidden="true"
+                                            />
+                                            {translate(`product_payment.${fund.payment_source}`)}
+                                        </div>
+                                        <div className="product-funds-item-details-prop-separator" />
+                                    </Fragment>
+                                )}
+
                                 {/* Quantity limit */}
                                 {fund.limit != null && (
                                     <Fragment>

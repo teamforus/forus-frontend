@@ -1,5 +1,6 @@
 import React, { Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router';
+import ProductDiscount from '../../elements/product-discount/ProductDiscount';
 import useAppConfigs from '../../../hooks/useAppConfigs';
 import { useNavigateState, useStateParams } from '../../../modules/state_router/Router';
 import { GoogleMap } from '../../../../dashboard/components/elements/google-map/GoogleMap';
@@ -259,6 +260,7 @@ export default function ProductsShow() {
 
                                     <div className="product-overview-price" data-dusk="productPrice">
                                         {price}
+                                        <ProductDiscount discount={product.user_discount} />
                                     </div>
 
                                     {authIdentity ? (

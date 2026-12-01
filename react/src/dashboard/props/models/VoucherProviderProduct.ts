@@ -3,6 +3,7 @@ import type SmallProduct from '../../../props/models/SmallProduct';
 import type Media from './Media';
 import type OrganizationBasic from './OrganizationBasic';
 import type ProductCategory from './ProductCategory';
+import type { ProductPaymentSource } from './ProductPayment';
 
 interface VoucherProductPrices {
     price_user: string;
@@ -32,6 +33,7 @@ interface VoucherProductDeal {
 type VoucherProviderProduct = (SmallProduct | VoucherProductDeal) &
     VoucherProductPrices & {
         organization: OrganizationBasic;
+        payment_source?: ProductPaymentSource;
     };
 
 export default VoucherProviderProduct;

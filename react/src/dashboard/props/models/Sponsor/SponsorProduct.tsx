@@ -1,10 +1,16 @@
 import Office from '../Office';
+import type { ProductPaymentSource } from '../ProductPayment';
 import Organization from '../Organization';
 import Media from '../Media';
 import ProductCategory from '../ProductCategory';
 import FundProviderChat from '../FundProviderChat';
 import type { ProductPriceType, ReservationPolicy, ReservationToggle } from '../../../../props/models/BaseProduct';
-import type { ReservationFieldRequirement, ReservationNoteMode } from '../Product';
+import type {
+    ProductDiscountDisplay,
+    ProductUserDiscount,
+    ReservationFieldRequirement,
+    ReservationNoteMode,
+} from '../Product';
 
 export interface DealHistoryItem {
     id: number;
@@ -27,8 +33,9 @@ export interface DealHistoryItem {
     updated_at?: string;
     updated_at_locale?: string;
     payment_type?: 'budget' | 'subsidy';
-    allow_scanning: 1 | 0;
     payment_type_locale?: string;
+    payment_source: ProductPaymentSource;
+    allow_scanning: 1 | 0;
 }
 
 export interface SponsorProductHistoryItem {
@@ -55,6 +62,10 @@ export interface SponsorProductFundItem {
 }
 
 export default interface SponsorProduct {
+    user_discount: ProductUserDiscount | null;
+    price_original: string | null;
+    price_discounted: boolean;
+    price_discount_display: ProductDiscountDisplay;
     id: number;
     name: string;
     description: string;

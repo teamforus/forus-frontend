@@ -1,4 +1,5 @@
 import ExtraPayment from './ExtraPayment';
+import type { ProductPaymentSource } from './ProductPayment';
 import type Media from './Media';
 import Transaction from './Transaction';
 import FileModel from './File';
@@ -51,6 +52,9 @@ export default interface Reservation {
     price_voucher_locale?: string;
     amount?: string;
     amount_locale?: string;
+    payment_source: ProductPaymentSource;
+    amount_external: string;
+    amount_external_locale: string;
     created_at?: string;
     created_at_locale?: string;
     first_name?: string;

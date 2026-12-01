@@ -41,7 +41,13 @@
         "terms_link": {
             "text": "<a tabIndex=\"3\" target=\"_blank\" href=\"{{ link_url }}\">Hüküm ve koşulları</a> kabul ediyorum"
         },
-        "title": "Giriş"
+        "title": "Giriş",
+        "header": {
+            "digid": {
+                "description": "Hangi belediyede yaşıyorsun?",
+                "title": "DigiD ile giriş yapın"
+            }
+        }
     },
     "blocks": {
         "block_exception": {
@@ -631,9 +637,6 @@
                         "funds": "Etkinleştir"
                     },
                     "payouts": "Ödemeler",
-                    "potjeswijzer": {
-                        "funds": "Kavanozlar"
-                    },
                     "preferences_emails": "E-posta ayarları",
                     "preferences_notifications": "Bildirim tercihleri",
                     "reimbursements": "Maliyet geri kazanımı",
@@ -657,7 +660,10 @@
                         "funds": "Etkinleştir"
                     },
                     "profile": "Veri",
-                    "physical_cards": "Fiziksel geçiş"
+                    "physical_cards": "Fiziksel geçiş",
+                    "potjeswijzer": {
+                        "funds": "Belediye destek programları"
+                    }
                 },
                 "groningen": {
                     "voucher": "Şehir Kartım"
@@ -687,7 +693,7 @@
                 "activate": "İstek"
             },
             "potjeswijzer": {
-                "activate": "Kavanozlar"
+                "activate": "Belediye destek programları"
             }
         },
         "items": {
@@ -752,15 +758,16 @@
             },
             "funds": "Düzenlemeler",
             "partner_funds": "Sosyal taraflar",
-            "potjeswijzer": {
-                "partner_funds": "Potjes ortakları",
-                "funds": "Kavanozlar"
-            },
-            "westerkwartier": {
-                "funds": "Kavanozlar"
-            },
             "gelrepas": {
                 "funds": "Belediye bazında açıklama"
+            },
+            "potjeswijzer": {
+                "explanation": "İletişim",
+                "funds": "Belediye destek programları",
+                "partner_funds": "Diğer destek programları"
+            },
+            "westerkwartier": {
+                "funds": "Belediye destek programları"
             }
         },
         "user_menu": {
@@ -1308,11 +1315,11 @@
             "fijnder": {
                 "title": "Şemalar"
             },
-            "potjeswijzer": {
-                "title": "Kavanozlar"
-            },
             "gelrepas": {
                 "title": "Belediye bazında açıklama"
+            },
+            "potjeswijzer": {
+                "title": "Belediye destek programları"
             }
         },
         "header": {
@@ -1326,7 +1333,7 @@
             },
             "potjeswijzer": {
                 "subtitle": "Aşağıda başvurabileceğiniz kumbaralardan bazılarını görebilirsiniz. Başka hangileri olduğunu merak ediyor musunuz? O zaman iletişime geçin: xxxx",
-                "title": "Kavanozlar"
+                "title": "Belediye destek programları"
             },
             "subtitle": "",
             "title": "İstek",
@@ -1397,7 +1404,7 @@
             },
             "potjeswijzer": {
                 "description": "Ortaklarımız da bölge sakinleri için çeşitli yardım fonları sunmaktadır. Geliriniz düşük mü? O halde ek bir yardım alabilirsiniz.",
-                "title": "Potjes ortakları"
+                "title": "Diğer destek programları"
             },
             "eemsdelta": {
                 "title": "Ortaklar"
@@ -1947,7 +1954,6 @@
             "payment_options": "Ödeme seçenekleri",
             "payment_option_link": "Ödeme seçenekleri hakkında daha fazla bilgi edinin",
             "attention": "Dikkat!",
-            "buy_now": "Şimdi satın al!",
             "choose_credit": "Krediyi seçin",
             "collapse_section": "Bölüm katlama",
             "description_card": "Açıklama",
@@ -1970,10 +1976,11 @@
             "add_to_favorites": "Favorilere ekle",
             "remove_from_favorites": "Sık kullanılanlardan kaldır",
             "duration_of_promotion": "Süre",
-            "login_to_order": "Sipariş vermek için giriş yapın",
             "request_one_now": "Bir soruşturma yapın",
             "ideal_logo_alt": "iDEAL | Wero logosu",
-            "payment_option_ideal": "Online ödeme (iDEAL | Wero)"
+            "payment_option_ideal": "Online ödeme (iDEAL | Wero)",
+            "buy_now": "Bu teklifi seçin",
+            "login_to_order": "Giriş yapın ve bakiyenizi kontrol edin"
         },
         "low_amount": "Yeterli bakiyeye sahip krediniz yok.",
         "map": {
@@ -1986,7 +1993,8 @@
             "informational": "Sadece mağazada",
             "payout": "Ödeme"
         },
-        "other_products": "Bunu da beğenebilirsiniz?"
+        "other_products": "Bunu da beğenebilirsiniz?",
+        "discount": "{{value}} indirim"
     },
     "records_create": {
         "buttons": {
@@ -3671,9 +3679,9 @@
             "funds": "Şemalar"
         },
         "potjeswijzer": {
-            "funds": "Kavanozlar",
-            "funds_kindpakket": "Çocuk Paketi",
-            "partner_funds": "Potjes ortakları"
+            "explanation_page": "İletişim",
+            "funds": "Belediye destek programları",
+            "partner_funds": "Diğer destek programları"
         }
     },
     "cookie_banner": {
@@ -3897,5 +3905,17 @@
         "confirm_btn": "Gönder",
         "description": "Tüm soruları yanıtladığını ve tüm destekleyici belgeleri eklediğini kontrol et.",
         "title": "Cevap tam mı?"
+    },
+    "product_payment": {
+        "cancellation": "Hizmet sağlayıcısına ödeme yaptınız mı? Öyleyse, geri ödeme için hizmet sağlayıcısıyla iletişime geçin. İptal durumunda bu tutar size otomatik olarak iade edilmez.",
+        "choose_voucher": "Kuponu seçin",
+        "confirm_amount": "Hizmet sağlayıcıya doğrudan <strong>{{amount}}</strong> ödersiniz.",
+        "description": "Kuponunuzla bu teklif için rezervasyon yapabilirsiniz. Ödemeyi doğrudan hizmet sağlayıcıya yaparsınız.",
+        "external": "Doğrudan hizmet sağlayıcıya ödeme",
+        "external_amount": "Doğrudan ödeme tutarı",
+        "external_due": "Hizmet sağlayıcıya ödenecek tutar",
+        "external_received": "Hizmet sağlayıcıya ödenen tutar",
+        "source": "Ödeme şekli",
+        "voucher": "Kupon bakiyesi"
     }
 }

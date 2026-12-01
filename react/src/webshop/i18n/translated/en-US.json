@@ -182,9 +182,6 @@
                         "funds": "Activate"
                     },
                     "payouts": "Payouts",
-                    "potjeswijzer": {
-                        "funds": "Jars"
-                    },
                     "preferences_emails": "Email settings",
                     "preferences_notifications": "Notification preferences",
                     "reimbursements": "Cost recovery",
@@ -208,7 +205,10 @@
                         "funds": "Activate"
                     },
                     "profile": "Data",
-                    "physical_cards": "Physical Pass"
+                    "physical_cards": "Physical Pass",
+                    "potjeswijzer": {
+                        "funds": "Municipal assistance programs"
+                    }
                 },
                 "groningen": {
                     "voucher": "My City Pass"
@@ -238,7 +238,7 @@
                 "activate": "Request"
             },
             "potjeswijzer": {
-                "activate": "Jars"
+                "activate": "Municipal assistance programs"
             }
         },
         "items": {
@@ -303,15 +303,16 @@
             },
             "funds": "Regulations",
             "partner_funds": "Social partners",
-            "potjeswijzer": {
-                "partner_funds": "Potjes Partners",
-                "funds": "Jars"
-            },
-            "westerkwartier": {
-                "funds": "Jars"
-            },
             "gelrepas": {
                 "funds": "Explanation by municipality"
+            },
+            "potjeswijzer": {
+                "explanation": "Contact",
+                "funds": "Municipal assistance programs",
+                "partner_funds": "Other assistance programs"
+            },
+            "westerkwartier": {
+                "funds": "Municipal assistance programs"
             }
         },
         "user_menu": {
@@ -395,7 +396,13 @@
         "terms_link": {
             "text": "I agree to the <a tabIndex=\"3\" target=\"_blank\" href=\"{{ link_url }}\">terms and conditions</a>"
         },
-        "title": "Login"
+        "title": "Login",
+        "header": {
+            "digid": {
+                "description": "In which municipality do you live?",
+                "title": "Log in with DigiD"
+            }
+        }
     },
     "bookmarked_products": {
         "empty": {
@@ -1032,11 +1039,11 @@
             "fijnder": {
                 "title": "Regulations"
             },
-            "potjeswijzer": {
-                "title": "Jars"
-            },
             "gelrepas": {
                 "title": "Explanation by municipality"
+            },
+            "potjeswijzer": {
+                "title": "Municipal assistance programs"
             }
         },
         "header": {
@@ -1050,7 +1057,7 @@
             },
             "potjeswijzer": {
                 "subtitle": "Below you can see some of the jars you can apply for. Are you curious as to which others there are? Then contact: xxxx",
-                "title": "Jars"
+                "title": "Municipal assistance programs"
             },
             "subtitle": "",
             "title": "Request",
@@ -1121,7 +1128,7 @@
             },
             "potjeswijzer": {
                 "description": "Our partners also offer various assistance programs for residents. Do you have a low income? If so, you may be eligible for additional assistance.",
-                "title": "Potjes Partners"
+                "title": "Other assistance programs"
             },
             "eemsdelta": {
                 "title": "Partners"
@@ -1647,7 +1654,6 @@
             "payment_options": "Payment options",
             "payment_option_link": "Read more about payment options",
             "attention": "Note!",
-            "buy_now": "Buy now!",
             "choose_credit": "Choose the credit",
             "collapse_section": "Section Collapse",
             "description_card": "Description",
@@ -1670,10 +1676,11 @@
             "add_to_favorites": "Add to Favorites",
             "remove_from_favorites": "Remove from favorites",
             "duration_of_promotion": "Duration",
-            "login_to_order": "Log in to order",
             "request_one_now": "Make an inquiry",
             "ideal_logo_alt": "iDEAL | Wero logo",
-            "payment_option_ideal": "Online additional payment (iDEAL | Wero)"
+            "payment_option_ideal": "Online additional payment (iDEAL | Wero)",
+            "buy_now": "Select this offer",
+            "login_to_order": "Log in and check my balance"
         },
         "low_amount": "You do not have a credit with sufficient balance.",
         "map": {
@@ -1686,7 +1693,8 @@
             "informational": "In store only",
             "payout": "Disbursement"
         },
-        "other_products": "You might also like this?"
+        "other_products": "You might also like this?",
+        "discount": "{{value}} discount"
     },
     "records_create": {
         "buttons": {
@@ -3671,9 +3679,9 @@
             "funds": "Regulations"
         },
         "potjeswijzer": {
-            "funds": "Jars",
-            "funds_kindpakket": "Kids' Package",
-            "partner_funds": "Potjes Partners"
+            "explanation_page": "Contact",
+            "funds": "Municipal assistance programs",
+            "partner_funds": "Other assistance programs"
         }
     },
     "cookie_banner": {
@@ -3897,5 +3905,17 @@
         "confirm_btn": "Send",
         "description": "Make sure you've answered all the questions and attached all the supporting documents.",
         "title": "Is the answer complete?"
+    },
+    "product_payment": {
+        "cancellation": "Canceling does not refund payments made directly to the provider. Contact the provider about any refund.",
+        "choose_voucher": "Choose the voucher",
+        "confirm_amount": "You pay <strong>{{amount}}</strong> directly to the provider.",
+        "description": "Your voucher lets you reserve this offer, but you have to pay the provider separately.",
+        "external": "Direct payment to the provider",
+        "external_amount": "External payment amount",
+        "external_due": "To pay directly to the provider",
+        "external_received": "Paid directly to the provider",
+        "source": "Payment method",
+        "voucher": "Voucher balance"
     }
 }

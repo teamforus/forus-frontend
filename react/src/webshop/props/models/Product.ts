@@ -1,6 +1,8 @@
 import type BaseProduct from '../../../props/models/BaseProduct';
+import type { ProductUserDiscount } from '../../../dashboard/props/models/Product';
 import type { ProductPriceType } from '../../../props/models/BaseProduct';
 import type ReservationField from '../../../dashboard/props/models/ReservationField';
+import type { ProductPaymentSource } from '../../../dashboard/props/models/ProductPayment';
 
 interface SmallMedia {
     sizes: {
@@ -30,6 +32,8 @@ export interface ProductFund {
     name: string;
     logo: SmallMedia | null;
     user_price: UserPrice;
+    payment_source: ProductPaymentSource;
+    external_payment_required: boolean;
     limit: number | null;
     end_at: string | null;
     end_at_locale: string | null;
@@ -41,6 +45,7 @@ export interface ProductFund {
 }
 
 export default interface RequesterProduct extends BaseProduct {
+    user_discount: ProductUserDiscount | null;
     bookmarked: boolean;
     price_min: string;
     price_min_locale: string;

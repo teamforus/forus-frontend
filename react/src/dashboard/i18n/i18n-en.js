@@ -3,6 +3,22 @@ import modals from './en/i18n-modals';
 import pages from './en/i18n-pages';
 
 export default {
+    products: {
+        labels: {
+            discount: 'Discount',
+        },
+        tooltips: {
+            discount: 'Display-only discount from the original product price. Empty when disabled or not applicable.',
+        },
+    },
+    sponsor_products: {
+        labels: {
+            discount: 'Discount',
+        },
+        tooltips: {
+            discount: 'Display-only discount from the original product price. Empty when disabled or not applicable.',
+        },
+    },
     organizations: {
         title: 'Kies een organisatie om in te loggen',
     },

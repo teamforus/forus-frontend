@@ -1,5 +1,6 @@
 import type BaseTransaction from '../../../../props/models/BaseTransaction';
 import type ExtraPayment from '../ExtraPayment';
+import type { ProductPaymentSource } from '../ProductPayment';
 import type { ReservationProduct } from '../Reservation';
 
 export default interface SponsorReservation {
@@ -14,6 +15,9 @@ export default interface SponsorReservation {
     voucher_transaction: (BaseTransaction & { id: number; address: string }) | null;
     amount: string;
     amount_locale: string;
+    payment_source: ProductPaymentSource;
+    amount_external: string;
+    amount_external_locale: string;
     price: string;
     price_locale: string;
     price_voucher: string;

@@ -29,6 +29,15 @@ export default function ReservationCard({
         return reservation ? composeStateAndExpires(reservation) : null;
     }, [composeStateAndExpires, reservation]);
 
+    const hasExternalPayment = reservation.payment_source === 'external' && Number(reservation.amount_external) > 0;
+
+    const externalLabel =
+        reservation.state === 'accepted'
+            ? 'external_received'
+            : reservation.state === 'pending'
+              ? 'external_due'
+              : 'external_amount';
+
     return (
         <StateNavLink
             name={WebshopRoutes.RESERVATION}
@@ -112,9 +121,17 @@ export default function ReservationCard({
                             <div className="reservation-value-list">
                                 <div className="reservation-value-item">
                                     <div className="reservation-value-title">
-                                        {translate('reservations.card.value.product_price')}
+                                        {translate(
+                                            hasExternalPayment
+                                                ? `product_payment.${externalLabel}`
+                                                : 'reservations.card.value.product_price',
+                                        )}
                                     </div>
-                                    <div className="reservation-value">{reservation.price_voucher_locale}</div>
+                                    <div className="reservation-value">
+                                        {hasExternalPayment
+                                            ? reservation.amount_external_locale
+                                            : reservation.price_voucher_locale}
+                                    </div>
                                 </div>
 
                                 {reservation.amount_extra > 0 && (

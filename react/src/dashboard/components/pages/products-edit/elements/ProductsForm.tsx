@@ -9,6 +9,7 @@ import Organization, { Permission } from '../../../../props/models/Organization'
 import StateNavLink from '../../../../modules/state_router/StateNavLink';
 import MarkdownEditor from '../../../elements/forms/markdown-editor/MarkdownEditor';
 import Product, { ReservationFieldRequirement, ReservationNoteMode } from '../../../../props/models/Product';
+import type { ProductDiscountDisplay } from '../../../../props/models/Product';
 import type { ProductPriceType, ReservationPolicy, ReservationToggle } from '../../../../../props/models/BaseProduct';
 import useProductService from '../../../../services/ProductService';
 import DatePickerControl from '../../../elements/forms/controls/DatePickerControl';
@@ -288,6 +289,9 @@ export default function ProductsForm({
         sku?: string;
         name?: string;
         price?: number | '';
+        price_original: number | '' | null;
+        price_discounted: boolean;
+        price_discount_display: ProductDiscountDisplay;
         price_type: ProductPriceType;
         price_discount?: number | '' | null;
         expire_at?: string;
@@ -347,6 +351,10 @@ export default function ProductsForm({
 
                 if (values.price_type !== 'regular') {
                     delete valueData.price;
+                }
+
+                if (!values.price_discounted) {
+                    delete valueData.price_original;
                 }
 
                 if (values.price_type === 'regular' || values.price_type === 'free') {
@@ -475,6 +483,9 @@ export default function ProductsForm({
                       sku: '',
                       name: '',
                       price: undefined,
+                      price_original: null,
+                      price_discounted: false,
+                      price_discount_display: 'amount',
                       price_discount: undefined,
                       price_type: 'regular',
                       expire_at: undefined,
@@ -697,7 +708,13 @@ export default function ProductsForm({
                                                 propKey={'value'}
                                                 disabled={!isEditable || !!product}
                                                 value={form.values.price_type}
-                                                onChange={(price_type: ProductPriceType) => form.update({ price_type })}
+                                                onChange={(price_type: ProductPriceType) => {
+                                                    form.update({ price_type });
+
+                                                    if (price_type !== 'regular') {
+                                                        form.update({ price_discounted: false });
+                                                    }
+                                                }}
                                                 options={priceTypes}
                                                 dusk="selectControlPriceType"
                                             />
@@ -844,6 +861,102 @@ export default function ProductsForm({
                                     )}
                                 </div>
                             </div>
+
+                            {form.values.price_type === 'regular' && (
+                                <Fragment>
+                                    <div className="row">
+                                        <div className="col col-xs-12 col-sm-6">
+                                            <FormGroup
+                                                label={translate('product_edit.visual_discount.enabled')}
+                                                input={(id) => (
+                                                    <SelectControl
+                                                        id={id}
+                                                        disabled={!isEditable}
+                                                        propKey="value"
+                                                        propValue="label"
+                                                        value={form.values.price_discounted}
+                                                        options={[
+                                                            {
+                                                                value: false,
+                                                                label: translate('product_edit.visual_discount.no'),
+                                                            },
+                                                            {
+                                                                value: true,
+                                                                label: translate('product_edit.visual_discount.yes'),
+                                                            },
+                                                        ]}
+                                                        onChange={(price_discounted: boolean) =>
+                                                            form.update({ price_discounted })
+                                                        }
+                                                    />
+                                                )}
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {form.values.price_discounted && (
+                                        <div className="row">
+                                            <div className="col col-xs-12 col-sm-6">
+                                                <FormGroup
+                                                    label={translate('product_edit.visual_discount.original')}
+                                                    required={true}
+                                                    error={form.errors.price_original}
+                                                    input={(id) => (
+                                                        <input
+                                                            id={id}
+                                                            className="form-control"
+                                                            disabled={!isEditable}
+                                                            value={form.values.price_original ?? ''}
+                                                            onChange={(e) =>
+                                                                form.update({
+                                                                    price_original: e.target.value
+                                                                        ? parseFloat(e.target.value)
+                                                                        : '',
+                                                                })
+                                                            }
+                                                            type="number"
+                                                            step="0.01"
+                                                        />
+                                                    )}
+                                                />
+                                            </div>
+
+                                            <div className="col col-xs-12 col-sm-6">
+                                                <FormGroup
+                                                    label={translate('product_edit.visual_discount.display')}
+                                                    error={form.errors.price_discount_display}
+                                                    input={(id) => (
+                                                        <SelectControl
+                                                            id={id}
+                                                            disabled={!isEditable}
+                                                            propKey="value"
+                                                            propValue="label"
+                                                            value={form.values.price_discount_display}
+                                                            options={[
+                                                                {
+                                                                    value: 'amount',
+                                                                    label: translate(
+                                                                        'product_edit.visual_discount.amount',
+                                                                    ),
+                                                                },
+                                                                {
+                                                                    value: 'percentage',
+                                                                    label: translate(
+                                                                        'product_edit.visual_discount.percentage',
+                                                                    ),
+                                                                },
+                                                            ]}
+                                                            onChange={(
+                                                                price_discount_display: ProductDiscountDisplay,
+                                                            ) => form.update({ price_discount_display })}
+                                                        />
+                                                    )}
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+                                </Fragment>
+                            )}
 
                             {!isInformational && (
                                 <Fragment>

@@ -1,4 +1,5 @@
 import React from 'react';
+import ProductDiscount from '../../../product-discount/ProductDiscount';
 import classNames from 'classnames';
 import Product from '../../../../../props/models/Product';
 import useAssetUrl from '../../../../../hooks/useAssetUrl';
@@ -73,6 +74,7 @@ export default function ProductsListItemGrid({
                         <em className="mdi mdi-storefront-outline" />
                     ) : null}
                     {price}
+                    <ProductDiscount discount={product.user_discount} />
                 </div>
                 <div className="product-icons">
                     {product?.feature_scanning_enabled && (

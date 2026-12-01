@@ -170,16 +170,47 @@ export default function ReservationsShow() {
                                                     </div>
                                                 </div>
                                             )}
-                                            <div className="block-key-value-list-item">
-                                                <div className="key-value-list-item-label">
-                                                    {translate('reservation.details.labels.price')}
+
+                                            {reservation.payment_source === 'external' &&
+                                            Number(reservation.amount_external) > 0 ? (
+                                                <>
+                                                    <div className="block-key-value-list-item">
+                                                        <div className="key-value-list-item-label">
+                                                            {translate('product_payment.source')}
+                                                        </div>
+                                                        <div className="key-value-list-item-value">
+                                                            {translate('product_payment.external')}
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="block-key-value-list-item">
+                                                        <div className="key-value-list-item-label">
+                                                            {translate(
+                                                                reservation.state === 'accepted'
+                                                                    ? 'product_payment.external_received'
+                                                                    : reservation.state === 'pending'
+                                                                      ? 'product_payment.external_due'
+                                                                      : 'product_payment.external_amount',
+                                                            )}
+                                                        </div>
+                                                        <div className="key-value-list-item-value">
+                                                            {reservation.amount_external_locale}
+                                                        </div>
+                                                    </div>
+                                                </>
+                                            ) : (
+                                                <div className="block-key-value-list-item">
+                                                    <div className="key-value-list-item-label">
+                                                        {translate('reservation.details.labels.price')}
+                                                    </div>
+                                                    <div
+                                                        className="key-value-list-item-value"
+                                                        data-dusk="reservationOverviewAmount">
+                                                        {reservation.price_voucher_locale}
+                                                    </div>
                                                 </div>
-                                                <div
-                                                    className="key-value-list-item-value"
-                                                    data-dusk="reservationOverviewAmount">
-                                                    {reservation.price_voucher_locale}
-                                                </div>
-                                            </div>
+                                            )}
+
                                             {reservation.canceled_at &&
                                                 reservation.state === 'canceled' &&
                                                 reservation.cancellation_note && (

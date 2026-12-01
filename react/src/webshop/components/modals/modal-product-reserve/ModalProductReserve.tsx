@@ -34,6 +34,7 @@ import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
 import FileUploader from '../../elements/file-uploader/FileUploader';
 import FileModel from '../../../../dashboard/props/models/File';
 import FormGroupInfo from '../../../../dashboard/components/elements/forms/elements/FormGroupInfo';
+import BlockInfoBox from '../../elements/block-info-box/BlockInfoBox';
 
 type VoucherType = Voucher & {
     amount_extra: number;
@@ -659,7 +660,14 @@ export default function ModalProductReserve({
                     </div>
                     <div className="modal-body">
                         <div className="modal-section">
-                            <h2 className="modal-section-title">{translate('modal_reserve_product.choose_credit')}</h2>
+                            <h2 className="modal-section-title">
+                                {translate(
+                                    fund.payment_source === 'external'
+                                        ? 'product_payment.choose_voucher'
+                                        : 'modal_reserve_product.choose_credit',
+                                )}
+                            </h2>
+
                             <TranslateHtml
                                 className="modal-section-description"
                                 i18n={`modal_reserve_product.description_${appConfigs?.communication_type}`}
@@ -676,6 +684,12 @@ export default function ModalProductReserve({
 
                             <BlockProgressSteps step={step} steps={steps} finalStep={STEP_RESERVATION_FINISHED} />
                         </div>
+
+                        {fund.external_payment_required && (
+                            <div className="modal-section">
+                                <BlockInfoBox>{translate('product_payment.description')}</BlockInfoBox>
+                            </div>
+                        )}
 
                         <div className="modal-section">
                             <div
@@ -755,7 +769,11 @@ export default function ModalProductReserve({
                                                 <button
                                                     className="button button-primary button-sm"
                                                     onClick={() => selectVoucher(voucher)}>
-                                                    {translate('modal_reserve_product.choose_credit')}
+                                                    {translate(
+                                                        fund.payment_source === 'external'
+                                                            ? 'product_payment.choose_voucher'
+                                                            : 'modal_reserve_product.choose_credit',
+                                                    )}
                                                 </button>
                                             </div>
                                         )}
@@ -1225,6 +1243,15 @@ export default function ModalProductReserve({
                         </div>
 
                         <div className="modal-section reservation-overview">
+                            {fund.external_payment_required && (
+                                <BlockInfoBox className="block-info-box-primary">
+                                    <TranslateHtml
+                                        i18n="product_payment.confirm_amount"
+                                        values={{ amount: fund.user_price.value }}
+                                    />
+                                </BlockInfoBox>
+                            )}
+
                             <div className="overview-list">
                                 <div className="overview-item">
                                     <div className="overview-item-label">

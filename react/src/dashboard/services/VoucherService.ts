@@ -49,10 +49,6 @@ export class VoucherService<T = SponsorVoucher> {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/sponsor/vouchers`, query, config);
     }
 
-    public readProvider(address: string): Promise<ApiResponseSingle<T>> {
-        return this.apiRequest.get(`/platform/provider/vouchers/${address}`);
-    }
-
     public readProviderProducts(address: string, query: object = {}): Promise<ApiResponse<VoucherProviderProduct>> {
         return this.apiRequest.get(`/platform/provider/vouchers/${address}/products`, query);
     }

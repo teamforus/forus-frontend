@@ -11,6 +11,7 @@ import TransactionStateLabel from '../../../elements/resource-states/Transaction
 import TableEmptyValue from '../../../elements/table-empty-value/TableEmptyValue';
 import TruncatedMultilineText from '../../../elements/truncated-multiline-text/TruncatedMultilineText';
 import { DashboardRoutes } from '../../../../modules/state_router/RouterBuilder';
+import useTranslate from '../../../../hooks/useTranslate';
 
 export default function ReservationsTableRowSponsor({
     organization,
@@ -27,6 +28,8 @@ export default function ReservationsTableRowSponsor({
     selected?: Array<number>;
     toggle?: (e: React.MouseEvent<HTMLElement>, item: { id: number }) => void;
 }) {
+    const translate = useTranslate();
+
     return (
         <tr>
             {toggle && (
@@ -71,6 +74,7 @@ export default function ReservationsTableRowSponsor({
                 </StateNavLink>
             </td>
             <td>{reservation.amount_locale}</td>
+            <td>{translate(`components.product_payment.${reservation.payment_source}`)}</td>
 
             {showExtraPayments && <td>{reservation.amount_extra ? reservation.amount_extra_locale : '-'}</td>}
 
