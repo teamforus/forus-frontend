@@ -237,6 +237,7 @@ export default function Products() {
                         )}
 
                         <td>{product.price_locale}</td>
+                        <td>{product.user_discount?.value ?? <TableEmptyValue />}</td>
 
                         <td className={classNames(!product.expire_at_locale && 'text-muted')}>
                             {product.expire_at_locale ? product.expire_at_locale : 'Geen'}

@@ -1,4 +1,5 @@
 export default {
+    discount: '{{value}} korting',
     breadcrumbs: {
         back: 'Terug',
         home: 'Home',

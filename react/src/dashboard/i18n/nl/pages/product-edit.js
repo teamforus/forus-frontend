@@ -1,4 +1,13 @@
 export default {
+    visual_discount: {
+        enabled: 'Aanbod met korting',
+        original: 'Oorspronkelijke prijs',
+        display: 'Korting tonen als',
+        amount: 'Bedrag',
+        percentage: 'Percentage',
+        yes: 'Ja',
+        no: 'Nee',
+    },
     header: {
         title_add: 'Aanbod toevoegen',
         title_edit: 'Aanbod aanpassen',

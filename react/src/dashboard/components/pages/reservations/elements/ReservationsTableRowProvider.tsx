@@ -11,6 +11,7 @@ import Organization, { Permission } from '../../../../props/models/Organization'
 import Reservation from '../../../../props/models/Reservation';
 import useReservationsTableActions from '../hooks/useReservationsTableActions';
 import { DashboardRoutes } from '../../../../modules/state_router/RouterBuilder';
+import useTranslate from '../../../../hooks/useTranslate';
 
 export default function ReservationsTableRowProvider({
     fetchReservations,
@@ -27,6 +28,7 @@ export default function ReservationsTableRowProvider({
     selected?: Array<number>;
     toggle?: (e: React.MouseEvent<HTMLElement>, item: { id: number }) => void;
 }) {
+    const translate = useTranslate();
     const { acceptReservations, rejectReservations, archiveReservations, unarchiveReservations } =
         useReservationsTableActions(organization, fetchReservations);
 
@@ -77,6 +79,7 @@ export default function ReservationsTableRowProvider({
                 <div className="text-strong text-small text-muted-dark">{reservation.product?.price_locale}</div>
             </td>
             <td>{reservation.amount_locale}</td>
+            <td>{translate(`components.product_payment.${reservation.payment_source}`)}</td>
 
             {showExtraPayments && <td>{reservation.amount_extra ? reservation.amount_extra_locale : '-'}</td>}
 

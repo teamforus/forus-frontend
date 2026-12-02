@@ -4,13 +4,12 @@ import useTranslate from '../../../../dashboard/hooks/useTranslate';
 import { useNavigateState } from '../../../modules/state_router/Router';
 import { ResponseError } from '../../../../dashboard/props/ApiResponses';
 import usePushDanger from '../../../../dashboard/hooks/usePushDanger';
-import Product from '../../../props/models/Product';
+import Product, { ProductFund } from '../../../props/models/Product';
 import Voucher from '../../../../dashboard/props/models/Voucher';
 import useFormBuilder from '../../../../dashboard/hooks/useFormBuilder';
 import { useProductReservationService } from '../../../services/ProductReservationService';
 import useComposeVoucherCardData from '../../../services/helpers/useComposeVoucherCardData';
 import { useProductService } from '../../../services/ProductService';
-import Fund from '../../../props/models/Fund';
 import useAppConfigs from '../../../hooks/useAppConfigs';
 import { startOfDay, addDays, getUnixTime, differenceInDays } from 'date-fns';
 import useAuthIdentity from '../../../hooks/useAuthIdentity';
@@ -35,6 +34,7 @@ import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
 import FileUploader from '../../elements/file-uploader/FileUploader';
 import FileModel from '../../../../dashboard/props/models/File';
 import FormGroupInfo from '../../../../dashboard/components/elements/forms/elements/FormGroupInfo';
+import BlockInfoBox from '../../elements/block-info-box/BlockInfoBox';
 
 type VoucherType = Voucher & {
     amount_extra: number;
@@ -58,7 +58,7 @@ export default function ModalProductReserve({
     product,
     vouchers,
 }: {
-    fund: Fund;
+    fund: ProductFund;
     modal: ModalState;
     product: Product;
     vouchers: Array<Voucher>;
@@ -110,13 +110,13 @@ export default function ModalProductReserve({
         return productService.checkEligibility(product, vouchers);
     }, [product, productService, vouchers]);
 
-    const fundMeta = useMemo(() => {
-        return productMeta.funds?.find((item) => item.id == fund.id)?.meta;
+    const productFund = useMemo(() => {
+        return productMeta.funds?.find((item) => item.id == fund.id);
     }, [fund?.id, productMeta?.funds]);
 
     const extraPaymentAllowed = useMemo(() => {
-        return fundMeta?.isReservationExtraPaymentAvailable;
-    }, [fundMeta]);
+        return productFund?.meta.isReservationExtraPaymentAvailable;
+    }, [productFund]);
 
     const vouchersList = useMemo(() => {
         return vouchers
@@ -463,7 +463,18 @@ export default function ModalProductReserve({
 
     const transValues = useMemo(() => {
         const reservationExpireDate = getUnixTime(addDays(startOfDay(new Date()), 14));
-        const closestDate = Math.min(reservationExpireDate, fundMeta.shownExpireDate.unix);
+
+        const dates = [
+            product.expire_at,
+            productFund.end_at,
+            ...vouchers.map((v) => v.query_product?.reservable_expire_at),
+        ];
+
+        const closestDate = Math.min(
+            reservationExpireDate,
+            ...dates.filter(Boolean).map((date) => getUnixTime(dateParse(date))),
+        );
+
         const daysToCancel = differenceInDays(closestDate * 1000, startOfDay(new Date()));
 
         return {
@@ -474,7 +485,7 @@ export default function ModalProductReserve({
             fund_name: vouchers[0].fund.name,
             fund: vouchers[0].fund.name,
         };
-    }, [fundMeta?.shownExpireDate?.unix, product.name, product.organization.name, product.price, vouchers]);
+    }, [productFund.end_at, product.expire_at, product.name, product.organization.name, product.price, vouchers]);
 
     const makeControlForCustomField = useCallback(
         (field: Field) => {
@@ -649,7 +660,14 @@ export default function ModalProductReserve({
                     </div>
                     <div className="modal-body">
                         <div className="modal-section">
-                            <h2 className="modal-section-title">{translate('modal_reserve_product.choose_credit')}</h2>
+                            <h2 className="modal-section-title">
+                                {translate(
+                                    fund.payment_source === 'external'
+                                        ? 'product_payment.choose_voucher'
+                                        : 'modal_reserve_product.choose_credit',
+                                )}
+                            </h2>
+
                             <TranslateHtml
                                 className="modal-section-description"
                                 i18n={`modal_reserve_product.description_${appConfigs?.communication_type}`}
@@ -666,6 +684,12 @@ export default function ModalProductReserve({
 
                             <BlockProgressSteps step={step} steps={steps} finalStep={STEP_RESERVATION_FINISHED} />
                         </div>
+
+                        {fund.external_payment_required && (
+                            <div className="modal-section">
+                                <BlockInfoBox>{translate('product_payment.description')}</BlockInfoBox>
+                            </div>
+                        )}
 
                         <div className="modal-section">
                             <div
@@ -745,7 +769,11 @@ export default function ModalProductReserve({
                                                 <button
                                                     className="button button-primary button-sm"
                                                     onClick={() => selectVoucher(voucher)}>
-                                                    {translate('modal_reserve_product.choose_credit')}
+                                                    {translate(
+                                                        fund.payment_source === 'external'
+                                                            ? 'product_payment.choose_voucher'
+                                                            : 'modal_reserve_product.choose_credit',
+                                                    )}
                                                 </button>
                                             </div>
                                         )}
@@ -1215,6 +1243,15 @@ export default function ModalProductReserve({
                         </div>
 
                         <div className="modal-section reservation-overview">
+                            {fund.external_payment_required && (
+                                <BlockInfoBox className="block-info-box-primary">
+                                    <TranslateHtml
+                                        i18n="product_payment.confirm_amount"
+                                        values={{ amount: fund.user_price.value }}
+                                    />
+                                </BlockInfoBox>
+                            )}
+
                             <div className="overview-list">
                                 <div className="overview-item">
                                     <div className="overview-item-label">

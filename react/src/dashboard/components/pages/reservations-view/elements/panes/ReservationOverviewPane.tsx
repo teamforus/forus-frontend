@@ -12,6 +12,16 @@ export default function ReservationOverviewPane({ reservation }: { reservation: 
         <FormPane title={'Reservering details'} large={true}>
             <div className="card-block card-block-keyvalue card-block-keyvalue-md card-block-keyvalue-text-sm">
                 <KeyValueItem label={translate('reservation.labels.price')}>{reservation.amount_locale}</KeyValueItem>
+                <KeyValueItem label={translate('components.product_payment.source')}>
+                    {translate(`components.product_payment.${reservation.payment_source}`)}
+                </KeyValueItem>
+
+                {reservation.payment_source === 'external' && (
+                    <KeyValueItem label={translate('components.product_payment.external_amount')}>
+                        {reservation.amount_external_locale}
+                    </KeyValueItem>
+                )}
+
                 <KeyValueItem label={translate('reservation.labels.fund')}>{reservation.fund.name}</KeyValueItem>
                 <KeyValueItem label={translate('reservation.labels.sponsor_organization')}>
                     {reservation.fund.organization.name}

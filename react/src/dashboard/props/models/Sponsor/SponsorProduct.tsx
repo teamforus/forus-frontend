@@ -1,9 +1,16 @@
 import Office from '../Office';
+import type { ProductPaymentSource } from '../ProductPayment';
 import Organization from '../Organization';
 import Media from '../Media';
 import ProductCategory from '../ProductCategory';
 import FundProviderChat from '../FundProviderChat';
-import { ProductPriceType } from '../Product';
+import type { ProductPriceType, ReservationPolicy, ReservationToggle } from '../../../../props/models/BaseProduct';
+import type {
+    ProductDiscountDisplay,
+    ProductUserDiscount,
+    ReservationFieldRequirement,
+    ReservationNoteMode,
+} from '../Product';
 
 export interface DealHistoryItem {
     id: number;
@@ -26,8 +33,9 @@ export interface DealHistoryItem {
     updated_at?: string;
     updated_at_locale?: string;
     payment_type?: 'budget' | 'subsidy';
-    allow_scanning: 1 | 0;
     payment_type_locale?: string;
+    payment_source: ProductPaymentSource;
+    allow_scanning: 1 | 0;
 }
 
 export interface SponsorProductHistoryItem {
@@ -55,6 +63,10 @@ export interface SponsorProductFundItem {
 }
 
 export default interface SponsorProduct {
+    user_discount: ProductUserDiscount | null;
+    price_original: string | null;
+    price_discounted: boolean;
+    price_discount_display: ProductDiscountDisplay;
     id: number;
     name: string;
     description: string;
@@ -64,7 +76,7 @@ export default interface SponsorProduct {
     organization_id: number;
     qr_enabled: boolean;
     reservation_enabled: boolean;
-    reservation_policy: 'global';
+    reservation_policy: ReservationPolicy;
     alternative_text?: string;
     photos?: Media[];
     price: string;
@@ -87,13 +99,13 @@ export default interface SponsorProduct {
     price_discount: string;
     price_discount_locale: string;
     reservation_fields_enabled?: boolean;
-    reservation_phone: 'global' | 'no' | 'optional' | 'required';
-    reservation_address: 'global' | 'no' | 'optional' | 'required';
-    reservation_birth_date: 'global' | 'no' | 'optional' | 'required';
-    reservation_note: 'global' | 'no' | 'custom';
+    reservation_phone: ReservationFieldRequirement;
+    reservation_address: ReservationFieldRequirement;
+    reservation_birth_date: ReservationFieldRequirement;
+    reservation_note: ReservationNoteMode;
     reservation_note_text: string;
-    reservation_extra_payments: 'global' | 'no' | 'yes';
-    reservation_fields_config?: 'global' | 'no' | 'yes';
+    reservation_extra_payments: ReservationToggle;
+    reservation_fields_config?: ReservationToggle;
     sponsor_organization_id?: number;
     sponsor_organization?: {
         id: number;

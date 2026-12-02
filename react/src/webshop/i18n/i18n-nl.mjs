@@ -1,4 +1,5 @@
 import form from './nl/components/form.mjs';
+import product_payment from './nl/components/product-payment.mjs';
 import push from './nl/components/push.mjs';
 import navbar from './nl/components/navbar.mjs';
 import buttons from './nl/components/buttons.mjs';
@@ -485,6 +486,7 @@ export default {
 
     meapp_index: meapp_index,
     product: product,
+    product_payment: product_payment,
     records_validations: records_validations,
     records_create: records_create,
     records_validate: records_validate,

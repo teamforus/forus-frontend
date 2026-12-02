@@ -8,7 +8,9 @@ import useSetProgress from '../../../../hooks/useSetProgress';
 import Organization, { Permission } from '../../../../props/models/Organization';
 import StateNavLink from '../../../../modules/state_router/StateNavLink';
 import MarkdownEditor from '../../../elements/forms/markdown-editor/MarkdownEditor';
-import Product, { ProductPriceType } from '../../../../props/models/Product';
+import Product, { ReservationFieldRequirement, ReservationNoteMode } from '../../../../props/models/Product';
+import type { ProductDiscountDisplay } from '../../../../props/models/Product';
+import type { ProductPriceType, ReservationPolicy, ReservationToggle } from '../../../../../props/models/BaseProduct';
 import useProductService from '../../../../services/ProductService';
 import DatePickerControl from '../../../elements/forms/controls/DatePickerControl';
 import SelectControl from '../../../elements/select-control/SelectControl';
@@ -286,39 +288,49 @@ export default function ProductsForm({
         ean?: string;
         sku?: string;
         name?: string;
-        price?: number;
+        price?: number | '';
+        price_original: number | '' | null;
+        price_discounted: boolean;
+        price_discount_display: ProductDiscountDisplay;
         price_type: ProductPriceType;
-        price_discount?: number;
+        price_discount?: number | '' | null;
         expire_at?: string;
-        sold_amount?: number;
-        stock_amount?: number;
-        total_amount?: number;
+        sold_amount?: number | '';
+        stock_amount?: number | '' | null;
+        total_amount?: number | '';
         unlimited_stock?: boolean;
         description?: string;
         description_html?: string;
         alternative_text?: string;
         qr_enabled?: boolean;
         reservation_enabled?: boolean;
+        reservation_fields_enabled?: boolean;
         product_category_id?: number;
-        reservation_phone: 'global' | 'no' | 'optional' | 'required';
-        reservation_address: 'global' | 'no' | 'optional' | 'required';
-        reservation_birth_date: 'global' | 'no' | 'optional' | 'required';
-        reservation_extra_payments: 'global' | 'no' | 'yes';
-        reservation_policy?: 'global' | 'accept' | 'review';
-        reservation_note?: 'global' | 'no' | 'custom';
-        reservation_fields_config?: 'global' | 'yes' | 'no';
+        reservation_phone: ReservationFieldRequirement;
+        reservation_address: ReservationFieldRequirement;
+        reservation_birth_date: ReservationFieldRequirement;
+        reservation_extra_payments: ReservationToggle;
+        reservation_policy?: ReservationPolicy;
+        reservation_note?: ReservationNoteMode;
+        reservation_fields_config?: ReservationToggle;
         reservation_note_text?: string;
-        info_duration?: null;
-        info_when?: null;
-        info_where?: null;
-        info_more_info?: null;
-        info_attention?: null;
+        info_duration?: string | null;
+        info_when?: string | null;
+        info_where?: string | null;
+        info_more_info?: string | null;
+        info_attention?: string | null;
     }>(null, (values) => {
-        if (product && !product.unlimited_stock && form.values.stock_amount < 0) {
+        const stockAmount = values.stock_amount;
+
+        if (product && !product.unlimited_stock && (typeof stockAmount !== 'number' || stockAmount < 0)) {
             form.setIsLocked(false);
 
             return form.setErrors({
-                stock_amount: ['Nog te koop moet minimaal 0 zijn.'],
+                stock_amount: [
+                    typeof stockAmount === 'number'
+                        ? 'Nog te koop moet minimaal 0 zijn.'
+                        : 'Vul de resterende voorraad in.',
+                ],
             });
         }
 
@@ -341,6 +353,10 @@ export default function ProductsForm({
                     delete valueData.price;
                 }
 
+                if (!values.price_discounted) {
+                    delete valueData.price_original;
+                }
+
                 if (values.price_type === 'regular' || values.price_type === 'free') {
                     delete valueData.price_discount;
                 }
@@ -350,7 +366,10 @@ export default function ProductsForm({
                 }
 
                 if (product) {
-                    const updateValues = { ...valueData, total_amount: values.sold_amount + values.stock_amount };
+                    const updateValues = {
+                        ...valueData,
+                        total_amount: Number(values.sold_amount) + Number(stockAmount),
+                    };
 
                     if (!fundProvider) {
                         promise = productService.update(organization.id, product.id, updateValues);
@@ -464,6 +483,9 @@ export default function ProductsForm({
                       sku: '',
                       name: '',
                       price: undefined,
+                      price_original: null,
+                      price_discounted: false,
+                      price_discount_display: 'amount',
                       price_discount: undefined,
                       price_type: 'regular',
                       expire_at: undefined,
@@ -686,7 +708,13 @@ export default function ProductsForm({
                                                 propKey={'value'}
                                                 disabled={!isEditable || !!product}
                                                 value={form.values.price_type}
-                                                onChange={(price_type: ProductPriceType) => form.update({ price_type })}
+                                                onChange={(price_type: ProductPriceType) => {
+                                                    form.update({ price_type });
+
+                                                    if (price_type !== 'regular') {
+                                                        form.update({ price_discounted: false });
+                                                    }
+                                                }}
                                                 options={priceTypes}
                                                 dusk="selectControlPriceType"
                                             />
@@ -833,6 +861,102 @@ export default function ProductsForm({
                                     )}
                                 </div>
                             </div>
+
+                            {form.values.price_type === 'regular' && (
+                                <Fragment>
+                                    <div className="row">
+                                        <div className="col col-xs-12 col-sm-6">
+                                            <FormGroup
+                                                label={translate('product_edit.visual_discount.enabled')}
+                                                input={(id) => (
+                                                    <SelectControl
+                                                        id={id}
+                                                        disabled={!isEditable}
+                                                        propKey="value"
+                                                        propValue="label"
+                                                        value={form.values.price_discounted}
+                                                        options={[
+                                                            {
+                                                                value: false,
+                                                                label: translate('product_edit.visual_discount.no'),
+                                                            },
+                                                            {
+                                                                value: true,
+                                                                label: translate('product_edit.visual_discount.yes'),
+                                                            },
+                                                        ]}
+                                                        onChange={(price_discounted: boolean) =>
+                                                            form.update({ price_discounted })
+                                                        }
+                                                    />
+                                                )}
+                                            />
+                                        </div>
+                                    </div>
+
+                                    {form.values.price_discounted && (
+                                        <div className="row">
+                                            <div className="col col-xs-12 col-sm-6">
+                                                <FormGroup
+                                                    label={translate('product_edit.visual_discount.original')}
+                                                    required={true}
+                                                    error={form.errors.price_original}
+                                                    input={(id) => (
+                                                        <input
+                                                            id={id}
+                                                            className="form-control"
+                                                            disabled={!isEditable}
+                                                            value={form.values.price_original ?? ''}
+                                                            onChange={(e) =>
+                                                                form.update({
+                                                                    price_original: e.target.value
+                                                                        ? parseFloat(e.target.value)
+                                                                        : '',
+                                                                })
+                                                            }
+                                                            type="number"
+                                                            step="0.01"
+                                                        />
+                                                    )}
+                                                />
+                                            </div>
+
+                                            <div className="col col-xs-12 col-sm-6">
+                                                <FormGroup
+                                                    label={translate('product_edit.visual_discount.display')}
+                                                    error={form.errors.price_discount_display}
+                                                    input={(id) => (
+                                                        <SelectControl
+                                                            id={id}
+                                                            disabled={!isEditable}
+                                                            propKey="value"
+                                                            propValue="label"
+                                                            value={form.values.price_discount_display}
+                                                            options={[
+                                                                {
+                                                                    value: 'amount',
+                                                                    label: translate(
+                                                                        'product_edit.visual_discount.amount',
+                                                                    ),
+                                                                },
+                                                                {
+                                                                    value: 'percentage',
+                                                                    label: translate(
+                                                                        'product_edit.visual_discount.percentage',
+                                                                    ),
+                                                                },
+                                                            ]}
+                                                            onChange={(
+                                                                price_discount_display: ProductDiscountDisplay,
+                                                            ) => form.update({ price_discount_display })}
+                                                        />
+                                                    )}
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
+                                </Fragment>
+                            )}
 
                             {!isInformational && (
                                 <Fragment>
@@ -1159,7 +1283,7 @@ export default function ProductsForm({
                                                 propKey={'value'}
                                                 allowSearch={false}
                                                 value={form.values.reservation_policy}
-                                                onChange={(reservation_policy: string) => {
+                                                onChange={(reservation_policy: ReservationPolicy) => {
                                                     form.update({ reservation_policy });
                                                 }}
                                                 options={reservationPolicies}
@@ -1183,7 +1307,7 @@ export default function ProductsForm({
                                                 propValue={'label'}
                                                 id={id}
                                                 value={form.values.reservation_note}
-                                                onChange={(reservation_note: string) => {
+                                                onChange={(reservation_note: ReservationNoteMode) => {
                                                     form.update({ reservation_note });
                                                 }}
                                                 options={reservationNoteOptions}
@@ -1251,7 +1375,9 @@ export default function ProductsForm({
                                                                 propKey={'value'}
                                                                 propValue={'label'}
                                                                 value={form.values.reservation_phone}
-                                                                onChange={(reservation_phone: string) => {
+                                                                onChange={(
+                                                                    reservation_phone: ReservationFieldRequirement,
+                                                                ) => {
                                                                     form.update({ reservation_phone });
                                                                 }}
                                                                 options={reservationPhoneOptions}
@@ -1268,7 +1394,9 @@ export default function ProductsForm({
                                                                 propKey={'value'}
                                                                 propValue={'label'}
                                                                 value={form.values.reservation_address}
-                                                                onChange={(reservation_address: string) => {
+                                                                onChange={(
+                                                                    reservation_address: ReservationFieldRequirement,
+                                                                ) => {
                                                                     form.update({ reservation_address });
                                                                 }}
                                                                 options={reservationAddressOptions}
@@ -1285,7 +1413,9 @@ export default function ProductsForm({
                                                                 propKey={'value'}
                                                                 propValue={'label'}
                                                                 value={form.values.reservation_birth_date}
-                                                                onChange={(reservation_birth_date: string) => {
+                                                                onChange={(
+                                                                    reservation_birth_date: ReservationFieldRequirement,
+                                                                ) => {
                                                                     form.update({ reservation_birth_date });
                                                                 }}
                                                                 options={reservationBirthDateOptions}
@@ -1302,7 +1432,9 @@ export default function ProductsForm({
                                                                 propKey={'value'}
                                                                 propValue={'label'}
                                                                 value={form.values.reservation_fields_config}
-                                                                onChange={(reservation_fields_config: string) => {
+                                                                onChange={(
+                                                                    reservation_fields_config: ReservationToggle,
+                                                                ) => {
                                                                     form.update({ reservation_fields_config });
                                                                 }}
                                                                 options={reservationFieldsConfigOptions}
@@ -1341,7 +1473,7 @@ export default function ProductsForm({
                                             propValue={'label'}
                                             disabled={!isEditable}
                                             value={form.values.reservation_extra_payments}
-                                            onChange={(reservation_extra_payments: string) => {
+                                            onChange={(reservation_extra_payments: ReservationToggle) => {
                                                 form.update({ reservation_extra_payments });
                                             }}
                                             options={extraPaymentsOptions}
