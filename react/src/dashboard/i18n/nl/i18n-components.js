@@ -68,9 +68,9 @@ export default {
             remaining: 'Totaal resterend bedrag op het fonds.',
             requester_count: 'Aantal inwoners met een aanvraag.',
             implementation: 'Gekoppelde implementatie/webshop.',
-            status: 'Status van het fonds.',
-            available: 'Beschikbaar',
-            sponsor: 'Sponsor',
+            status: 'Status van de aanvraag van het fonds.',
+            available: 'Een instelling voor de aanbieder om het aanbod beschikbaar te laten zijn op de webshop.',
+            sponsor: 'Naam van de sponsor',
         },
         filters: {
             search: 'Zoeken',
