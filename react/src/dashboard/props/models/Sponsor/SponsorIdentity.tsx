@@ -20,6 +20,8 @@ export type ProfileBankAccount = {
     updated_at_locale: string;
 };
 
+export type ProfileRecordSourceType = 'entra' | 'requester_import' | 'fund_request' | 'employee' | 'requester';
+
 export type ProfileRecord = {
     id: number;
     value: string;
@@ -28,6 +30,7 @@ export type ProfileRecord = {
     name: string;
     timestamp: number;
     source?: string | null;
+    source_type?: ProfileRecordSourceType;
     employee?: {
         id: number;
         email: string;
