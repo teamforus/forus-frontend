@@ -5,7 +5,7 @@ import ApiResponse, { ApiResponseSingle, RequestConfig, ResponseSimple } from '.
 import Note from '../props/models/Note';
 import FundRequestRecord from '../props/models/FundRequestRecord';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 
 export type FundRequestTotals = {
     all: number;
@@ -43,7 +43,7 @@ export class FundRequestValidatorService<T = FundRequest> {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/fund-requests`, data, config);
     }
 
-    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/fund-requests/export-fields`);
     }
 

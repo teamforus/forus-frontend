@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Employee from '../props/models/Employee';
 import ApiRequestService from './ApiRequestService';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 
 export class EmployeeService<T = Employee> {
     /**
@@ -53,7 +53,7 @@ export class EmployeeService<T = Employee> {
         return this.apiRequest.delete(`${this.prefix}/${organizationId}/employees/${id}`);
     }
 
-    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/employees/export-fields`);
     }
 

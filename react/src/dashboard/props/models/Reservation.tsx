@@ -3,6 +3,7 @@ import Product from './Product';
 import Transaction from './Transaction';
 import FileModel from './File';
 import ReservationField from './ReservationField';
+import Voucher from './Voucher';
 
 export interface ReservationCustomFieldValue {
     id?: number;
@@ -17,6 +18,7 @@ export default interface Reservation {
     amount_extra?: number;
     amount_extra_locale?: number;
     voucher_id?: number;
+    voucher?: Pick<Voucher, 'id' | 'number'>;
     extra_payment?: ExtraPayment;
     state?: string;
     state_locale?: string;
