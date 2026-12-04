@@ -7,7 +7,6 @@ export default {
     back: 'Terug',
     header: {
         digid: {
-            title: 'Inloggen met DigiD',
             description: 'In welke gemeente woon je?',
         },
     },

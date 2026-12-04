@@ -8,6 +8,7 @@ import type { AuthPageLoginOption } from '../../../../../../dashboard/services/C
 
 export default function StartOptions({
     title,
+    organizationName,
     loginTitle,
     authOptions,
     loading,
@@ -16,8 +17,10 @@ export default function StartOptions({
     onQr,
     onDigid,
     onEntra,
+    onBack,
 }: {
     title: string;
+    organizationName?: string;
     loginTitle: string;
     authOptions: Array<AuthPageLoginOption>;
     loading: boolean;
@@ -26,6 +29,7 @@ export default function StartOptions({
     onQr: () => void;
     onDigid: () => void;
     onEntra: () => void;
+    onBack?: () => void;
 }) {
     const assetUrl = useAssetUrl();
     const translate = useTranslate();
@@ -110,7 +114,9 @@ export default function StartOptions({
                         <div className="auth-row">
                             <div className="auth-col">
                                 <h2 className="auth-text">
-                                    <div className="auth-heading">{loginTitle}</div>
+                                    <div className="auth-heading">
+                                        {organizationName ? `${loginTitle} - ${organizationName}` : loginTitle}
+                                    </div>
                                 </h2>
                                 <div className={classNames('auth-options', loading && 'disabled')}>
                                     {authOptions.map((option) => renderOption(option))}
@@ -120,6 +126,24 @@ export default function StartOptions({
                             </div>
                         </div>
                     </div>
+                    {onBack && (
+                        <div className="auth-pane-footer">
+                            <div className="flex flex-horizontal flex-center">
+                                <div className="flex flex-grow">
+                                    <div
+                                        role={'button'}
+                                        tabIndex={0}
+                                        onKeyDown={clickOnKeyEnter}
+                                        className="button button-text button-text-padless"
+                                        onClick={onBack}>
+                                        <em className="mdi mdi-chevron-left icon-lefts" />
+                                        {translate('auth.back')}
+                                    </div>
+                                </div>
+                                <div className="flex">&nbsp;</div>
+                            </div>
+                        </div>
+                    )}
                 </div>
             </div>
         </div>
