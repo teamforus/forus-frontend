@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ApiRequestService from './ApiRequestService';
 import Transaction from '../props/models/Transaction';
 import Papa from 'papaparse';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 
 export class TransactionService<T = Transaction> {
@@ -67,7 +67,10 @@ export class TransactionService<T = Transaction> {
         });
     }
 
-    public exportFields(type: string, organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(
+        type: string,
+        organization_id: number,
+    ): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/${type}/transactions/export-fields`);
     }
 

@@ -2,7 +2,7 @@ import ApiResponse, { ApiResponseSingle, RequestConfig, ResponseSimple } from '.
 import { useState } from 'react';
 import ApiRequestService from './ApiRequestService';
 import TransactionBulk from '../props/models/TransactionBulk';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 
 export class TransactionBulkService<T = TransactionBulk> {
@@ -65,7 +65,7 @@ export class TransactionBulkService<T = TransactionBulk> {
     }
 
     // get export fields
-    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/sponsor/transaction-bulks/export-fields`);
     }
 

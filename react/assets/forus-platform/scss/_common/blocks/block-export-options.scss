@@ -21,8 +21,24 @@
             width: 100%;
 
             & > table {
+                display: block;
                 width: 100%;
                 border-collapse: collapse;
+
+                & > tbody {
+                    display: grid;
+                    grid-template-columns: repeat(var(--export-fields-per-row, 1), minmax(0, 1fr));
+                    column-gap: 10px;
+
+                    & > tr {
+                        display: contents;
+
+                        & > td {
+                            display: block;
+                            min-width: 0;
+                        }
+                    }
+                }
             }
 
             .export-option {
@@ -139,10 +155,7 @@
                 gap: 10px;
 
                 & > table {
-                    display: block;
-
                     & > tbody {
-                        display: grid;
                         grid-template-columns: repeat(
                             auto-fill,
                             minmax(
@@ -157,15 +170,6 @@
                             )
                         );
                         gap: 4px 10px;
-
-                        & > tr {
-                            display: contents;
-
-                            & > td {
-                                display: block;
-                                min-width: 0;
-                            }
-                        }
                     }
                 }
 

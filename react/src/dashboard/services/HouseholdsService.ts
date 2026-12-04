@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ApiRequestService from './ApiRequestService';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 import Household from '../props/models/Sponsor/Household';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 
 export class HouseholdsService<T = Household> {
     /**
@@ -44,7 +44,7 @@ export class HouseholdsService<T = Household> {
         });
     }
 
-    public exportFields(organizationId: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organizationId: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/sponsor/households/export-fields`);
     }
 

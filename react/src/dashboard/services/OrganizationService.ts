@@ -8,7 +8,7 @@ import FundProvider from '../props/models/FundProvider';
 import { ProviderFinancial } from '../components/pages/financial-dashboard/types/FinancialStatisticTypes';
 import SponsorProduct from '../props/models/Sponsor/SponsorProduct';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import { DashboardRoutes } from '../modules/state_router/RouterBuilder';
 
 export class OrganizationService<T = Organization> {
@@ -131,7 +131,7 @@ export class OrganizationService<T = Organization> {
         return this.apiRequest.get(`${this.prefix}/${id}/sponsor/providers/${provider_organization_id}`, data);
     }
 
-    public providerExportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public providerExportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/sponsor/providers/export-fields`);
     }
 
@@ -149,7 +149,9 @@ export class OrganizationService<T = Organization> {
         return this.apiRequest.get(`${this.prefix}/${id}/sponsor/providers/finances`, data, config);
     }
 
-    public financeProvidersExportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public financeProvidersExportFields(
+        organization_id: number,
+    ): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/sponsor/providers/finances-export-fields`);
     }
 

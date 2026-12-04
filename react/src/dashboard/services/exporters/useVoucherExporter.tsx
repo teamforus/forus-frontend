@@ -177,15 +177,19 @@ export default function useVoucherExporter() {
             };
 
             voucherService.exportFields(organization_id, { ...filters, type: type }).then((res) => {
-                const fields = res.data.data.filter((field) => !field.is_record_field);
+                const groups = res.data.data.map((group) => ({
+                    ...group,
+                    fields: group.fields.filter((field) => !field.is_record_field),
+                }));
+
                 const extra_fields = allow_voucher_records
-                    ? res.data.data.filter((field) => field.is_record_field)
+                    ? res.data.data.flatMap((group) => group.fields).filter((field) => field.is_record_field)
                     : [];
 
                 openModal((modal) => (
                     <ModalExportDataSelect
                         modal={modal}
-                        sections={makeSections(fields, extra_fields, dataFormats, qrFormats)}
+                        sections={makeSections(groups, extra_fields, dataFormats, qrFormats)}
                         onSuccess={onSuccess}
                     />
                 ));

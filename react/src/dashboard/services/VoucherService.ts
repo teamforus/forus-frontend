@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ApiRequestService from './ApiRequestService';
 import Papa from 'papaparse';
 import Product from '../props/models/Product';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import Transaction from '../props/models/Transaction';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 import SponsorVoucher from '../props/models/Sponsor/SponsorVoucher';
@@ -167,7 +167,7 @@ export class VoucherService<T = SponsorVoucher> {
     public exportFields(
         organizationId: number,
         filters: object = {},
-    ): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    ): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/sponsor/vouchers/export-fields`, filters);
     }
 
