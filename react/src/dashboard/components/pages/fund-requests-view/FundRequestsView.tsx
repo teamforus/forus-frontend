@@ -128,6 +128,12 @@ export default function FundRequestsView() {
         const isAssigned = employee?.identity_address === authIdentity?.address;
         const hasPartnerBSN = recordTypes.includes('partner_bsn');
 
+        const canUndoDisregard =
+            isAssigned &&
+            isDisregarded &&
+            !fundRequest.replaced &&
+            activeOrganization.permissions.includes(Permission.VALIDATE_RECORDS);
+
         fundRequest.fund.criteria = fundRequest.fund.criteria.map((criterion) => {
             const operators = {
                 '>': 'moet meer dan',
@@ -181,7 +187,7 @@ export default function FundRequestsView() {
 
             assignable_employees: assignableEmployees,
             can_disregarded: isAssigned && isPending,
-            can_disregarded_undo: isAssigned && isDisregarded,
+            can_disregarded_undo: canUndoDisregard,
 
             is_assignable: isPending && !employee,
             is_assignable_as_supervisor: !employee && isPending && hasAssignableEmployees && isValidatorsSupervisor,
@@ -193,11 +199,9 @@ export default function FundRequestsView() {
             can_resign_as_supervisor: isPending && employee && isValidatorsSupervisor,
             has_actions:
                 !isExpired &&
-                ((isPending && isAssigned) ||
-                    (isAssigned && isDisregarded) ||
-                    (!isAssigned && isDisregarded && fundRequest.replaced)),
+                ((isPending && isAssigned) || canUndoDisregard || (isDisregarded && fundRequest.replaced)),
         };
-    }, [activeOrganization.bsn_enabled, authIdentity?.address, fundRequest, isValidatorsSupervisor]);
+    }, [activeOrganization, authIdentity?.address, fundRequest, isValidatorsSupervisor]);
 
     const updateNotesRef = useRef<() => void>(null);
     const fetchEmailsRef = useRef<() => void>(null);
