@@ -19,6 +19,7 @@ export default interface Implementation {
     email_signature_html?: string;
     email_color_default?: string;
     email_signature_default?: string;
+    email_signature_default_html?: string;
     email_logo_default?: Media;
     title?: string;
     description?: string;
