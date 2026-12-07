@@ -22,6 +22,8 @@ export default interface Transaction extends BaseTransaction {
     amount_locale: string;
     amount_extra_cash?: string;
     amount_extra_cash_locale?: string;
+    amount_external?: string | null;
+    amount_external_locale?: string | null;
     timestamp: number;
     cancelable: boolean;
     attempts: number;

@@ -274,6 +274,12 @@ export default function TransactionDetailsPane({
                         </KeyValueItem>
                     )}
 
+                    {transaction.amount_external != null && (
+                        <KeyValueItem label={translate('components.product_payment.external')}>
+                            {transaction.amount_external_locale}
+                        </KeyValueItem>
+                    )}
+
                     {transaction.reservation && isProvider && showReservationPageButton && (
                         <KeyValueItem label={translate('financial_dashboard_transaction.labels.reservation')}>
                             <StateNavLink
