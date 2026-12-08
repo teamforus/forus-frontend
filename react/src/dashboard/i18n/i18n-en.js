@@ -4,6 +4,7 @@ import pages from './en/i18n-pages';
 
 export default {
     products: {
+        all: 'All',
         labels: {
             discount: 'Discount',
         },
@@ -32,9 +33,6 @@ export default {
 
     // PAGES
     ...pages,
-    products: {
-        all: 'All',
-    },
 
     // MODALS
     modals: {
