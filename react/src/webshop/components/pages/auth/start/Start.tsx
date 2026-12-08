@@ -299,6 +299,8 @@ export default function Start() {
 
         if (reset) {
             setAuthEmailSent(false);
+            setTvsOrganizationId(null);
+            setStartDigidOnSelect(false);
             setState('start');
         }
 

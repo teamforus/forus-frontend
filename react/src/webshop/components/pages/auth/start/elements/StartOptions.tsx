@@ -130,15 +130,14 @@ export default function StartOptions({
                         <div className="auth-pane-footer">
                             <div className="flex flex-horizontal flex-center">
                                 <div className="flex flex-grow">
-                                    <div
-                                        role={'button'}
-                                        tabIndex={0}
-                                        onKeyDown={clickOnKeyEnter}
+                                    <button
+                                        type="button"
                                         className="button button-text button-text-padless"
+                                        disabled={loading}
                                         onClick={onBack}>
                                         <em className="mdi mdi-chevron-left icon-lefts" />
                                         {translate('auth.back')}
-                                    </div>
+                                    </button>
                                 </div>
                                 <div className="flex">&nbsp;</div>
                             </div>
