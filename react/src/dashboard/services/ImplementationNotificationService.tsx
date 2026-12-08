@@ -11,8 +11,15 @@ import { renderToString } from 'react-dom/server';
 import Implementation from '../props/models/Implementation';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 import { makeQrCodeContent } from '../helpers/utils';
+import DOMPurify from 'dompurify';
 
 export class ImplementationNotificationService<T = SystemNotification> {
+    private static readonly previewLabelPattern = /(\[\w+])/g;
+
+    private static readonly variableKeysByLabel = new Map(
+        Object.entries(variables).map(([key, label]) => [label, key.slice(1)]),
+    );
+
     /**
      * @param apiRequest
      */
@@ -79,13 +86,48 @@ export class ImplementationNotificationService<T = SystemNotification> {
         return this.replaceTemplateValues(template.replace(/\\/g, ''), vars, false);
     }
 
-    public contentToPreview(content: string, variableValues = {}) {
-        return this.replaceTemplateValues(
-            content,
-            Object.keys(variableValues).reduce((vars, key) => {
-                return { ...vars, [variables[`:${key}`]]: variableValues[key] };
-            }, {}),
+    public contentToPreview(content: string, variableValues: Record<string, string> = {}): string {
+        return content.replace(ImplementationNotificationService.previewLabelPattern, (label) =>
+            this.previewVariableText(label, variableValues),
         );
+    }
+
+    public mailBodyToPreview(
+        content: string,
+        implementation: Implementation,
+        variableValues?: Record<string, string>,
+    ): string {
+        const sanitize = (html: string) => {
+            return DOMPurify.sanitize(html, { RETURN_DOM_FRAGMENT: true, FORBID_TAGS: ['style'] });
+        };
+
+        const fragment = sanitize(content);
+        const walker = document.createTreeWalker(fragment, NodeFilter.SHOW_TEXT);
+        const textNodes: Text[] = [];
+
+        while (walker.nextNode()) {
+            const node = walker.currentNode as Text;
+
+            if (node.data.includes('[')) {
+                textNodes.push(node);
+            }
+        }
+
+        for (const node of textNodes) {
+            const labels = node.data.split(ImplementationNotificationService.previewLabelPattern);
+
+            node.replaceWith(
+                ...labels.map((label) => {
+                    const block = this.mailPreviewBlockHtml(label, implementation);
+
+                    return block === null ? this.previewVariableText(label, variableValues) : sanitize(block);
+                }),
+            );
+        }
+
+        const template = document.createElement('template');
+        template.content.appendChild(fragment);
+        return template.innerHTML;
     }
 
     public makeCustomNotification = (title: string, template_html: string, markdownService: MarkdownService) => {
@@ -127,47 +169,52 @@ export class ImplementationNotificationService<T = SystemNotification> {
         return data.reduce((template, value) => template.replaceAll(value.from, value.to), template);
     }
 
-    public labelsToBlocks(template: string, implementation: Implementation = null) {
-        const { email_signature, email_signature_default } = implementation;
-        const { email_color, email_color_default } = implementation;
-        const { email_logo, email_logo_default } = implementation;
+    private previewVariableText(label: string, values?: Record<string, string>): string {
+        const key = ImplementationNotificationService.variableKeysByLabel.get(label);
+        return key ? (values?.[key] ?? label) : label;
+    }
 
-        const logo = implementation ? (email_logo ? email_logo : email_logo_default) : null;
-        const color = implementation ? (email_color ? email_color : email_color_default) : null;
-        const signature = implementation ? (email_signature ? email_signature : email_signature_default) : null;
-
-        return template
-            .replaceAll(
-                '[webshop_button]',
-                [
-                    `<div class="text-center">`,
-                    `<span class="mail_btn" style="${
-                        color ? `background-color: ${color}` : ''
-                    };">Ga naar webshop</span>`,
-                    `</div>`,
-                ].join(''),
-            )
-            .replaceAll(
-                '[email_logo]',
-                renderToString(
+    private mailPreviewBlockHtml(label: string, implementation: Implementation): string | null {
+        switch (label) {
+            case variables[':webshop_button']:
+            case '[webshop_button]':
+                return renderToString(
+                    <div className="text-center">
+                        <span
+                            className="mail_btn"
+                            style={{
+                                backgroundColor: implementation.email_color || implementation.email_color_default,
+                            }}>
+                            Ga naar webshop
+                        </span>
+                    </div>,
+                );
+            case variables[':email_logo']:
+                return renderToString(
                     <img
-                        src={logo?.sizes?.large || ''}
+                        src={(implementation.email_logo || implementation.email_logo_default)?.sizes?.large || ''}
                         alt={'email_logo'}
                         style={{ width: '300px', display: 'block', margin: '0 auto' }}
                     />,
-                ),
-            )
-            .replaceAll('[email_signature]', signature)
-            .replaceAll(
-                '[qr_code]',
-                renderToString(
+                );
+            case variables[':qr_token']:
+                return renderToString(
                     <QRCodeSVG
                         value={makeQrCodeContent('voucher', '0xbfeb14d52b8f8fb8b95d377a21c2260f33bf2362')}
                         level={'M'}
                         size={300}
                     />,
-                ),
-            );
+                );
+            case variables[':email_signature']:
+            case '[email_signature]':
+                return (
+                    (implementation.email_signature
+                        ? implementation.email_signature_html
+                        : implementation.email_signature_default_html) ?? ''
+                );
+            default:
+                return null;
+        }
     }
 
     public templatesToFront(templates: Array<NotificationTemplate>) {

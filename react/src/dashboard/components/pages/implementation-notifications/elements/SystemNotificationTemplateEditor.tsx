@@ -301,7 +301,7 @@ export default function SystemNotificationTemplateEditor({
                     <ModalMailPreview
                         modal={modal}
                         title={titleInputRef?.current?.value}
-                        content_html={implementationNotificationsService.labelsToBlocks(
+                        content_html={implementationNotificationsService.mailBodyToPreview(
                             $editor.summernote('code'),
                             implementation,
                         )}
@@ -344,12 +344,10 @@ export default function SystemNotificationTemplateEditor({
 
             if (template.type === 'mail') {
                 setContentPreview(
-                    implementationNotificationsService.labelsToBlocks(
-                        implementationNotificationsService.contentToPreview(
-                            template?.content_html || '',
-                            variableValues,
-                        ),
+                    implementationNotificationsService.mailBodyToPreview(
+                        template?.content_html || '',
                         implementation,
+                        variableValues,
                     ),
                 );
             }
