@@ -1,18 +1,21 @@
 import React from 'react';
+import classNames from 'classnames';
 import useTranslate from '../../../../../../dashboard/hooks/useTranslate';
 import { clickOnKeyEnter } from '../../../../../../dashboard/helpers/wcag';
 import { AppConfigProp } from '../../../../../../dashboard/services/ConfigService';
 import useAssetUrl from '../../../../../hooks/useAssetUrl';
 
-export default function StartTvs({
+export default function StartOrganizations({
+    title,
     organizations,
+    loading,
     authInfo,
-    onBack,
     onSelect,
 }: {
-    organizations?: AppConfigProp['digid_tvs_organizations'];
+    title: string;
+    organizations: AppConfigProp['digid_tvs_organizations'];
+    loading: boolean;
     authInfo: React.ReactNode;
-    onBack: () => void;
     onSelect: (organizationId: number) => void;
 }) {
     const assetUrl = useAssetUrl();
@@ -21,7 +24,7 @@ export default function StartTvs({
     return (
         <div className="block block-auth">
             <div className="auth-wrapper">
-                <h1 className="auth-title">{translate('auth.header.digid.title')}</h1>
+                <h1 className="auth-title">{title}</h1>
 
                 <div className="auth-pane">
                     <div className="auth-pane-body">
@@ -30,7 +33,7 @@ export default function StartTvs({
                                 <h2 className="auth-text">
                                     <div className="auth-heading">{translate('auth.header.digid.description')}</div>
                                 </h2>
-                                <div className="auth-options">
+                                <div className={classNames('auth-options', loading && 'disabled')}>
                                     {organizations?.map((organization) => (
                                         <div
                                             key={organization.id}
@@ -56,28 +59,12 @@ export default function StartTvs({
                                         </div>
                                     ))}
                                 </div>
+
+                                {authInfo}
                             </div>
-                        </div>
-                    </div>
-                    <div className="auth-pane-footer">
-                        <div className="flex flex-horizontal flex-center">
-                            <div className="flex flex-grow">
-                                <div
-                                    role={'button'}
-                                    tabIndex={4}
-                                    onKeyDown={clickOnKeyEnter}
-                                    className="button button-text button-text-padless"
-                                    onClick={onBack}>
-                                    <em className="mdi mdi-chevron-left icon-lefts" />
-                                    {translate('auth.back')}
-                                </div>
-                            </div>
-                            <div className="flex">&nbsp;</div>
                         </div>
                     </div>
                 </div>
-
-                {authInfo}
             </div>
         </div>
     );
