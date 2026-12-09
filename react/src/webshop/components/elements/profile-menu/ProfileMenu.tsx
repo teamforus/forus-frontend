@@ -6,10 +6,12 @@ import useEnvData from '../../../hooks/useEnvData';
 import useAppConfigs from '../../../hooks/useAppConfigs';
 import useAuthIdentity2FAState from '../../../hooks/useAuthIdentity2FAState';
 import useAuthIdentity from '../../../hooks/useAuthIdentity';
+import useWalletRoutes from '../../../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
 import classNames from 'classnames';
 
 export default function ProfileMenu({ className }: { className?: string }) {
+    const walletRoutes = useWalletRoutes();
     const envData = useEnvData();
     const appConfigs = useAppConfigs();
     const auth2FAState = useAuthIdentity2FAState();
@@ -20,13 +22,19 @@ export default function ProfileMenu({ className }: { className?: string }) {
 
     return (
         <div className={classNames('profile-menu', className)}>
-            <StateNavLink
-                name={WebshopRoutes.VOUCHERS}
-                className="profile-menu-item"
-                aria-current={navigateState?.name == WebshopRoutes.VOUCHERS ? 'page' : null}>
-                {translate('profile_menu.buttons.vouchers')}
-                <em className="mdi mdi-arrow-right" aria-hidden="true" />
-            </StateNavLink>
+            {walletRoutes.map((walletRoute) => (
+                <StateNavLink
+                    key={walletRoute}
+                    name={walletRoute}
+                    className="profile-menu-item"
+                    dataDusk={walletRoute === WebshopRoutes.VOUCHER_PASSES ? 'menuBtnVoucherPasses' : undefined}
+                    aria-current={navigateState?.name == walletRoute ? 'page' : null}>
+                    {walletRoute === WebshopRoutes.VOUCHER_PASSES
+                        ? translate('voucher_passes.title')
+                        : translate('profile_menu.buttons.vouchers')}
+                    <em className="mdi mdi-arrow-right" aria-hidden="true" />
+                </StateNavLink>
+            ))}
 
             <StateNavLink
                 name={WebshopRoutes.BOOKMARKED_PRODUCTS}

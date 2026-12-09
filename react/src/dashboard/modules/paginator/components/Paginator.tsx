@@ -73,11 +73,7 @@ export default function Paginator({
 
     useEffect(() => {
         setPages(getPages(meta, countButtons));
-
-        if (meta.last_page < meta.current_page) {
-            updateFilters({ page: 1, per_page: meta.per_page });
-        }
-    }, [meta, countButtons, getPages, updateFilters]);
+    }, [meta, countButtons, getPages]);
 
     useEffect(() => {
         if (perPageKey && !perPageOptions.map((option) => option.key).includes(filters.per_page)) {

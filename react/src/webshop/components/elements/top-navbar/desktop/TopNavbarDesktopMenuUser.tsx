@@ -15,6 +15,7 @@ import useAppConfigs from '../../../../hooks/useAppConfigs';
 import useEnvData from '../../../../hooks/useEnvData';
 import IdentityAvatar from '../../../../../../assets/forus-webshop/resources/_webshop-common/assets/img/identity-avatar.svg';
 import IdentityAvatarAccount from '../../../../../../assets/forus-webshop/resources/webshop-vergoedingen/assets/img/identity-avatar.svg';
+import useWalletRoutes from '../../../../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../../../../modules/state_router/RouterBuilder';
 
 export const TopNavbarDesktopMenuUser = () => {
@@ -24,6 +25,7 @@ export const TopNavbarDesktopMenuUser = () => {
     const { signOut } = useContext(authContext);
     const { userMenuOpened, setUserMenuOpened } = useContext(mainContext);
 
+    const walletRoutes = useWalletRoutes();
     const envData = useEnvData();
     const appConfigs = useAppConfigs();
 
@@ -108,14 +110,26 @@ export const TopNavbarDesktopMenuUser = () => {
 
                             {authIdentity?.email && <div className="auth-user-menu-separator" />}
 
-                            <StateNavLink
-                                id="vouchers"
-                                name={WebshopRoutes.VOUCHERS}
-                                className="auth-user-menu-item"
-                                tabIndex={0}>
-                                <em className="mdi mdi-ticket-percent-outline" />
-                                {translate('top_navbar.user_menu.my_vouchers')}
-                            </StateNavLink>
+                            {walletRoutes.map((walletRoute) => (
+                                <StateNavLink
+                                    key={walletRoute}
+                                    id={walletRoute === WebshopRoutes.VOUCHERS ? 'vouchers' : undefined}
+                                    name={walletRoute}
+                                    className="auth-user-menu-item"
+                                    dataDusk={
+                                        walletRoute === WebshopRoutes.VOUCHER_PASSES
+                                            ? 'desktopMenuVoucherPasses'
+                                            : undefined
+                                    }
+                                    tabIndex={0}>
+                                    <em
+                                        className={`mdi ${walletRoute === WebshopRoutes.VOUCHERS ? 'mdi-ticket-percent-outline' : 'mdi-card-bulleted-outline'}`}
+                                    />
+                                    {walletRoute === WebshopRoutes.VOUCHER_PASSES
+                                        ? translate('voucher_passes.title')
+                                        : translate('top_navbar.user_menu.my_vouchers')}
+                                </StateNavLink>
+                            ))}
 
                             <div
                                 id="open_pincode_popup"

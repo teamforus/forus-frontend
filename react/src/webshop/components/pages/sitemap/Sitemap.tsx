@@ -6,9 +6,11 @@ import useEnvData from '../../../hooks/useEnvData';
 import useAuthIdentity from '../../../hooks/useAuthIdentity';
 import BlockShowcase from '../../elements/block-showcase/BlockShowcase';
 import Section from '../../elements/sections/Section';
+import useWalletRoutes from '../../../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
 
 export default function Sitemap() {
+    const walletRoutes = useWalletRoutes();
     const envData = useEnvData();
     const appConfigs = useAppConfigs();
     const authIdentity = useAuthIdentity();
@@ -77,11 +79,15 @@ export default function Sitemap() {
                     </ul>
                     {authIdentity && (
                         <ul>
-                            <li>
-                                <StateNavLink name={WebshopRoutes.VOUCHERS}>
-                                    {translate('profile_menu.buttons.vouchers')}
-                                </StateNavLink>
-                            </li>
+                            {walletRoutes.map((walletRoute) => (
+                                <li key={walletRoute}>
+                                    <StateNavLink name={walletRoute}>
+                                        {walletRoute === WebshopRoutes.VOUCHER_PASSES
+                                            ? translate('voucher_passes.title')
+                                            : translate('profile_menu.buttons.vouchers')}
+                                    </StateNavLink>
+                                </li>
+                            ))}
 
                             <li>
                                 <StateNavLink name={WebshopRoutes.RESERVATIONS}>

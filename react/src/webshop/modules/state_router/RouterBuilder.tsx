@@ -23,6 +23,8 @@ export enum WebshopRoutes {
     PROVIDER = 'provider',
     PROVIDER_OFFICE = 'provider-office',
     VOUCHERS = 'vouchers',
+    VOUCHER_PASSES = 'voucher-passes',
+    VOUCHER_PASS = 'voucher-pass',
     VOUCHER = 'voucher',
     EXPLANATION = 'explanation',
     PRIVACY = 'privacy',

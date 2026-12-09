@@ -237,6 +237,7 @@ export type AppConfigProp = {
     show_providers_map: boolean;
     show_provider_map: boolean;
     show_office_map: boolean;
+    webshop_wallet_mode?: 'vouchers_only' | 'passes_only' | 'both_vouchers_primary' | 'both_passes_primary';
     show_voucher_map: boolean;
     show_product_map: boolean;
     show_fund_image_list: boolean;

@@ -28,6 +28,7 @@ import records from './nl/pages/records.mjs';
 import products from './nl/pages/products.mjs';
 import voucher from './nl/pages/voucher.mjs';
 import vouchers from './nl/pages/vouchers.mjs';
+import voucher_passes from './nl/pages/voucher-passes.mjs';
 import reservations from './nl/pages/reservations.mjs';
 import reservation from './nl/pages/reservation.mjs';
 import physical_cards from './nl/pages/physical-cards.mjs';
@@ -132,6 +133,8 @@ export default {
         'products-show': 'Aanbieding{{pageTitleSuffix}}',
         'products-apply': 'Aanbieding kopen{{pageTitleSuffix}}',
         vouchers: 'Mijn tegoed{{pageTitleSuffix}}',
+        'voucher-passes': 'Mijn passen{{pageTitleSuffix}}',
+        'voucher-pass': 'Mijn pas{{pageTitleSuffix}}',
         voucher: 'Uw tegoed - {{fund_name}}{{pageTitleSuffix}}',
         reservations: 'Reserveringen{{pageTitleSuffix}}',
         provider: 'Aanbieder - {{provider_name}}{{pageTitleSuffix}}',
@@ -493,6 +496,7 @@ export default {
     records: records,
     voucher: voucher,
     vouchers: vouchers,
+    voucher_passes: voucher_passes,
 
     payouts: payouts,
     reservation: reservation,

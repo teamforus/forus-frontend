@@ -1,12 +1,10 @@
-import React, { Fragment, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import React, { Fragment, useCallback, useContext, useRef } from 'react';
 import useAppConfigs from '../../../../hooks/useAppConfigs';
 import { mainContext } from '../../../../contexts/MainContext';
 import StateNavLink from '../../../../modules/state_router/StateNavLink';
 import useTranslate from '../../../../../dashboard/hooks/useTranslate';
 import useEnvData from '../../../../hooks/useEnvData';
 import useAuthIdentity from '../../../../hooks/useAuthIdentity';
-import { useVoucherService } from '../../../../services/VoucherService';
-import Voucher from '../../../../../dashboard/props/models/Voucher';
 import { useStateRoutes } from '../../../../modules/state_router/Router';
 import { authContext } from '../../../../contexts/AuthContext';
 import useOpenModal from '../../../../../dashboard/hooks/useOpenModal';
@@ -17,9 +15,11 @@ import { clickOnKeyEnter } from '../../../../../dashboard/helpers/wcag';
 import useSelectControlKeyEventHandlers from '../../../../../dashboard/components/elements/select-control/hooks/useSelectControlKeyEventHandlers';
 import TopNavbarMobileButtons from './TopNavbarMobileButtons';
 import useMobileLangSelector from '../../../../hooks/useMobileLangSelector';
+import useWalletRoutes from '../../../../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../../../../modules/state_router/RouterBuilder';
 
 export default function TopNavbarMobileMenu() {
+    const walletRoutes = useWalletRoutes();
     const translate = useTranslate();
 
     const { signOut } = useContext(authContext);
@@ -33,10 +33,6 @@ export default function TopNavbarMobileMenu() {
 
     const authIdentity = useAuthIdentity();
     const authIdentity2FAState = useAuthIdentity2FAState();
-
-    const voucherService = useVoucherService();
-
-    const [vouchers, setVouchers] = useState<Array<Voucher>>([]);
 
     const { mobileMenuOpened, setMobileMenuOpened } = useContext(mainContext);
 
@@ -62,14 +58,6 @@ export default function TopNavbarMobileMenu() {
     const openPinCodePopup = useCallback(() => {
         openModal((modal) => <ModalAuthPincode modal={modal} />);
     }, [openModal]);
-
-    useEffect(() => {
-        if (!authIdentity) {
-            return;
-        }
-
-        voucherService.list().then((res) => setVouchers(res.data.data));
-    }, [authIdentity, voucherService]);
 
     if (!mobileMenuOpened) {
         return null;
@@ -126,23 +114,31 @@ export default function TopNavbarMobileMenu() {
             <div className="mobile-menu-group">
                 <div className="mobile-menu-group-header">{translate('top_navbar.user_menu.title')}</div>
                 <div className="mobile-menu-items">
-                    {authIdentity && vouchers?.length > 0 && (
+                    {(authIdentity ? walletRoutes : []).map((walletRoute) => (
                         <StateNavLink
+                            key={walletRoute}
                             className="mobile-menu-item"
-                            name={WebshopRoutes.VOUCHERS}
+                            dataDusk={
+                                walletRoute === WebshopRoutes.VOUCHER_PASSES ? 'mobileMenuVoucherPasses' : undefined
+                            }
+                            name={walletRoute}
                             onClick={hideMobileMenu}
-                            aria-current={route.state?.name == WebshopRoutes.VOUCHERS ? 'true' : undefined}
+                            aria-current={route.state?.name == walletRoute ? 'true' : undefined}
                             onKeyDown={clickOnKeyEnter}
                             tabIndex={0}
                             role="link">
-                            <em className="mobile-menu-item-icon mdi mdi-ticket-percent-outline" />
-                            {translate(
-                                `top_navbar.buttons.mobile.dropdown.${envData.client_key}.vouchers`,
-                                {},
-                                'top_navbar.buttons.mobile.dropdown.vouchers',
-                            )}
+                            <em
+                                className={`mobile-menu-item-icon mdi ${walletRoute === WebshopRoutes.VOUCHERS ? 'mdi-ticket-percent-outline' : 'mdi-card-bulleted-outline'}`}
+                            />
+                            {walletRoute === WebshopRoutes.VOUCHER_PASSES
+                                ? translate('voucher_passes.title')
+                                : translate(
+                                      `top_navbar.buttons.mobile.dropdown.${envData.client_key}.vouchers`,
+                                      {},
+                                      'top_navbar.buttons.mobile.dropdown.vouchers',
+                                  )}
                         </StateNavLink>
-                    )}
+                    ))}
 
                     {authIdentity && (
                         <div

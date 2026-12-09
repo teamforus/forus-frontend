@@ -138,49 +138,41 @@ export default function Vouchers() {
             }>
             {vouchers && (
                 <Fragment>
-                    {vouchers.data.length > 0 && (
-                        <div className="block block-vouchers" data-dusk="vouchersList">
-                            {vouchers.data.map((voucher) => (
-                                <VoucherCard
-                                    key={voucher.id}
-                                    voucher={voucher}
-                                    onVoucherDestroyed={() => fetchVouchers()}
-                                />
-                            ))}
+                    <div className="block block-vouchers" data-dusk="vouchersList" hidden={vouchers.meta.total === 0}>
+                        {vouchers.data.map((voucher) => (
+                            <VoucherCard
+                                key={voucher.id}
+                                voucher={voucher}
+                                onVoucherDestroyed={() => fetchVouchers()}
+                            />
+                        ))}
 
-                            <div className="card" hidden={vouchers?.meta?.last_page < 2}>
-                                <div className="card-section">
-                                    <Paginator
-                                        meta={vouchers.meta}
-                                        filters={filterValues}
-                                        updateFilters={filterUpdate}
-                                    />
+                        <div className="card" hidden={vouchers?.meta?.last_page < 2}>
+                            <div className="card-section">
+                                <Paginator meta={vouchers.meta} filters={filterValues} updateFilters={filterUpdate} />
+                            </div>
+                        </div>
+
+                        {vouchers.data.length > 0 && reimbursementVouchers?.meta.total > 0 && (
+                            <div className="block block-action-card block-action-card-compact">
+                                <div className="block-card-logo">
+                                    <IconReimbursement />
+                                </div>
+                                <div className="block-card-details">
+                                    <h2 className="block-card-title">{translate('vouchers.reimbursement.title')}</h2>
+                                </div>
+                                <div className="block-card-actions">
+                                    <StateNavLink name={WebshopRoutes.REIMBURSEMENT_CREATE}>
+                                        <div className="button button-primary-outline">
+                                            {translate('vouchers.reimbursement.button')}
+                                        </div>
+                                    </StateNavLink>
                                 </div>
                             </div>
+                        )}
+                    </div>
 
-                            {vouchers.data.length > 0 && reimbursementVouchers?.meta.total > 0 && (
-                                <div className="block block-action-card block-action-card-compact">
-                                    <div className="block-card-logo">
-                                        <IconReimbursement />
-                                    </div>
-                                    <div className="block-card-details">
-                                        <h2 className="block-card-title">
-                                            {translate('vouchers.reimbursement.title')}
-                                        </h2>
-                                    </div>
-                                    <div className="block-card-actions">
-                                        <StateNavLink name={WebshopRoutes.REIMBURSEMENT_CREATE}>
-                                            <div className="button button-primary-outline">
-                                                {translate('vouchers.reimbursement.button')}
-                                            </div>
-                                        </StateNavLink>
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    {vouchers.data.length == 0 && (
+                    {vouchers.meta.total === 0 && (
                         <EmptyBlock
                             svgIcon="reimbursements"
                             title={translate('vouchers.empty.title')}
