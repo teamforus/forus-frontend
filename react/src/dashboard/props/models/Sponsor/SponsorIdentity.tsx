@@ -92,6 +92,7 @@ export default interface SponsorIdentity {
     count_vouchers: number;
     count_vouchers_active: number;
     count_vouchers_active_with_balance: number;
+    count_reimbursements?: number;
     created_at?: string;
     created_at_locale?: string;
     last_login_at?: string;

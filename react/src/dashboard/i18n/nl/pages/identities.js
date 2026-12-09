@@ -39,6 +39,8 @@ export default {
         street: 'Straatnaam',
         created_at: 'Gemaakt op',
         actions: 'Acties',
+        count_vouchers: 'Vouchers count',
+        count_reimbursements: 'Reimbursements count',
 
         // relations
         relation_type: 'Relatietype',
@@ -63,20 +65,10 @@ export default {
             'Dit veld toont de datum en tijd waarop de persoon voor het laatst een sessie is gestart op het platform. Dit helpt om inzicht te krijgen in de recente activiteit en betrokkenheid van de persoon.',
         last_activity:
             'Dit veld toont de datum en tijd van de meest recente actie die de persoon op het platform heeft uitgevoerd. Dit biedt inzicht in de actuele interactie van de persoon binnen het systeem.',
-        postal_code:
-            'Dit veld bevat de postcode van de persoon. Dit helpt bij persoonlijke identificatie, ondersteuning bij het gebruik, en om per regio inzicht te krijgen in de aanvraag en het gebruik van regelingen.',
-        vouchers_count:
+        count_vouchers:
             'Dit veld toont het aantal tegoeden (vouchers) dat momenteel aan de persoon is toegekend. Dit geeft inzicht in de financiële of materiële ondersteuning die de persoon heeft ontvangen via het platform.',
-        mobile: 'Mobiele telefoonnummer',
-        city: 'Dit veld bevat de woonplaats van de persoon. Het helpt bij persoonlijke identificatie, ondersteuning bij het gebruik, en om per regio inzicht te krijgen in de aanvraag en het gebruik van regelingen.',
-        house_number:
-            'Een numerieke aanduiding die door de gemeente aan een object is toegekend (volgens NEN 5825:2002).',
-        house_number_addition: 'Extra toevoegingen aan het huisnummer, zoals toegekend door de gemeente.',
-        municipality_name: 'De naam van de wijk, zoals die door het CBS wordt gebruikt.',
-        neighborhood_name:
-            'De samenstelling van het huishouden, inclusief het aantal en de relaties van personen die samenwonen.',
-        street: 'De officiële, door de gemeente vastgestelde naam van een straat.',
         created_at: 'Gemaakt op',
+        count_reimbursements: 'Reimbursements count',
     },
     types: {
         all: 'Alle',
