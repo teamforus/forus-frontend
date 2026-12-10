@@ -3,9 +3,11 @@ import { useFundService } from './FundService';
 import { useVoucherService } from './VoucherService';
 import useEnvData from '../hooks/useEnvData';
 import { useNavigateState } from '../modules/state_router/Router';
+import useWalletRoutes from '../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../modules/state_router/RouterBuilder';
 
 export function useAuthService() {
+    const [primaryWalletRoute] = useWalletRoutes();
     const envData = useEnvData();
     const navigateState = useNavigateState();
 
@@ -17,7 +19,7 @@ export function useAuthService() {
             const funds = await fundService.list().then((res) => res.data.data);
             const vouchers = await voucherService.list({ per_page: 100 }).then((res) => res.data.data);
 
-            const takenFundIds = vouchers.filter((voucher) => !voucher.expired).map((voucher) => voucher.fund_id);
+            const takenFundIds = vouchers.filter((voucher) => !voucher.expired).map((voucher) => voucher.fund.id);
             const fundsList = funds.filter((fund) => fund.allow_direct_requests);
             const fundsNoVouchers = fundsList.filter((fund) => takenFundIds.indexOf(fund.id) === -1);
             const fundsWithVouchers = fundsList.filter((fund) => takenFundIds.indexOf(fund.id) !== -1);
@@ -38,18 +40,17 @@ export function useAuthService() {
                 // Go to the first vouchers
                 if (fundsWithVouchers.length === 1) {
                     return navigateState(WebshopRoutes.VOUCHER, {
-                        number: vouchers.find((voucher) => voucher.fund_id === fundsWithVouchers[0].id).number,
+                        number: vouchers.find((voucher) => voucher.fund.id === fundsWithVouchers[0].id).number,
                     });
                 }
 
-                // Go to vouchers list
-                return navigateState(WebshopRoutes.VOUCHERS);
+                return navigateState(primaryWalletRoute);
             }
 
             // Otherwise go home
             return defaultState !== false ? navigateState(defaultState, defaultStateParams) : false;
         },
-        [envData.config?.flags?.activateFirstFund, fundService, navigateState, voucherService],
+        [envData.config?.flags?.activateFirstFund, fundService, navigateState, primaryWalletRoute, voucherService],
     );
 
     const handleAuthTarget = useCallback(

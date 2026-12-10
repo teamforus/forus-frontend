@@ -4,14 +4,14 @@ export interface VoucherPassInput {
     external_id: string | null;
     owner_bsn: string;
     target_bsn: string;
-    type_names: string[];
+    type_name: string | null;
     fund_ids: number[];
     print_label: string;
     state: 'active' | 'deactivated';
     print_requested: boolean;
 }
 
-export default interface VoucherPass extends Omit<VoucherPassInput, 'type_names'> {
+export default interface VoucherPass extends Omit<VoucherPassInput, 'type_name'> {
     id: number;
     organization_id: number;
     owner_identity_id: number;
@@ -19,7 +19,7 @@ export default interface VoucherPass extends Omit<VoucherPassInput, 'type_names'
     code: string;
     employee_id: number | null;
     employee_email: string | null;
-    types: VoucherPassType[];
+    type: VoucherPassType | null;
     created_at: string;
     created_at_locale: string;
     updated_at: string;
@@ -41,8 +41,8 @@ export interface VoucherPassConfiguration {
 
 export interface VoucherPassChange {
     field: keyof VoucherPassInput;
-    previous_value: string | boolean | string[] | number[] | null;
-    value: string | boolean | string[] | number[] | null;
+    previous_value: string | boolean | number[] | null;
+    value: string | boolean | number[] | null;
     action: 'add' | 'update' | 'clear';
 }
 

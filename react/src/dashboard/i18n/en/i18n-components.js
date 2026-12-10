@@ -1,4 +1,28 @@
 export default {
+    product_payment: {
+        source: 'Payment source',
+        voucher: 'Voucher balance',
+        external: 'External payment',
+        description:
+            'Choose whether the requester pays from their voucher balance or directly to the provider outside the platform.',
+        subsidy_description:
+            'This choice applies only to the requester’s share. The sponsor still pays the subsidized amount.',
+        external_description: 'The requester pays the provider outside the platform. No voucher balance is deducted.',
+        discount_unavailable: 'Discount-only offers cannot be reserved with external payment.',
+        external_amount: 'External payment amount',
+        confirm_external: 'Confirm that you have received the external payments before accepting.',
+        confirm_create: 'Creating a reservation also accepts it. Confirm that the requester has paid you directly.',
+    },
+    fund_provider_products: {
+        labels: {
+            payment_source: 'Payment source',
+        },
+        tooltips: {
+            payment_source: 'How the requester pays for this offer. Sponsor contributions are unchanged.',
+            user_price:
+                'The requester’s share, paid from voucher balance or externally according to the payment source.',
+        },
+    },
     organization_funds: {
         title: 'Funds',
         buttons: {

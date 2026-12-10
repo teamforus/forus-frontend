@@ -1,12 +1,14 @@
-.block.block-transactions {
+.block.block-detail-list {
     display: flex;
     flex-direction: column;
+    gap: 20px;
+    font: 500 15px/24px var(--base-font);
 
-    .transactions-list {
+    .detail-list-items {
         display: flex;
         flex-direction: column;
 
-        .transactions-item {
+        .detail-list-item {
             border-bottom: 1px solid #d4d9dd;
             padding: 12px 0;
             display: flex;
@@ -14,7 +16,7 @@
             gap: 15px;
             width: 100%;
 
-            .transactions-item-icon {
+            .detail-list-item-icon {
                 width: 36px;
                 height: 36px;
                 border-radius: 50%;
@@ -41,15 +43,32 @@
                     width: 100%;
                     height: 100%;
                 }
+
+                .detail-list-item-photo {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 8px;
+                }
+
+                &.detail-list-item-icon-voucher {
+                    border-radius: 8px;
+                    background-color: #eceff0;
+                }
+
+                &.detail-list-item-icon-fallback {
+                    border-radius: 30%;
+                    background-color: #f5f5f5;
+                }
             }
 
-            .transactions-item-details {
+            .detail-list-item-details {
                 display: flex;
                 flex-direction: column;
                 flex: 1 1 auto;
                 gap: 5px;
 
-                .transactions-item-counterpart {
+                .detail-list-item-title {
                     font: 700 16px/22px var(--base-font);
                     color: #282b39;
                     margin: 0 0;
@@ -60,24 +79,41 @@
                     }
                 }
 
-                .transactions-item-date {
+                .detail-list-item-meta {
+                    display: flex;
+                    flex-wrap: wrap;
+                    column-gap: 4px;
                     font: 600 12px/18px var(--base-font);
                     color: #595959;
                     margin: 0 0;
+
+                    .detail-list-item-meta-part + .detail-list-item-meta-part {
+                        display: flex;
+                        align-items: center;
+                        gap: 5px;
+
+                        &::before {
+                            content: '';
+                            flex: 0 0 5px;
+                            height: 5px;
+                            border-radius: 50%;
+                            background-color: #cdced2;
+                        }
+                    }
                 }
             }
 
-            .transactions-item-amount {
+            .detail-list-item-summary {
                 text-align: right;
 
-                .transactions-item-value {
+                .detail-list-item-value {
                     font: 700 16px/22px var(--base-font);
                     color: var(--tc);
                     margin-bottom: 5px;
                     white-space: nowrap;
                 }
 
-                .transactions-item-type {
+                .detail-list-item-caption {
                     font: 600 12px/18px var(--base-font);
                     color: var(--tc);
                 }
@@ -91,12 +127,12 @@
     }
 
     @media screen and (max-width: 480px) {
-        .transactions-list {
-            .transactions-item {
-                .transactions-item-details {
+        .detail-list-items {
+            .detail-list-item {
+                .detail-list-item-details {
                     gap: 10px;
 
-                    .transactions-item-counterpart {
+                    .detail-list-item-title {
                         font: 700 14px/24px var(--base-font);
                     }
                 }

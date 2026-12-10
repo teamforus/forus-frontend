@@ -171,7 +171,13 @@
         "terms_link": {
             "text": "Zgadzam się na <a tabIndex=\"3\" target=\"_blank\" href=\"{{ link_url }}\">warunki i postanowienia</a>"
         },
-        "title": "Logowanie"
+        "title": "Logowanie",
+        "header": {
+            "digid": {
+                "description": "W jakiej gminie mieszkasz?",
+                "title": "Zaloguj się za pomocą DigiD"
+            }
+        }
     },
     "block_funds": {
         "labels": {
@@ -844,11 +850,11 @@
             "fijnder": {
                 "title": "Programy"
             },
-            "potjeswijzer": {
-                "title": "Słoiczki"
-            },
             "gelrepas": {
                 "title": "Wyjaśnienia w podziale na gminy"
+            },
+            "potjeswijzer": {
+                "title": "Gminne programy wsparcia"
             }
         },
         "header": {
@@ -862,7 +868,7 @@
             },
             "potjeswijzer": {
                 "subtitle": "Poniżej możesz zobaczyć niektóre z pul, o które możesz się ubiegać. Jesteś ciekawy, jakie są inne? W takim razie skontaktuj się z: xxxx",
-                "title": "Słoiki"
+                "title": "Gminne programy wsparcia"
             },
             "subtitle": "",
             "title": "Żądanie",
@@ -933,7 +939,7 @@
             },
             "potjeswijzer": {
                 "description": "Również nasi partnerzy oferują mieszkańcom różne formy pomocy. Czy Państwa dochody są niskie? W takim razie mogą Państwo liczyć na dodatkowe wsparcie.",
-                "title": "Partnerzy Potjes"
+                "title": "Pozostałe programy wsparcia"
             },
             "eemsdelta": {
                 "title": "Partnerzy"
@@ -2394,7 +2400,6 @@
             "payment_options": "Opcje płatności",
             "payment_option_link": "Więcej informacji o opcjach płatności",
             "attention": "Uwaga!",
-            "buy_now": "Kup teraz!",
             "choose_credit": "Wybierz kredyt",
             "collapse_section": "Składanie sekcji",
             "description_card": "Opis",
@@ -2417,10 +2422,11 @@
             "add_to_favorites": "Dodaj do ulubionych",
             "remove_from_favorites": "Usuń z ulubionych",
             "duration_of_promotion": "Czas trwania",
-            "login_to_order": "Zaloguj się, aby zamówić",
             "request_one_now": "Złóż zapytanie",
             "ideal_logo_alt": "iDEAL | Logo Wero",
-            "payment_option_ideal": "Płatność online (iDEAL | Wero)"
+            "payment_option_ideal": "Płatność online (iDEAL | Wero)",
+            "buy_now": "Wybierz tę ofertę",
+            "login_to_order": "Zaloguj się i sprawdź swoje saldo"
         },
         "low_amount": "Nie masz kredytu z wystarczającym saldem.",
         "map": {
@@ -2433,7 +2439,8 @@
             "informational": "Tylko w sklepie",
             "payout": "Wypłata"
         },
-        "other_products": "Może ci się również spodobać?"
+        "other_products": "Może ci się również spodobać?",
+        "discount": "Rabat: {{value}}"
     },
     "products": {
         "breadcrumbs": {
@@ -3218,9 +3225,6 @@
                         "funds": "Aktywuj"
                     },
                     "payouts": "Wypłaty",
-                    "potjeswijzer": {
-                        "funds": "Słoiki"
-                    },
                     "preferences_emails": "Ustawienia poczty e-mail",
                     "preferences_notifications": "Preferencje powiadomień",
                     "reimbursements": "Zwrot kosztów",
@@ -3244,7 +3248,10 @@
                         "funds": "Aktywuj"
                     },
                     "profile": "Dane",
-                    "physical_cards": "Przepustka fizyczna"
+                    "physical_cards": "Przepustka fizyczna",
+                    "potjeswijzer": {
+                        "funds": "Gminne programy wsparcia"
+                    }
                 },
                 "groningen": {
                     "voucher": "Moja karta miejska"
@@ -3274,7 +3281,7 @@
                 "activate": "Żądanie"
             },
             "potjeswijzer": {
-                "activate": "Słoiczki"
+                "activate": "Gminne programy wsparcia"
             }
         },
         "items": {
@@ -3339,15 +3346,16 @@
             },
             "funds": "Przepisy",
             "partner_funds": "Partnerzy społeczni",
-            "potjeswijzer": {
-                "partner_funds": "Partnerzy Potjes",
-                "funds": "Słoiczki"
-            },
-            "westerkwartier": {
-                "funds": "Słoiczki"
-            },
             "gelrepas": {
                 "funds": "Wyjaśnienia w podziale na gminy"
+            },
+            "potjeswijzer": {
+                "explanation": "Kontakt",
+                "funds": "Gminne programy wsparcia",
+                "partner_funds": "Pozostałe programy wsparcia"
+            },
+            "westerkwartier": {
+                "funds": "Gminne programy wsparcia"
             }
         },
         "user_menu": {
@@ -3671,9 +3679,9 @@
             "funds": "Programy"
         },
         "potjeswijzer": {
-            "funds": "Słoiczki",
-            "funds_kindpakket": "Zestaw dla dzieci",
-            "partner_funds": "Partnerzy Potjes"
+            "explanation_page": "Kontakt",
+            "funds": "Gminne programy wsparcia",
+            "partner_funds": "Pozostałe programy wsparcia"
         }
     },
     "cookie_banner": {
@@ -3897,5 +3905,17 @@
         "confirm_btn": "Wyślij",
         "description": "Sprawdź, czy odpowiedziałeś na wszystkie pytania i załączyłeś wszystkie dokumenty potwierdzające.",
         "title": "Czy odpowiedź jest kompletna?"
+    },
+    "product_payment": {
+        "cancellation": "Czy dokonałeś już płatności na rzecz usługodawcy? W takim razie skontaktuj się z nim w celu uzyskania zwrotu pieniędzy. W przypadku anulowania rezerwacji kwota ta nie zostanie zwrócona automatycznie.",
+        "choose_voucher": "Wybierz bon",
+        "confirm_amount": "Płacisz <strong>{{amount}}</strong> bezpośrednio u usługodawcy.",
+        "description": "Bon umożliwia rezerwację tej oferty. Za ofertę płacisz bezpośrednio usługodawcy.",
+        "external": "Bezpośrednio u usługodawcy",
+        "external_amount": "Kwota płatności bezpośredniej",
+        "external_due": "Do zapłaty usługodawcy",
+        "external_received": "Zapłacono usługodawcy",
+        "source": "Sposób płatności",
+        "voucher": "Saldo bonu"
     }
 }

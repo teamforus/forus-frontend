@@ -1,0 +1,258 @@
+.block.block-pass {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+
+    .pass-overview {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        padding-top: 20px;
+
+        .pass-overview-media {
+            display: flex;
+            flex: 0 0 100px;
+            border: 1px solid var(--border-color);
+            border-radius: min(var(--border-radius), 8px);
+            overflow: hidden;
+            background: #fff;
+
+            .pass-overview-image {
+                display: block;
+                width: 100%;
+            }
+        }
+
+        .pass-overview-content {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+
+            .pass-overview-title {
+                font: 700 36px/46px var(--base-font);
+                margin: 0;
+            }
+
+            .pass-overview-description {
+                font: 400 16px/24px var(--base-font);
+                margin: 0;
+            }
+        }
+    }
+
+    .pass-cards {
+        --gap: 32px;
+        gap: var(--gap);
+        display: flex;
+
+        .pass-details,
+        .pass-actions {
+            display: flex;
+            flex-direction: column;
+            flex: 1 0 calc((100% - var(--gap)) / 2);
+            border-radius: min(calc(var(--border-radius) * 2), 16px);
+        }
+
+        .pass-details {
+            overflow: hidden;
+
+            .pass-details-info {
+                display: flex;
+                flex-direction: column;
+                padding: 24px 32px;
+                gap: 10px;
+                flex: 1 1 auto;
+
+                .pass-details-info-title {
+                    font: 700 22px/28px var(--base-font);
+                }
+
+                .pass-details-info-issuer {
+                    font: 600 15px/20px var(--base-font);
+                    color: var(--voucher-details-sponsor-color);
+                }
+
+                .pass-details-info-labels {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 6px;
+
+                    .label {
+                        margin: 0;
+                        white-space: normal;
+                        max-width: 100%;
+                    }
+                }
+            }
+
+            .pass-details-records {
+                display: flex;
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+                border-radius: var(--border-radius);
+                margin: 0 25px 25px;
+                background: #fff;
+
+                .pass-details-records-title {
+                    font: 700 16px/20px var(--base-font);
+                }
+
+                .pass-details-records-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 8px;
+
+                    .pass-details-records-item {
+                        display: flex;
+                        gap: 20px;
+
+                        .pass-details-records-item-label {
+                            display: flex;
+                            flex: 0 0 calc(50% - 10px);
+                            font: 500 16px/20px var(--base-font);
+                        }
+
+                        .pass-details-records-item-value {
+                            display: flex;
+                            flex: 0 0 calc(50% - 10px);
+                            font: 600 16px/20px var(--base-font);
+                        }
+                    }
+                }
+            }
+        }
+
+        .pass-actions {
+            justify-content: flex-end;
+            background: var(--voucher-actions-background);
+            padding: 25px;
+            gap: 25px;
+
+            .pass-actions-qr {
+                display: flex;
+                flex: 1 1 auto;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .pass-actions-buttons {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+
+                .pass-actions-button {
+                    appearance: none;
+                    border: 1px solid #dbdcdb;
+                    background: #fff;
+                    padding: 15px 25px;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    font: 600 16px/20px var(--base-font);
+                    border-radius: min(var(--border-radius), 8px);
+                    color: #282b39;
+                    outline-offset: -2px !important;
+                    gap: 8px;
+                    cursor: pointer;
+
+                    .mdi {
+                        font-size: 20px;
+                        line-height: 20px;
+                    }
+
+                    &:hover {
+                        color: #535561;
+                    }
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 800px) {
+        gap: 25px;
+
+        .pass-overview {
+            align-items: flex-start;
+            gap: 15px;
+
+            .pass-overview-media {
+                flex: 0 0 48px;
+            }
+
+            .pass-overview-content {
+                gap: 2px;
+
+                .pass-overview-title {
+                    font: 700 18px/24px var(--base-font);
+                }
+
+                .pass-overview-description {
+                    font: 400 14px/22px var(--base-font);
+                }
+            }
+        }
+
+        .pass-cards {
+            --gap: 20px;
+            flex-direction: column-reverse;
+
+            .pass-details {
+                .pass-details-info {
+                    gap: 5px;
+                    padding: 20px;
+
+                    .pass-details-info-title {
+                        font: 700 16px/24px var(--base-font);
+                    }
+
+                    .pass-details-info-issuer {
+                        font: 600 15px/22px var(--base-font);
+                    }
+                }
+
+                .pass-details-records {
+                    padding: 20px;
+                    gap: 10px;
+                    margin: 0 20px 20px;
+
+                    .pass-details-records-title {
+                        font: 700 14px/18px var(--base-font);
+                    }
+
+                    .pass-details-records-list {
+                        gap: 10px;
+
+                        .pass-details-records-item {
+                            flex-direction: column;
+                            gap: 5px;
+
+                            .pass-details-records-item-label {
+                                flex: auto;
+                                font: 500 14px/18px var(--base-font);
+                            }
+
+                            .pass-details-records-item-value {
+                                flex: auto;
+                                font: 600 14px/18px var(--base-font);
+                            }
+                        }
+                    }
+                }
+            }
+
+            .pass-actions {
+                .pass-actions-buttons {
+                    .pass-actions-button {
+                        padding: 13px 25px;
+                        font: 700 14px/20px var(--base-font);
+
+                        .mdi {
+                            font-size: 18px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

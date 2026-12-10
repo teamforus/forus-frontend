@@ -171,7 +171,13 @@
         "terms_link": {
             "text": "J'accepte les <a tabIndex=\"3\" target=\"_blank\" href=\"{{ link_url }}\">termes et conditions</a>"
         },
-        "title": "Connexion"
+        "title": "Connexion",
+        "header": {
+            "digid": {
+                "description": "Dans quelle commune habites-tu ?",
+                "title": "Se connecter avec DigiD"
+            }
+        }
     },
     "block_funds": {
         "labels": {
@@ -844,11 +850,11 @@
             "fijnder": {
                 "title": "Régimes"
             },
-            "potjeswijzer": {
-                "title": "Petits pots"
-            },
             "gelrepas": {
                 "title": "Explications par commune"
+            },
+            "potjeswijzer": {
+                "title": "Aides municipales"
             }
         },
         "header": {
@@ -862,7 +868,7 @@
             },
             "potjeswijzer": {
                 "subtitle": "Vous trouverez ci-dessous quelques-uns des pots auxquels vous pouvez prétendre. Vous êtes curieux de savoir s'il en existe d'autres ? Contactez alors : xxxx",
-                "title": "Bocaux"
+                "title": "Aides municipales"
             },
             "subtitle": "",
             "title": "Demande",
@@ -933,7 +939,7 @@
             },
             "potjeswijzer": {
                 "description": "Nos partenaires proposent également différentes aides financières aux habitants. Vous disposez d'un faible revenu ? Dans ce cas, vous pouvez bénéficier d'une aide supplémentaire.",
-                "title": "Partenaires de Potjes"
+                "title": "Autres aides"
             },
             "eemsdelta": {
                 "title": "Partenaires"
@@ -2394,7 +2400,6 @@
             "payment_options": "Options de paiement",
             "payment_option_link": "En savoir plus sur les options de paiement",
             "attention": "Remarque !",
-            "buy_now": "Acheter maintenant !",
             "choose_credit": "Choisir le crédit",
             "collapse_section": "Pliage de la section",
             "description_card": "Description",
@@ -2417,10 +2422,11 @@
             "add_to_favorites": "Ajouter aux favoris",
             "remove_from_favorites": "Supprimer des favoris",
             "duration_of_promotion": "Durée de l'accord",
-            "login_to_order": "Se connecter pour commander",
             "request_one_now": "Faire une demande de renseignements",
             "ideal_logo_alt": "iDEAL | Logo Wero",
-            "payment_option_ideal": "Payer en ligne (iDEAL | Wero)"
+            "payment_option_ideal": "Payer en ligne (iDEAL | Wero)",
+            "buy_now": "Choisissez cette offre",
+            "login_to_order": "Se connecter et consulter mon solde"
         },
         "low_amount": "Vous n'avez pas de crédit avec un solde suffisant.",
         "map": {
@@ -2433,7 +2439,8 @@
             "informational": "En magasin uniquement",
             "payout": "Décaissement"
         },
-        "other_products": "Vous aimerez peut-être aussi ceci ?"
+        "other_products": "Vous aimerez peut-être aussi ceci ?",
+        "discount": "{{value}} de réduction"
     },
     "products": {
         "breadcrumbs": {
@@ -3218,9 +3225,6 @@
                         "funds": "Activer"
                     },
                     "payouts": "Paiements",
-                    "potjeswijzer": {
-                        "funds": "Bocaux"
-                    },
                     "preferences_emails": "Paramètres du courrier électronique",
                     "preferences_notifications": "Préférences de notification",
                     "reimbursements": "Recouvrement des coûts",
@@ -3244,7 +3248,10 @@
                         "funds": "Activer"
                     },
                     "profile": "Données",
-                    "physical_cards": "Passe physique"
+                    "physical_cards": "Passe physique",
+                    "potjeswijzer": {
+                        "funds": "Aides municipales"
+                    }
                 },
                 "groningen": {
                     "voucher": "Ma carte de ville"
@@ -3274,7 +3281,7 @@
                 "activate": "Demande"
             },
             "potjeswijzer": {
-                "activate": "Petits pots"
+                "activate": "Aides municipales"
             }
         },
         "items": {
@@ -3339,15 +3346,16 @@
             },
             "funds": "Dispositions",
             "partner_funds": "Partenaires sociaux",
-            "potjeswijzer": {
-                "partner_funds": "Partenaires de Potjes",
-                "funds": "Petits pots"
-            },
-            "westerkwartier": {
-                "funds": "Petits pots"
-            },
             "gelrepas": {
                 "funds": "Explications par commune"
+            },
+            "potjeswijzer": {
+                "explanation": "Contact",
+                "funds": "Aides municipales",
+                "partner_funds": "Autres aides"
+            },
+            "westerkwartier": {
+                "funds": "Aides municipales"
             }
         },
         "user_menu": {
@@ -3671,9 +3679,9 @@
             "funds": "Régimes"
         },
         "potjeswijzer": {
-            "funds": "Petits pots",
-            "funds_kindpakket": "Kit pour enfants",
-            "partner_funds": "Partenaires de « Potjes »"
+            "explanation_page": "Contact",
+            "funds": "Aides municipales",
+            "partner_funds": "Autres aides"
         }
     },
     "cookie_banner": {
@@ -3897,5 +3905,17 @@
         "confirm_btn": "Envoyer",
         "description": "Vérifie que tu as répondu à toutes les questions et joint tous les justificatifs.",
         "title": "La réponse est-elle complète ?"
+    },
+    "product_payment": {
+        "cancellation": "Avez-vous déjà payé le prestataire ? Dans ce cas, veuillez le contacter pour obtenir un remboursement. En cas d'annulation, ce montant ne vous sera pas automatiquement remboursé.",
+        "choose_voucher": "Choisissez le crédit à utiliser",
+        "confirm_amount": "Vous payez <strong>{{amount}}</strong> directement au prestataire.",
+        "description": "Vous pouvez réserver cette offre en utilisant votre crédit. Vous payez directement au prestataire.",
+        "external": "Directement auprès du prestataire",
+        "external_amount": "Montant du paiement direct",
+        "external_due": "À payer au prestataire",
+        "external_received": "Versé au prestataire",
+        "source": "Mode de paiement",
+        "voucher": "Crédit"
     }
 }

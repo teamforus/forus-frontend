@@ -41,7 +41,13 @@
         "terms_link": {
             "text": "أوافق على <a tabIndex=\"3\" target=\"_blank\" href=\"{{ link_url }}\">الشروط والأحكام</a>"
         },
-        "title": "تسجيل الدخول"
+        "title": "تسجيل الدخول",
+        "header": {
+            "digid": {
+                "description": "في أي بلدية تسكن؟",
+                "title": "تسجيل الدخول باستخدام DigiD"
+            }
+        }
     },
     "blocks": {
         "block_exception": {
@@ -631,9 +637,6 @@
                         "funds": "تفعيل"
                     },
                     "payouts": "المدفوعات",
-                    "potjeswijzer": {
-                        "funds": "البرطمانات"
-                    },
                     "preferences_emails": "إعدادات البريد الإلكتروني",
                     "preferences_notifications": "تفضيلات الإخطار",
                     "reimbursements": "استرداد التكاليف",
@@ -657,7 +660,10 @@
                         "funds": "تفعيل"
                     },
                     "profile": "البيانات",
-                    "physical_cards": "البطاقة البدنية"
+                    "physical_cards": "البطاقة البدنية",
+                    "potjeswijzer": {
+                        "funds": "برامج الدعم البلدية"
+                    }
                 },
                 "groningen": {
                     "voucher": "بطاقة مدينتي"
@@ -687,7 +693,7 @@
                 "activate": "الطلب"
             },
             "potjeswijzer": {
-                "activate": "البرطمانات"
+                "activate": "برامج الدعم البلدية"
             }
         },
         "items": {
@@ -752,15 +758,16 @@
             },
             "funds": "اللوائح",
             "partner_funds": "الشركاء الاجتماعيون",
-            "potjeswijzer": {
-                "partner_funds": "شركاء «بوتجيس»",
-                "funds": "البرطمانات"
-            },
-            "westerkwartier": {
-                "funds": "البرطمانات"
-            },
             "gelrepas": {
                 "funds": "تفاصيل حسب البلدية"
+            },
+            "potjeswijzer": {
+                "explanation": "الاتصال",
+                "funds": "برامج الدعم البلدية",
+                "partner_funds": "برامج الدعم الأخرى"
+            },
+            "westerkwartier": {
+                "funds": "برامج الدعم البلدية"
             }
         },
         "user_menu": {
@@ -1308,11 +1315,11 @@
             "fijnder": {
                 "title": "المخططات"
             },
-            "potjeswijzer": {
-                "title": "البرطمانات"
-            },
             "gelrepas": {
                 "title": "تفاصيل حسب البلدية"
+            },
+            "potjeswijzer": {
+                "title": "برامج الدعم البلدية"
             }
         },
         "header": {
@@ -1326,7 +1333,7 @@
             },
             "potjeswijzer": {
                 "subtitle": "يمكنك الاطلاع أدناه على بعض الأواني التي يمكنك التقدم بطلب للحصول عليها. هل ينتابك الفضول لمعرفة أي منها يوجد غيرها؟ إذن اتصل بـ: xxxx",
-                "title": "البرطمانات"
+                "title": "برامج الدعم البلدية"
             },
             "subtitle": "",
             "title": "الطلب",
@@ -1397,7 +1404,7 @@
             },
             "potjeswijzer": {
                 "description": "كما يقدم شركاؤنا أيضًا برامج دعم متنوعة للمواطنين. هل دخلكم محدود؟ إذاً، قد تكون هناك إعانة إضافية متاحة لكم.",
-                "title": "شركاء «بوتجيس»"
+                "title": "برامج الدعم الأخرى"
             },
             "eemsdelta": {
                 "title": "الشركاء"
@@ -1947,7 +1954,6 @@
             "payment_options": "خيارات الدفع",
             "payment_option_link": "اقرأ المزيد عن خيارات الدفع",
             "attention": "ملاحظة!",
-            "buy_now": "اشتر الآن!",
             "choose_credit": "اختر الرصيد",
             "collapse_section": "قسم الطي",
             "description_card": "الوصف",
@@ -1970,10 +1976,11 @@
             "add_to_favorites": "إضافة إلى المفضلة",
             "remove_from_favorites": "إزالة من المفضلة",
             "duration_of_promotion": "المدة",
-            "login_to_order": "تسجيل الدخول للطلب",
             "request_one_now": "قم بإجراء استفسار",
             "ideal_logo_alt": "iDEAL | شعار ويرو",
-            "payment_option_ideal": "الدفع عبر الإنترنت (iDEAL | Wero)"
+            "payment_option_ideal": "الدفع عبر الإنترنت (iDEAL | Wero)",
+            "buy_now": "اختر هذا العرض",
+            "login_to_order": "تسجيل الدخول والاطلاع على رصيدي"
         },
         "low_amount": "ليس لديك رصيد ائتماني كافٍ.",
         "map": {
@@ -1986,7 +1993,8 @@
             "informational": "في المتجر فقط",
             "payout": "الصرف"
         },
-        "other_products": "قد يعجبك هذا أيضاً؟"
+        "other_products": "قد يعجبك هذا أيضاً؟",
+        "discount": "خصم بقيمة {{value}}"
     },
     "records_create": {
         "buttons": {
@@ -3671,9 +3679,9 @@
             "funds": "المخططات"
         },
         "potjeswijzer": {
-            "funds": "البرطمانات",
-            "funds_kindpakket": "حزمة الأطفال",
-            "partner_funds": "شركاء Potjes"
+            "explanation_page": "الاتصال",
+            "funds": "برامج الدعم البلدية",
+            "partner_funds": "برامج الدعم الأخرى"
         }
     },
     "cookie_banner": {
@@ -3897,5 +3905,17 @@
         "confirm_btn": "إرسال",
         "description": "تأكد من أنك قد أجبت على جميع الأسئلة وأرفقت جميع المستندات الداعمة.",
         "title": "هل الإجابة كاملة؟"
+    },
+    "product_payment": {
+        "cancellation": "إذا كنت قد دفعت لمقدم الخدمة، فتواصل معه لطلب استرداد المبلغ. لن تسترد المبلغ تلقائيًا عند إلغاء الحجز.",
+        "choose_voucher": "اختر القسيمة",
+        "confirm_amount": "تدفع <strong>{{amount}}</strong> مباشرةً لمقدم الخدمة.",
+        "description": "تتيح لك القسيمة حجز هذا العرض. وتدفع مباشرةً لمقدم الخدمة.",
+        "external": "الدفع مباشرةً لمقدم الخدمة",
+        "external_amount": "مبلغ الدفع المباشر",
+        "external_due": "المبلغ المستحق لمقدم الخدمة",
+        "external_received": "المبلغ المدفوع لمقدم الخدمة",
+        "source": "طريقة الدفع",
+        "voucher": "رصيد القسيمة"
     }
 }

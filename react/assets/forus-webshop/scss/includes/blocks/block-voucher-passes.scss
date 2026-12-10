@@ -1,0 +1,136 @@
+.block.block-voucher-passes {
+    margin-bottom: 30px;
+
+    .voucher-pass-item {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+        margin-bottom: 15px;
+        padding: 15px;
+        color: inherit;
+        text-decoration: none;
+        overflow-wrap: anywhere;
+        background: var(--showcase-item-background);
+        border: var(--showcase-item-border);
+        border-radius: var(--showcase-item-border-radius);
+        box-shadow: var(--showcase-item-shadow);
+        transition:
+            background-color 0.4s,
+            box-shadow 0.4s;
+
+        .voucher-pass-logo {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            justify-content: center;
+            width: 90px;
+            height: 90px;
+            background-color: var(--voucher-pass-background);
+            color: var(--voucher-pass-color);
+            border-radius: var(--border-radius);
+
+            .voucher-pass-logo-image {
+                width: 52px;
+                height: 52px;
+            }
+        }
+
+        .voucher-pass-content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            min-width: 0;
+            gap: 8px;
+
+            .voucher-pass-header {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 8px 12px;
+
+                .voucher-pass-title {
+                    margin: 0;
+                    font: 700 22px/26px var(--heading-font-family);
+                    color: inherit;
+                }
+
+                .voucher-pass-labels {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 6px;
+                    min-width: 0;
+
+                    .voucher-pass-label {
+                        margin: 0;
+                        white-space: normal;
+                        max-width: 100%;
+                    }
+                }
+            }
+
+            .voucher-pass-details {
+                display: flex;
+                flex-wrap: wrap;
+                min-width: 0;
+                gap: 8px 24px;
+                margin: 0;
+
+                .voucher-pass-detail-label {
+                    font: 400 13px/20px var(--base-font);
+                    color: var(--vouchers-label-color);
+                }
+
+                .voucher-pass-detail-value {
+                    margin: 0;
+                    font: 600 14px/21px var(--base-font);
+                }
+            }
+        }
+
+        &:hover {
+            background: var(--showcase-item-hover-background, var(--showcase-item-background));
+            box-shadow: var(--showcase-item-hover-shadow);
+        }
+
+        &.voucher-pass-item-colored {
+            background-color: var(--voucher-pass-background);
+            color: var(--voucher-pass-color);
+
+            .voucher-pass-logo {
+                background-color: #fff;
+            }
+
+            .voucher-pass-content {
+                .voucher-pass-details {
+                    padding: 5px 10px;
+                    border-radius: var(--border-radius);
+                    color: #000;
+                    background: #fff;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 600px) {
+        .voucher-pass-item {
+            gap: 12px;
+
+            .voucher-pass-logo {
+                align-self: flex-start;
+                width: 56px;
+                height: 56px;
+
+                .voucher-pass-logo-image {
+                    width: 36px;
+                    height: 36px;
+                }
+            }
+
+            .voucher-pass-content {
+                .voucher-pass-details {
+                    flex-direction: column;
+                }
+            }
+        }
+    }
+}

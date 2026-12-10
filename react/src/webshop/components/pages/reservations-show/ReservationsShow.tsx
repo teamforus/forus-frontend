@@ -161,7 +161,7 @@ export default function ReservationsShow() {
                                             {reservation.amount_extra > 0 && (
                                                 <div className="block-key-value-list-item">
                                                     <div className="key-value-list-item-label">
-                                                        {translate('reservation.details.labels.amount_extra')}
+                                                        {translate('reservation.details.labels.extra_payment')}
                                                     </div>
                                                     <div
                                                         className="key-value-list-item-value"
@@ -170,16 +170,54 @@ export default function ReservationsShow() {
                                                     </div>
                                                 </div>
                                             )}
-                                            <div className="block-key-value-list-item">
-                                                <div className="key-value-list-item-label">
-                                                    {translate('reservation.details.labels.price')}
+
+                                            {reservation.external_price_locale != null ? (
+                                                <>
+                                                    <div className="block-key-value-list-item">
+                                                        <div className="key-value-list-item-label">
+                                                            {translate('product_payment.source')}
+                                                        </div>
+                                                        <div className="key-value-list-item-value">
+                                                            {translate('product_payment.external')}
+                                                        </div>
+                                                    </div>
+
+                                                    <div className="block-key-value-list-item">
+                                                        <div className="key-value-list-item-label">
+                                                            {translate(
+                                                                reservation.state === 'accepted'
+                                                                    ? 'product_payment.external_received'
+                                                                    : reservation.state === 'pending'
+                                                                      ? 'product_payment.external_due'
+                                                                      : 'product_payment.external_amount',
+                                                            )}
+                                                        </div>
+                                                        <div className="key-value-list-item-value">
+                                                            {reservation.external_price_locale}
+                                                        </div>
+                                                    </div>
+                                                </>
+                                            ) : (
+                                                <div className="block-key-value-list-item">
+                                                    <div className="key-value-list-item-label">
+                                                        {translate('reservation.details.labels.price')}
+                                                    </div>
+                                                    <div
+                                                        className="key-value-list-item-value"
+                                                        data-dusk="reservationOverviewAmount">
+                                                        {reservation.price_voucher_locale}
+                                                        {reservation.checkout_price_required &&
+                                                            !reservation.expired && (
+                                                                <div>
+                                                                    {translate(
+                                                                        'reservation.details.labels.price_at_checkout',
+                                                                    )}
+                                                                </div>
+                                                            )}
+                                                    </div>
                                                 </div>
-                                                <div
-                                                    className="key-value-list-item-value"
-                                                    data-dusk="reservationOverviewAmount">
-                                                    {reservation.price_voucher_locale}
-                                                </div>
-                                            </div>
+                                            )}
+
                                             {reservation.canceled_at &&
                                                 reservation.state === 'canceled' &&
                                                 reservation.cancellation_note && (

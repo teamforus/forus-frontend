@@ -848,6 +848,7 @@ export default {
             photo: 'Afbeelding',
             stock_amount: 'Resterend',
             price: 'Bedrag',
+            discount: 'Korting',
             expired_at: 'Verlopen',
             expire_at: 'Verloopdatum',
             actions: 'Actie',
@@ -859,6 +860,8 @@ export default {
             stock_amount:
                 'Het totaal aantal hoevaak het aanbod nog gebruikt kan worden. Indien er een onbeperkte voorraad is ingesteld voor het aanbod, staat hier ‘Onbeperkt’.',
             price: 'Het bedrag dat is gekoppeld aan het aanbod.',
+            discount:
+                'De getoonde korting op de oorspronkelijke prijs. Dit veld blijft leeg als de korting is uitgeschakeld of niet van toepassing is.',
             expired_at: 'De status of het aanbod is verlopen (Ja/Nee).',
             expire_at:
                 'De verloopdatum van het aanbod dat is ingesteld door de aanbieder. Indien er geen verloopdatum is ingesteld, staat hier ‘Geen’.',
@@ -885,6 +888,7 @@ export default {
             nr_changes: 'Aantal wijzigingen',
             fund: 'Aantal fondsen',
             price: 'Prijs',
+            discount: 'Korting',
             stock_amount: 'Voorraad',
             updated_fields: 'Bijgewerkte velden',
             category: 'Categorie',
@@ -903,6 +907,8 @@ export default {
                 'De datum en het tijdstip waarop de laatste wijziging is doorgevoerd op het aanbod door de aanbieder.',
             nr_funds: 'Het aantal fondsen waarvoor het aanbod is aangemeld door de aanbieder.',
             price: 'De prijs die door de aanbieder is ingesteld voor het aanbod.',
+            discount:
+                'De getoonde korting op de oorspronkelijke prijs. Dit veld blijft leeg als de korting is uitgeschakeld of niet van toepassing is.',
             stock_amount:
                 'De voorrraad die door de aanbieder is ingesteld voor het aanbod. Indien er geen voorraad is ingesteld, staat deze op ‘Onbeperkt’.',
             category: 'De categorie van het aanbod dat door de aanbieder is ingesteld.',

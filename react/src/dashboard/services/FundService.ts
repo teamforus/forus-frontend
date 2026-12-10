@@ -322,6 +322,7 @@ export class FundService<T = Fund> {
             history ? null : 'product_details',
             fund?.show_subsidies && !isInformational ? 'acceptance' : null,
             fund?.show_subsidies && !isInformational ? 'user_price' : null,
+            fund?.show_payment_source && !isInformational ? 'payment_source' : null,
             fund?.show_requester_limits && !isInformational ? 'limit_total' : null,
             fund?.show_requester_limits && !isInformational ? 'limit_per_user' : null,
             history ? null : 'messages',
