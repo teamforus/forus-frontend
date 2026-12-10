@@ -25,7 +25,7 @@ import StartEmail from './elements/StartEmail';
 import StartQrCode from './elements/StartQrCode';
 import { useIdentityProviderAuthService } from '../../../../../dashboard/services/IdentityProviderAuthService';
 import { DigiDConnection } from '../../../../services/digid/types';
-import StartTvs from './elements/StartTvs';
+import StartOrganizations from './elements/StartOrganizations';
 import useStartDigId from '../../../../hooks/useStartDigId';
 
 export default function Start() {
@@ -49,6 +49,8 @@ export default function Start() {
 
     const [qrValue, setQrValue] = useState<{ type: 'auth_token'; value: string }>(null);
     const [emailValue, setEmailValue] = useState(null);
+    const [tvsOrganizationId, setTvsOrganizationId] = useState<number>(null);
+    const [startDigidOnSelect, setStartDigidOnSelect] = useState(false);
 
     const [{ reset, logout, email, digid }, setQueryParams] = useQueryParams(
         {
@@ -88,6 +90,25 @@ export default function Start() {
                 return true;
             });
     }, [appConfigs?.auth_page?.login_options, appConfigs?.digid]);
+
+    const tvsActive = useMemo(() => {
+        return !!digidUseTvs && authOptions.includes('digid');
+    }, [authOptions, digidUseTvs]);
+
+    const tvsOrganizations = useMemo(() => {
+        return tvsActive ? appConfigs?.digid_tvs_organizations || [] : [];
+    }, [appConfigs?.digid_tvs_organizations, tvsActive]);
+
+    const tvsOrganization = useMemo(() => {
+        if (tvsOrganizations.length === 1) {
+            return tvsOrganizations[0];
+        }
+
+        return tvsOrganizations.find((organization) => organization.id === tvsOrganizationId) || null;
+    }, [tvsOrganizationId, tvsOrganizations]);
+
+    const hasOrganizationStep = tvsOrganizations.length > 1;
+    const showOrganizations = state === 'start' && hasOrganizationStep && !tvsOrganization;
 
     const hasEmailOnlyAuth = useMemo(() => {
         return authOptions.length === 1 && authOptions[0] === 'email';
@@ -173,6 +194,30 @@ export default function Start() {
             });
     }, [identityProviderAuthService, navigateState, setProgress, target]);
 
+    const onDigid = useCallback(() => {
+        if (!digidUseTvs) {
+            return startDigId({ transport: 'digid' });
+        }
+
+        if (tvsOrganization) {
+            return startDigId({ transport: 'tvs', organization_id: tvsOrganization.id });
+        }
+
+        setTvsOrganizationId(null);
+    }, [digidUseTvs, startDigId, tvsOrganization]);
+
+    const selectOrganization = useCallback(
+        (organizationId: number) => {
+            setTvsOrganizationId(organizationId);
+
+            if (startDigidOnSelect) {
+                setStartDigidOnSelect(false);
+                void startDigId({ transport: 'tvs', organization_id: organizationId });
+            }
+        },
+        [startDigId, startDigidOnSelect],
+    );
+
     const showStart = useCallback(() => {
         setState('start');
     }, []);
@@ -233,7 +278,14 @@ export default function Start() {
 
         if (digid && appConfigs.digid) {
             if (digidUseTvs) {
-                setState(authOptions.includes('digid') ? 'tvs' : 'start');
+                setState('start');
+
+                if (tvsOrganizations.length === 1) {
+                    void startDigId({ transport: 'tvs', organization_id: tvsOrganizations[0].id });
+                } else if (tvsOrganizations.length > 1) {
+                    setTvsOrganizationId(null);
+                    setStartDigidOnSelect(true);
+                }
             } else {
                 void startDigId({ transport: 'digid' });
             }
@@ -247,6 +299,8 @@ export default function Start() {
 
         if (reset) {
             setAuthEmailSent(false);
+            setTvsOrganizationId(null);
+            setStartDigidOnSelect(false);
             setState('start');
         }
 
@@ -263,6 +317,7 @@ export default function Start() {
         startDigId,
         authFormReset,
         digidUseTvs,
+        tvsOrganizations,
     ]);
 
     useEffect(() => {
@@ -428,17 +483,19 @@ export default function Start() {
             {!signedIn && (
                 <header className="section section-auth">
                     <div className="wrapper">
-                        {state === 'start' && (
+                        {state === 'start' && !showOrganizations && (
                             <StartOptions
                                 title={authPageTitle}
+                                organizationName={tvsOrganization?.name}
                                 loginTitle={authPageLoginTitle}
                                 authOptions={authOptions}
                                 loading={loading}
                                 authInfo={authInfo}
                                 onEmail={showEmail}
                                 onQr={showQr}
-                                onDigid={() => (digidUseTvs ? setState('tvs') : startDigId({ transport: 'digid' }))}
+                                onDigid={onDigid}
                                 onEntra={startEntra}
+                                onBack={hasOrganizationStep ? () => setTvsOrganizationId(null) : null}
                             />
                         )}
 
@@ -455,12 +512,13 @@ export default function Start() {
                             />
                         )}
 
-                        {state == 'tvs' && (
-                            <StartTvs
-                                organizations={appConfigs?.digid_tvs_organizations}
+                        {showOrganizations && (
+                            <StartOrganizations
+                                title={authPageTitle}
+                                organizations={tvsOrganizations}
+                                loading={loading}
                                 authInfo={authInfo}
-                                onBack={showStart}
-                                onSelect={(organization_id) => startDigId({ transport: 'tvs', organization_id })}
+                                onSelect={selectOrganization}
                             />
                         )}
 
