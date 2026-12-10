@@ -1,4 +1,36 @@
 export default {
+    batch_progress: {
+        elapsed: 'Verstreken: {{duration}}',
+        remaining: 'Geschatte resterende tijd: ongeveer {{duration}}',
+        hours: '{{hours}}h {{minutes}}m {{seconds}}s',
+        minutes: '{{minutes}}m {{seconds}}s',
+        seconds: '{{seconds}}s',
+    },
+    batch_processing: {
+        download_preview: 'Verwachte resultaten downloaden (JSON)',
+        cancel_preview: 'Berekening annuleren',
+        stop: 'Stoppen na de huidige batch',
+        stopping: 'Stoppen na de huidige batch…',
+        progress: '{{processed}} van {{total}} items verwerkt.',
+        execution_interrupted: 'De verwerking is gestopt. De bevestigde resultaten blijven hieronder beschikbaar.',
+        preview_interrupted: 'De schatting is onvolledig. Er kan niets worden bevestigd op basis van deze resultaten.',
+        uncertain: 'De uitkomst van deze batch is onbekend. Mogelijk zijn er wijzigingen opgeslagen:',
+        preview_unconfirmed: 'Voor deze batch zijn geen volledige verwachte resultaten ontvangen:',
+        rejected: 'Deze batch is vóór de verwerking geweigerd:',
+        unsubmitted: "Niet verstuurd: {{count}} items. ID's tonen.",
+        missing: "Geen resultaat ontvangen: {{count}} items. ID's tonen.",
+        checking_candidates: 'De verwerking is voltooid. Er wordt gecontroleerd op nieuwe kandidaten.',
+        candidate_check_failed:
+            'De verwerking is voltooid, maar de controle op nieuwe kandidaten is ' +
+            'mislukt. De resultaten blijven beschikbaar.',
+        new_candidates:
+            '{{count}} nieuwe kandidaten zijn niet meegenomen. Start een nieuwe berekening om ze ' +
+            "mee te nemen. ID's tonen.",
+        row_ids: "ID's van aanvragerrijen: {{ids}}",
+        profile_ids: "Fonds #{{fund}} · Persoon-ID's: {{ids}}",
+        interrupted: 'Verwerking gestopt',
+        request_failed: 'Het verzoek kon niet worden voltooid.',
+    },
     organization_funds: {
         title: 'Fondsen',
         buttons: {
@@ -27,6 +59,7 @@ export default {
             requester_count: 'Aanvragers',
             implementation: 'Implementatie',
             status: 'Status',
+            available: 'Beschikbaar',
             actions: 'Actie',
             sponsor: 'Sponsor',
         },
@@ -35,8 +68,9 @@ export default {
             remaining: 'Totaal resterend bedrag op het fonds.',
             requester_count: 'Aantal inwoners met een aanvraag.',
             implementation: 'Gekoppelde implementatie/webshop.',
-            status: 'Status van het fonds.',
-            sponsor: 'Sponsor',
+            status: 'Status van de aanvraag van het fonds.',
+            available: 'Een instelling voor de aanbieder om het aanbod beschikbaar te laten zijn op de webshop.',
+            sponsor: 'Naam van de sponsor',
         },
         filters: {
             search: 'Zoeken',

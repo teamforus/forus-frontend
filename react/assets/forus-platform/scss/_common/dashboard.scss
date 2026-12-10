@@ -24,6 +24,7 @@
 @use 'components/button-groups';
 @use 'components/grid';
 @use 'components/labels';
+@use 'components/label-groups';
 @use 'components/flex-grid';
 @use 'components/frame-director.scss';
 
@@ -46,6 +47,7 @@
 @use 'blocks/block-notifications';
 @use 'blocks/block-header-notifications';
 @use 'blocks/block-header-account';
+@use 'blocks/block-header-search';
 @use 'blocks/block-app_download.scss';
 @use 'blocks/block-app_links.scss';
 @use 'blocks/block-timeframe.scss';

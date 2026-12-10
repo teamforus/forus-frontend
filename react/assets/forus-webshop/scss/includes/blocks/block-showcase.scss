@@ -21,8 +21,8 @@
             width: 10000px;
             height: 10000px;
             transform: translate(-50%, -0);
-            border-radius: 50%;
-            background: var(--color-primary);
+            border-radius: var(--showcase-splash-shape-radius);
+            background: var(--showcase-splash-shape-bg);
             opacity: 0.05;
         }
     }

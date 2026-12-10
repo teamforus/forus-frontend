@@ -66,6 +66,91 @@ export default {
         make_transaction: 'Nieuwe transactie',
         make_top_up_transaction: 'Opwaarderen',
     },
+    from_profiles: {
+        action: 'Tegoeden aanmaken op basis van persoonsgegevens',
+        preview_estimate: {
+            action: 'Berekenen en bekijken',
+            title: 'Geschatte resultaten',
+            notice:
+                'De resultaten kunnen veranderen. Bij het aanmaken van tegoeden worden de ' +
+                'voorwaarden en beschikbaarheid opnieuw gecontroleerd.',
+            eligible: 'Wordt aangemaakt',
+            skipped: 'Wordt overgeslagen',
+            failed: 'Aandacht nodig',
+            eligible_description:
+                'Het aantal fondsen waarvoor naar verwachting tegoeden worden aangemaakt voor deze persoon.',
+            skipped_description: 'Het aantal fondsen dat naar verwachting wordt overgeslagen voor deze persoon.',
+            failed_description: 'Het aantal fondsen waarvoor de toekenning aan deze persoon niet kon worden geschat.',
+            quantity: 'Aan te maken tegoeden: {{count}}',
+            request_failed:
+                'De schatting van de tegoeden kon niet worden opgehaald. Er zijn tijdens deze ' +
+                'berekening geen tegoeden aangemaakt.',
+            confirm: 'Bevestigen en tegoeden aanmaken',
+        },
+        preview_states: {
+            funds: 'Fondsen',
+            select_all: 'Alles selecteren',
+            deselect_all: 'Alles deselecteren',
+            change_funds: 'Fondsen wijzigen',
+            funds_description:
+                'Selecteer de fondsen om met geïmporteerde gegevens te controleren welke personen aan ' +
+                'de voorwaarden voldoen en bekijk de aan te maken tegoeden.',
+            ready: 'Klaar om tegoeden aan te maken',
+            preparing: 'Verwachte resultaten berekenen',
+            preparing_description:
+                'Er wordt gecontroleerd welke personen aan de voorwaarden voldoen en welke tegoeden ' +
+                'worden verwacht.',
+            no_eligible:
+                'Er zijn geen toekenningen gevonden die aan de voorwaarden voldoen. Er ' +
+                'zouden geen tegoeden worden aangemaakt.',
+            processing: 'Tegoeden aanmaken',
+            processing_description: 'Houd deze pagina open terwijl de tegoeden worden aangemaakt.',
+            failed: 'Verzoek mislukt',
+            download: 'Resultaten downloaden (JSON)',
+            back: 'Terug',
+            cancel: 'Annuleren',
+            finish: 'Afronden',
+        },
+        preview_table: {
+            summary: 'Personen: {{profiles}} · Fondsen: {{funds}}',
+            profile: 'Persoon',
+            fund: 'Fonds',
+            status: 'Status',
+            details: 'Details',
+            fund_description: 'Het fonds dat voor deze persoon is beoordeeld.',
+            details_description: 'Details van de tegoeden of de reden waarom ze niet konden worden aangemaakt.',
+            status_description: 'De geschatte of definitieve uitkomst voor deze persoon en fonds.',
+            profile_description: 'Klap een persoon uit om het resultaat per fonds te bekijken.',
+            created_description: 'Het aantal fondsen waarvoor tegoeden zijn aangemaakt voor deze persoon.',
+            skipped_description:
+                'Het aantal fondsen dat is overgeslagen voor deze persoon. Klap de rij uit om de ' +
+                'redenen te bekijken.',
+            failed_description: 'Het aantal fondsen waarvoor het aanmaken van tegoeden voor deze persoon is mislukt.',
+        },
+        scope: 'Maak met geïmporteerde gegevens tegoeden aan voor personen die aan de voorwaarden voldoen.',
+        results_title: 'Resultaten van het aanmaken van tegoeden',
+        empty: 'Er zijn geen toekenningen verwerkt.',
+        request_failed: [
+            'De resultaten van het aanmaken van tegoeden konden niet worden opgehaald.',
+            'Controleer het tegoedenoverzicht voordat u deze actie opnieuw uitvoert.',
+        ].join(' '),
+        partial_failure: 'Een of meer toekenningen zijn mislukt. Voltooide toekenningen zijn behouden.',
+        created_awards: 'Aangemaakte toekenningen',
+        skipped_awards: 'Overgeslagen toekenningen',
+        failed_awards: 'Mislukte toekenningen',
+        created: 'Aangemaakt',
+        skipped: 'Overgeslagen',
+        failed: 'Mislukt',
+        profile: 'Persoon #{{id}}',
+        client_number: 'Klantnummer: {{number}}',
+        skip_would_skip:
+            'Resultaten met de status ‘Wordt overgeslagen’ ({{skipped}}) overslaan en ' +
+            'de overige resultaten ({{remaining}}) verwerken',
+        skipped_by_preview:
+            'Overgeslagen op basis van de verwachte resultaten. De voorwaarden zijn niet opnieuw ' + 'gecontroleerd.',
+        voucher_ids: "Tegoed-ID's: {{ids}}",
+        diagnostic_reference: 'Referentie voor ondersteuning: {{reference}}',
+    },
     csv: {
         default_note: 'Aangemaakt op {{ upload_date }} door {{ uploader_email }}, toegekend aan {{ target_email }}',
         default_note_no_email: 'Aangemaakt op {{ upload_date }} door {{ uploader_email }}',
