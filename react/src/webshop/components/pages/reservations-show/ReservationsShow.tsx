@@ -161,7 +161,7 @@ export default function ReservationsShow() {
                                             {reservation.amount_extra > 0 && (
                                                 <div className="block-key-value-list-item">
                                                     <div className="key-value-list-item-label">
-                                                        {translate('reservation.details.labels.amount_extra')}
+                                                        {translate('reservation.details.labels.extra_payment')}
                                                     </div>
                                                     <div
                                                         className="key-value-list-item-value"
@@ -171,8 +171,7 @@ export default function ReservationsShow() {
                                                 </div>
                                             )}
 
-                                            {reservation.payment_source === 'external' &&
-                                            Number(reservation.amount_external) > 0 ? (
+                                            {reservation.external_price_locale != null ? (
                                                 <>
                                                     <div className="block-key-value-list-item">
                                                         <div className="key-value-list-item-label">
@@ -194,7 +193,7 @@ export default function ReservationsShow() {
                                                             )}
                                                         </div>
                                                         <div className="key-value-list-item-value">
-                                                            {reservation.amount_external_locale}
+                                                            {reservation.external_price_locale}
                                                         </div>
                                                     </div>
                                                 </>
@@ -207,6 +206,14 @@ export default function ReservationsShow() {
                                                         className="key-value-list-item-value"
                                                         data-dusk="reservationOverviewAmount">
                                                         {reservation.price_voucher_locale}
+                                                        {reservation.checkout_price_required &&
+                                                            !reservation.expired && (
+                                                                <div>
+                                                                    {translate(
+                                                                        'reservation.details.labels.price_at_checkout',
+                                                                    )}
+                                                                </div>
+                                                            )}
                                                     </div>
                                                 </div>
                                             )}

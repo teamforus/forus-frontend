@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 import useLatestRequestWithProgress from '../../../../dashboard/hooks/useLatestRequestWithProgress';
+import useOpenModal from '../../../../dashboard/hooks/useOpenModal';
 import usePushDanger from '../../../../dashboard/hooks/usePushDanger';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
 import { ResponseError } from '../../../../dashboard/props/ApiResponses';
@@ -12,12 +13,14 @@ import { useVoucherPassService } from '../../../services/VoucherPassService';
 import BlockLoader from '../../elements/block-loader/BlockLoader';
 import BlockShowcase from '../../elements/block-showcase/BlockShowcase';
 import Section from '../../elements/sections/Section';
+import ModalNotification from '../../modals/ModalNotification';
 import VoucherPassCards from './elements/VoucherPassCards';
 import PaneGroup from '../../elements/block-panel-group/PaneGroup';
 import DetailsHelpPanel from '../../elements/details-help-panel/DetailsHelpPanel';
 import DetailsHowItWorksPanel from '../../elements/details-how-it-works-panel/DetailsHowItWorksPanel';
 import PassVouchersPanel from './elements/PassVouchersPanel';
 import PassTransactionsPanel from './elements/PassTransactionsPanel';
+import PassReservationsPanel from './elements/PassReservationsPanel';
 
 export default function VoucherPassesShow() {
     const { id } = useParams();
@@ -25,14 +28,53 @@ export default function VoucherPassesShow() {
     const translate = useTranslate();
     const pushDanger = usePushDanger();
     const navigateState = useNavigateState();
+    const openModal = useOpenModal();
 
     const passService = useVoucherPassService();
 
     const [pass, setPass] = useState<VoucherPass | null>(null);
+    const [updating, setUpdating] = useState(false);
 
     const title = pass?.label ?? pass?.code ?? translate('voucher_passes.details.title');
 
     const runLatestRequest = useLatestRequestWithProgress();
+
+    const updateOwnerDeactivation = (deactivated: boolean) => {
+        setUpdating(true);
+
+        passService
+            .updateOwnerDeactivation(pass.id, deactivated)
+            .then((response) => setPass(response.data.data))
+            .catch((error: ResponseError) => pushDanger(translate('push.error'), error.data?.message))
+            .finally(() => setUpdating(false));
+    };
+
+    const confirmPassActivationChange = () => {
+        const deactivate = pass.can_deactivate;
+
+        openModal((modal) => (
+            <ModalNotification
+                modal={modal}
+                type="confirm"
+                title={
+                    deactivate
+                        ? translate('voucher_passes.details.confirm_deactivation')
+                        : translate('voucher_passes.details.confirm_reactivation')
+                }
+                description={
+                    deactivate
+                        ? translate('voucher_passes.details.deactivation_description')
+                        : translate('voucher_passes.details.reactivation_description')
+                }
+                confirmBtnText={translate(
+                    deactivate
+                        ? translate('voucher_passes.details.deactivate')
+                        : translate('voucher_passes.details.reactivate'),
+                )}
+                onConfirm={() => updateOwnerDeactivation(deactivate)}
+            />
+        ));
+    };
 
     useEffect(() => {
         runLatestRequest((config) => passService.get(id, config), {
@@ -71,7 +113,15 @@ export default function VoucherPassesShow() {
                         </div>
                     </div>
 
-                    {pass ? <VoucherPassCards pass={pass} /> : <BlockLoader />}
+                    {pass ? (
+                        <VoucherPassCards
+                            pass={pass}
+                            updating={updating}
+                            onConfirmPassActivationChange={confirmPassActivationChange}
+                        />
+                    ) : (
+                        <BlockLoader />
+                    )}
 
                     {pass && (
                         <PaneGroup>
@@ -79,6 +129,7 @@ export default function VoucherPassesShow() {
                                 <>
                                     <PassVouchersPanel passId={pass.id} />
                                     <PassTransactionsPanel passId={pass.id} />
+                                    <PassReservationsPanel passId={pass.id} />
                                     <DetailsHowItWorksPanel html={pass.how_it_works_html} />
                                 </>
                             )}

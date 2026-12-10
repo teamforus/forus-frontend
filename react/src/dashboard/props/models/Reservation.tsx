@@ -37,6 +37,8 @@ export interface ProviderReservationProduct extends ReservationProduct {
 
 export default interface Reservation {
     id: number;
+    external_price_locale?: string | null;
+    checkout_price_required?: boolean;
     code: string;
     amount_extra?: number;
     amount_extra_locale?: number;

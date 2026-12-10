@@ -106,9 +106,9 @@ export default function useProductsPageFilters() {
     const countFiltersApplied = useMemo(() => {
         return [
             filterValues.q,
-            filterValues.fund_id,
+            ...(filterValues.fund_ids ?? []),
             filterValues.organization_id,
-            filterValues.product_category_id,
+            ...(filterValues.product_category_ids ?? []),
         ].filter((value) => value).length;
     }, [filterValues]);
 

@@ -7,10 +7,20 @@ import StateNavLink from '../../../../modules/state_router/StateNavLink';
 import VoucherPass from '../../../../props/models/VoucherPass';
 import Label from '../../../elements/label/Label';
 
-export default function VoucherPassCards({ pass }: { pass: VoucherPass }) {
+export default function VoucherPassCards({
+    pass,
+    updating,
+    onConfirmPassActivationChange,
+}: {
+    pass: VoucherPass;
+    updating: boolean;
+    onConfirmPassActivationChange: () => void;
+}) {
     const translate = useTranslate();
 
     const code = pass.state === 'active' ? pass.code : null;
+    const canBrowseOffers = pass.state === 'active' && pass.fund_ids.length > 0;
+    const canChangeActivation = pass.can_deactivate || pass.can_reactivate;
 
     const records = [
         ['voucher_passes.number', code],
@@ -61,28 +71,57 @@ export default function VoucherPassCards({ pass }: { pass: VoucherPass }) {
                 )}
             </div>
 
-            <div className="pass-actions" style={{ backgroundColor: pass.style.background_color }}>
-                {code && (
-                    <div className="pass-actions-qr">
-                        <QrCode
-                            padding={5}
-                            className="block-qr-code-pass"
-                            value={makeQrCodeContent('pass', code)}
-                            qrCodeAttrs={{
-                                role: 'img',
-                                'aria-label': translate('voucher_passes.details.qr_label', { code }),
-                            }}
-                        />
-                    </div>
-                )}
+            {(code || canBrowseOffers || canChangeActivation) && (
+                <div className="pass-actions" style={{ backgroundColor: pass.style.background_color }}>
+                    {code && (
+                        <div className="pass-actions-qr">
+                            <QrCode
+                                padding={5}
+                                className="block-qr-code-pass"
+                                value={makeQrCodeContent('pass', code)}
+                                qrCodeAttrs={{
+                                    role: 'img',
+                                    'aria-label': translate('voucher_passes.details.qr_label', { code }),
+                                }}
+                            />
+                        </div>
+                    )}
 
-                <div className="pass-actions-buttons">
-                    <StateNavLink className="pass-actions-button" name={WebshopRoutes.PRODUCTS}>
-                        <em className="mdi mdi-tag-heart-outline" aria-hidden="true" />
-                        {translate('bookmarked_products.empty.button')}
-                    </StateNavLink>
+                    <div className="pass-actions-buttons">
+                        {canBrowseOffers && (
+                            <StateNavLink
+                                className="pass-actions-button"
+                                name={WebshopRoutes.PRODUCTS}
+                                query={{ fund_ids: pass.fund_ids }}>
+                                <em className="mdi mdi-tag-heart-outline" aria-hidden="true" />
+                                {translate('bookmarked_products.empty.button')}
+                            </StateNavLink>
+                        )}
+
+                        {canChangeActivation && (
+                            <button
+                                type="button"
+                                className="pass-actions-button"
+                                disabled={updating}
+                                onClick={onConfirmPassActivationChange}>
+                                <em
+                                    className={
+                                        pass.can_reactivate
+                                            ? 'mdi mdi-credit-card-check-outline'
+                                            : 'mdi mdi-credit-card-lock-outline'
+                                    }
+                                    aria-hidden="true"
+                                />
+                                {translate(
+                                    pass.can_reactivate
+                                        ? 'voucher_passes.details.found_pass'
+                                        : 'voucher_passes.details.lost_pass',
+                                )}
+                            </button>
+                        )}
+                    </div>
                 </div>
-            </div>
+            )}
         </div>
     );
 }

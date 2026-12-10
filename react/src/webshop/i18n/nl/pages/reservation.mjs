@@ -2,7 +2,7 @@ export default {
     title: 'Bijbetalingsgegevens',
     details: {
         title: 'Details van de reservering',
-        loading: 'Loading',
+        loading: 'Laden',
         reservation_fields_title: 'Gegevens',
         reservation_fields_for_provider_title: 'Toegevoegd door aanbieder',
         labels: {
@@ -11,6 +11,8 @@ export default {
             fund_name: 'Fonds naam',
             amount: 'Betaald van tegoed',
             amount_extra: 'Zelf bijbetaald',
+            extra_payment: 'Bijbetaling',
+            price_at_checkout: 'Bedrag wordt bij de aanbieder bepaald.',
             price: 'Bedrag',
             cancellation_note: 'Bericht van de aanbieder:',
             rejection_note: 'Bericht van de aanbieder:',

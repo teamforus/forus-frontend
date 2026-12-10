@@ -24,10 +24,34 @@ export interface VoucherPassTransaction {
     organization: { name: string } | null;
 }
 
+export interface VoucherPassReservation {
+    id: number;
+    code: string;
+    price_voucher_locale: string;
+    external_price_locale: string | null;
+    amount_extra_locale: string | null;
+    state: string;
+    state_locale: string;
+    expired: boolean;
+    can_view_detail: boolean;
+    product: {
+        id: number;
+        name: string;
+        photo: Pick<Media, 'sizes'> | null;
+        organization: { id: number; name: string };
+    };
+    fund: { id: number; name: string };
+    created_at: string | null;
+    created_at_locale: string | null;
+}
+
 export default interface VoucherPass {
     id: number;
+    fund_ids: number[];
     state: 'active' | 'deactivated';
     state_locale: string;
+    can_deactivate: boolean;
+    can_reactivate: boolean;
     label: string | null;
     how_it_works_html: string | null;
     style: {
