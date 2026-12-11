@@ -74,6 +74,26 @@ export class SponsorIdentitiesService<T = SponsorIdentity, B = ProfileBankAccoun
         );
     }
 
+    public getProfileRecordColumns(): Array<ConfigurableTableColumn> {
+        return this.makeProfileRecordColumns(['type', 'value', 'source', 'employee']);
+    }
+
+    public getProfileRecordHistoryColumns(): Array<ConfigurableTableColumn> {
+        return this.makeProfileRecordColumns(['date', 'old_value', 'new_value', 'source', 'employee']);
+    }
+
+    protected makeProfileRecordColumns(list: Array<string>): Array<ConfigurableTableColumn> {
+        return list.map((key) => ({
+            key,
+            label: `identities.profile_records.labels.${key}`,
+            tooltip: {
+                key: key,
+                title: `identities.profile_records.labels.${key}`,
+                description: `identities.profile_records.tooltips.${key}`,
+            },
+        }));
+    }
+
     public getBankAccountColumns(): Array<ConfigurableTableColumn> {
         const list = ['iban', 'iban_name', 'updated_at', 'created_by'].filter((item) => item);
 
