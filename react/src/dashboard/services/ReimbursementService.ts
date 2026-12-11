@@ -2,7 +2,7 @@ import { useState } from 'react';
 import ApiResponse, { ApiResponseSingle, RequestConfig, ResponseSimple } from '../props/ApiResponses';
 import ApiRequestService from './ApiRequestService';
 import Reimbursement from '../props/models/Reimbursement';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 import Note from '../props/models/Note';
 
@@ -63,7 +63,7 @@ export class ReimbursementService<T = Reimbursement> {
     }
 
     // get export fields
-    public exportFields(organizationId: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organizationId: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/reimbursements/export-fields`);
     }
 

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import EventLog from '../props/models/EventLog';
 import ApiRequestService from './ApiRequestService';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 
 export class EventLogService<T = EventLog> {
     /**
@@ -25,7 +25,7 @@ export class EventLogService<T = EventLog> {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/logs`, data, config) as Promise<ApiResponse<T>>;
     }
 
-    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/logs/export-fields`);
     }
 

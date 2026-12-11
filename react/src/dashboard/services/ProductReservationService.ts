@@ -3,7 +3,7 @@ import ApiRequestService from './ApiRequestService';
 import Papa from 'papaparse';
 import Reservation from '../props/models/Reservation';
 import { ApiResponse, ApiResponseSingle, RequestConfig, ResponseSimple } from '../props/ApiResponses';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 import Note from '../props/models/Note';
 import ProviderMessage from '../props/models/ProviderMessage';
@@ -49,7 +49,7 @@ export class ProductReservationService<T = Reservation> {
         return this.apiRequest.delete(`${this.prefix}/${organization_id}/product-reservations/${id}`);
     }
 
-    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/product-reservations/export-fields`);
     }
 

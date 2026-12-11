@@ -298,10 +298,10 @@ export default function TransactionDetailsPane({
                                 name={DashboardRoutes.VOUCHER}
                                 params={{
                                     organizationId: activeOrganization.id,
-                                    id: transaction.product_reservation?.voucher_id || transaction.voucher_id,
+                                    id: transaction.product_reservation?.voucher?.id || transaction.voucher_id,
                                 }}
                                 className="text-primary text-semibold text-inherit text-decoration-link">
-                                {`#${transaction.product_reservation?.voucher_id || transaction.voucher_id}`}
+                                {`#${transaction.product_reservation?.voucher?.number || transaction.voucher.number}`}
                             </StateNavLink>
                         </KeyValueItem>
                     )}

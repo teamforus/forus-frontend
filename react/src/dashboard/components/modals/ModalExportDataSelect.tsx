@@ -16,9 +16,16 @@ export type ExportFieldProp = {
     is_record_field?: boolean;
 };
 
+export type ExportFieldGroupProp = {
+    key: string;
+    name: string;
+    fields: Array<ExportFieldProp>;
+};
+
 export type ExportSectionProp = {
     type: 'radio' | 'checkbox';
     key: string;
+    valueKey?: string;
     title: string;
     value?: string;
     fields: Array<ExportFieldProp>;
@@ -110,9 +117,14 @@ export default function ModalExportDataSelect({
             }
 
             if (section.type === 'checkbox') {
+                const valueKey = section.valueKey || section.key;
+
                 return {
                     ...values,
-                    [section.key]: section.fields.filter((field) => field.selected).map((field) => field.key),
+                    [valueKey]: [
+                        ...(values[valueKey] || []),
+                        ...section.fields.filter((field) => field.selected).map((field) => field.key),
+                    ],
                 };
             }
 

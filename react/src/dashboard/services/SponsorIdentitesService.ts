@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ApiRequestService from './ApiRequestService';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 import SponsorIdentity, { ProfileBankAccount } from '../props/models/Sponsor/SponsorIdentity';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import Organization from '../props/models/Organization';
 import IdentitiesApiPerson from '../props/models/IdentitiesApiPerson';
 import SponsorProfileRelation from '../props/models/Sponsor/SponsorProfileRelation';
@@ -166,7 +166,7 @@ export class SponsorIdentitiesService<T = SponsorIdentity, B = ProfileBankAccoun
         });
     }
 
-    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    public exportFields(organization_id: number): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/sponsor/identities/export-fields`);
     }
 

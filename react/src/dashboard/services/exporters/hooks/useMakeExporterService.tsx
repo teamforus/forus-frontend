@@ -1,5 +1,9 @@
 import { useCallback, useState } from 'react';
-import { ExportFieldProp, ExportSectionProp } from '../../../components/modals/ModalExportDataSelect';
+import {
+    ExportFieldGroupProp,
+    ExportFieldProp,
+    ExportSectionProp,
+} from '../../../components/modals/ModalExportDataSelect';
 import { format } from 'date-fns';
 import { useFileService } from '../../FileService';
 import usePushSuccess from '../../../hooks/usePushSuccess';
@@ -21,7 +25,7 @@ export default function useMakeExporterService() {
 
     const makeSections = useCallback(
         (
-            fields: Array<ExportFieldProp>,
+            groups: Array<ExportFieldGroupProp>,
             record_fields = [],
             data_formats: Array<ExportFieldProp> = null,
             qr_formats: Array<ExportFieldProp> = null,
@@ -34,15 +38,20 @@ export default function useMakeExporterService() {
                     value: 'csv',
                     title: 'Kies bestandsformaat',
                 },
-                {
-                    type: 'checkbox',
-                    key: 'fields',
-                    fields,
-                    fieldsPerRow: 3,
-                    selectAll: true,
-                    title: 'Kies inbegrepen velden',
-                    collapsable: true,
-                },
+                // one collapsable section per group, all submitted together as "fields"
+                ...groups.map(
+                    (group, index): ExportSectionProp => ({
+                        type: 'checkbox',
+                        key: `fields_${group.key}`,
+                        valueKey: 'fields',
+                        fields: group.fields,
+                        fieldsPerRow: 3,
+                        selectAll: true,
+                        title: groups.length > 1 ? group.name : 'Kies inbegrepen velden',
+                        collapsable: true,
+                        collapsed: index > 0,
+                    }),
+                ),
             ];
 
             if (record_fields?.length > 0) {

@@ -3,7 +3,7 @@ import { useState } from 'react';
 import ApiRequestService from './ApiRequestService';
 import Fund from '../props/models/Fund';
 import FundProvider from '../props/models/FundProvider';
-import { ExportFieldProp } from '../components/modals/ModalExportDataSelect';
+import { ExportFieldGroupProp } from '../components/modals/ModalExportDataSelect';
 import FundTopUpTransaction from '../props/models/FundTopUpTransaction';
 import SponsorIdentity, { SponsorIdentityCounts } from '../props/models/Sponsor/SponsorIdentity';
 import Papa from 'papaparse';
@@ -114,7 +114,7 @@ export class FundService<T = Fund> {
     public financialOverviewExportFields(
         organization_id: number,
         data: object = {},
-    ): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    ): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${organization_id}/sponsor/finances-overview/export-fields`, data);
     }
 
@@ -196,7 +196,7 @@ export class FundService<T = Fund> {
         company_id: number,
         fund_id: number,
         data: object = {},
-    ): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    ): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get<null>(
             `${this.prefix}/${company_id}/funds/${fund_id}/identities/export-fields`,
             data,
@@ -275,7 +275,7 @@ export class FundService<T = Fund> {
         company_id: number,
         fund_id: number,
         data: object = {},
-    ): Promise<ApiResponseSingle<Array<ExportFieldProp>>> {
+    ): Promise<ApiResponseSingle<Array<ExportFieldGroupProp>>> {
         return this.apiRequest.get(`${this.prefix}/${company_id}/funds/${fund_id}/identities/export-fields`, data);
     }
 
