@@ -113,6 +113,7 @@ export enum DashboardRoutes {
     FEEDBACK = 'feedback',
     CSV_VALIDATION = 'csv-validation',
     PREVALIDATION_REQUESTS = 'prevalidation-requests',
+    PREVALIDATION_REQUESTS_UPLOAD = 'prevalidation-requests-upload',
     FUND_PRODUCT_LIMITS = 'fund-product-limits',
     PREVALIDATION_REQUEST = 'prevalidation-request',
     PREFERENCE_EMAILS = 'preferences-emails',
