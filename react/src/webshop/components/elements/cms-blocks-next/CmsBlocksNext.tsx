@@ -2,6 +2,7 @@ import React, { Fragment } from 'react';
 import ImplementationPage from '../../../props/models/ImplementationPage';
 import CmsBannerBlockNext from './blocks/CmsBannerBlockNext';
 import CmsCalloutBlockNext from './blocks/CmsCalloutBlockNext';
+import CmsCardsBlockNext from './blocks/CmsCardsBlockNext';
 import CmsFaqBlockNext from './blocks/CmsFaqBlockNext';
 import CmsInfoBlockNext from './blocks/CmsInfoBlockNext';
 import CmsLinkPanelsBlockNext from './blocks/CmsLinkPanelsBlockNext';
@@ -45,6 +46,10 @@ export default function CmsBlocksNext({ page }: { page: ImplementationPage }) {
 
                 if (block.block_type_key === 'link_panels') {
                     return <CmsLinkPanelsBlockNext key={key} block={block} />;
+                }
+
+                if (block.block_type_key === 'cards') {
+                    return <CmsCardsBlockNext key={key} block={block} />;
                 }
 
                 if (block.block_type_key === 'providers_map') {
