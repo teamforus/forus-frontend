@@ -1,3 +1,5 @@
+@use '../includes/option-card';
+
 .block.block-auth {
     --auth-border-color: #ebedf0;
 
@@ -234,56 +236,32 @@
         margin-bottom: 20px;
 
         .auth-option {
-            display: flex;
-            flex-direction: row;
-            border: 1px solid var(--auth-border-color);
-            border-radius: calc(var(--border-radius) / 2);
             margin-bottom: 10px;
-            padding: 15px;
-            cursor: pointer;
-            background-color: #fff;
-            transition:
-                background-color 0.4s,
-                border-color 0.4s;
+
+            @include option-card.option-card(var(--auth-border-color));
 
             .auth-option-media {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
-                margin-right: 15px;
+                @include option-card.option-card-media;
 
                 .auth-option-media-img {
-                    width: 40px;
-                    display: block;
+                    @include option-card.option-card-media-img;
                 }
             }
 
             .auth-option-details {
-                display: flex;
-                flex-direction: column;
-                justify-content: center;
+                @include option-card.option-card-details;
 
                 .auth-option-title {
-                    display: flex;
-                    flex-direction: row;
-                    font: 700 16px/24px var(--base-font);
-                    flex-wrap: wrap;
+                    @include option-card.option-card-title;
                 }
 
                 .auth-option-description {
-                    display: flex;
-                    flex-direction: row;
-                    font: 400 13px/18px var(--base-font);
-                    flex-wrap: wrap;
+                    @include option-card.option-card-description;
                 }
             }
 
             &:last-child {
                 margin-bottom: 0;
-            }
-
-            &:hover {
-                background-color: #f4f5f7;
             }
         }
 
