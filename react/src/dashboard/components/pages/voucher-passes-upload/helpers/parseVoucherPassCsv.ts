@@ -6,8 +6,11 @@ import { VoucherPassCsv } from '../types';
 export function parseVoucherPassCsv(
     text: string,
     configuration: VoucherPassConfiguration,
-    translate: (key: string, options?: object) => string,
+    translateEscaped: (key: string, options?: object) => string,
 ): VoucherPassCsv {
+    const translate = (key: string, options: object = {}) =>
+        translateEscaped(key, { ...options, interpolation: { escapeValue: false } });
+
     const definitions = Object.entries(configuration.columns);
     const columns = new Map(definitions.map(([key, definition]) => [definition.column, { key, definition }]));
     const parsed = Papa.parse<string[]>(text, { dynamicTyping: false, skipEmptyLines: false });
