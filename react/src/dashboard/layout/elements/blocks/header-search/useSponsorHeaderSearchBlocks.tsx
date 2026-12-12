@@ -76,7 +76,10 @@ export default function useSponsorHeaderSearchBlocks(organization?: Organization
                                 ? `${household.count_people} ${household.count_people === 1 ? 'persoon' : 'personen'}`
                                 : null;
 
-                            const houseNumber = [household.house_nr, household.house_nr_addition]
+                            const houseNumber = [
+                                [household.house_nr, household.house_letter].filter(Boolean).join(''),
+                                household.house_nr_addition,
+                            ]
                                 .filter(Boolean)
                                 .join(' ');
 

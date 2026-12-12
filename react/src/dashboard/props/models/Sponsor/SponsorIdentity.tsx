@@ -47,6 +47,7 @@ export type ProfileRecordType =
     | 'city'
     | 'street'
     | 'house_number'
+    | 'house_letter'
     | 'house_number_addition'
     | 'postal_code'
     | 'house_composition'

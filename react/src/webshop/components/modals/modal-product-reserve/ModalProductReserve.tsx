@@ -386,6 +386,7 @@ export default function ModalProductReserve({
                 city: res.data?.records?.city?.[0]?.value_locale,
                 street: res.data?.records?.street?.[0]?.value_locale,
                 house_nr: res.data?.records?.house_number?.[0]?.value_locale,
+                house_letter: res.data?.records?.house_letter?.[0]?.value_locale,
                 house_nr_addition: res.data?.records?.house_number_addition?.[0]?.value_locale,
                 postal_code: res.data?.records?.postal_code?.[0]?.value_locale,
             };
@@ -404,6 +405,7 @@ export default function ModalProductReserve({
                     city: data.city,
                     street: data.street,
                     house_number: data.house_nr,
+                    house_letter: data.house_letter,
                     house_number_addition: data.house_nr_addition,
                     postal_code: data.postal_code,
                 })
@@ -1318,6 +1320,22 @@ export default function ModalProductReserve({
                                                 (!address?.house_nr || skipAddress) && 'overview-item-value-empty',
                                             )}>
                                             {(!skipAddress && address?.house_nr) || emptyText}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {product.reservation.address !== 'no' && (
+                                    <div className="overview-item">
+                                        <div className="overview-item-label">
+                                            {translate('modal_reserve_product.confirm_notes.labels.house_letter')}
+                                        </div>
+                                        <div
+                                            data-dusk="overviewValueHouseLetter"
+                                            className={classNames(
+                                                `overview-item-value`,
+                                                (!address?.house_letter || skipAddress) && 'overview-item-value-empty',
+                                            )}>
+                                            {(!skipAddress && address?.house_letter) || emptyText}
                                         </div>
                                     </div>
                                 )}

@@ -11,9 +11,11 @@ import useTranslate from '../../../../../hooks/useTranslate';
 export default function ProfileRecordsField({
     recordType,
     form,
+    infoKey = null,
 }: {
     recordType: Partial<RecordType> & { key: ProfileRecordType };
     form: FormBuilder<Partial<{ [key in ProfileRecordType]: string }>>;
+    infoKey?: ProfileRecordType;
 }) {
     const translate = useTranslate();
 
@@ -25,7 +27,7 @@ export default function ProfileRecordsField({
         <FormGroup
             label={recordType.name}
             error={form.errors?.[recordType.key]}
-            info={translate('identities.record_info.' + recordType.key)}
+            info={translate('identities.record_info.' + (infoKey || recordType.key))}
             input={(id) =>
                 recordType.key === 'birth_date' ? (
                     <DatePickerControl

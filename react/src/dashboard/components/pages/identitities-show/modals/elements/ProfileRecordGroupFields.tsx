@@ -24,6 +24,7 @@ const RECORD_INFO_KEYS: Record<string, string> = {
     city: 'identities.record_info.city',
     street: 'identities.record_info.street',
     house_number: 'identities.record_info.house_number',
+    house_letter: 'identities.record_info.house_letter',
     house_number_addition: 'identities.record_info.house_number_addition',
     postal_code: 'identities.record_info.postal_code',
     neighborhood_name: 'identities.record_info.neighborhood_name',
@@ -39,10 +40,13 @@ const HALF_WIDTH_RECORD_KEYS = new Set([
     'city',
     'street',
     'house_number',
+    'house_letter',
     'house_number_addition',
     'postal_code',
     'neighborhood_name',
 ]);
+
+const HOUSE_NUMBER_RECORD_KEYS = new Set(['house_number', 'house_letter', 'house_number_addition']);
 
 export default function ProfileRecordGroupFields({
     groups,
@@ -66,10 +70,14 @@ export default function ProfileRecordGroupFields({
                 for (const field of fields) {
                     const previousRow = rows.at(-1);
 
+                    const joinsHouseNumberRow =
+                        previousRow?.length === 2 &&
+                        [...previousRow, field].every((item) => HOUSE_NUMBER_RECORD_KEYS.has(item.key));
+
                     if (
                         field.key !== 'birth_date' &&
                         HALF_WIDTH_RECORD_KEYS.has(field.key) &&
-                        previousRow?.length === 1 &&
+                        (previousRow?.length === 1 || joinsHouseNumberRow) &&
                         previousRow[0].key !== 'birth_date' &&
                         HALF_WIDTH_RECORD_KEYS.has(previousRow[0].key)
                     ) {
@@ -86,9 +94,11 @@ export default function ProfileRecordGroupFields({
                                 key={key}
                                 className={classNames(
                                     'col col-xs-12',
-                                    (fields.length > 1 || key === 'birth_date') && HALF_WIDTH_RECORD_KEYS.has(key)
-                                        ? 'col-sm-6'
-                                        : 'col-sm-12',
+                                    row.length === 3
+                                        ? 'col-sm-4'
+                                        : (fields.length > 1 || key === 'birth_date') && HALF_WIDTH_RECORD_KEYS.has(key)
+                                          ? 'col-sm-6'
+                                          : 'col-sm-12',
                                 )}>
                                 <FormGroup
                                     key={key}

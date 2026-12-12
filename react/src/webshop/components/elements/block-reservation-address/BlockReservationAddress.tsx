@@ -13,6 +13,7 @@ export type AddressType = {
     postal_code?: string;
     street?: string;
     house_nr?: string;
+    house_letter?: string;
     house_nr_addition?: string;
     city?: string;
 };
@@ -45,6 +46,7 @@ export default function BlockReservationAddress({
             return productReservationService.validateAddress({
                 street: values.street,
                 house_nr: values.house_nr,
+                house_letter: values.house_letter,
                 house_nr_addition: values.house_nr_addition,
                 city: values.city,
                 postal_code: values.postal_code,
@@ -59,6 +61,7 @@ export default function BlockReservationAddress({
             city?: string;
             street?: string;
             house_nr?: string;
+            house_letter?: string;
             house_nr_addition?: string;
             postal_code?: string;
         },
@@ -84,7 +87,13 @@ export default function BlockReservationAddress({
     const submitAddressForm = form.submit;
 
     const getAddressString = useCallback((address: AddressType) => {
-        return [address?.city, address?.street, address?.house_nr, address?.house_nr_addition, address?.postal_code]
+        return [
+            address?.city,
+            address?.street,
+            [address?.house_nr, address?.house_letter].filter((value) => value).join(''),
+            address?.house_nr_addition,
+            address?.postal_code,
+        ]
             .filter((value) => value)
             .join(', ');
     }, []);
@@ -182,6 +191,28 @@ export default function BlockReservationAddress({
                                     <FormError error={form.errors?.house_nr} />
                                 </div>
                                 <div className="col col-xs-6 col-lg-6 form-group">
+                                    <label className="form-label" htmlFor="reservation_modal_house_letter">
+                                        {translate('modal_reserve_product.fill_notes.labels.house_letter')}
+                                    </label>
+                                    <input
+                                        className="form-control"
+                                        id="reservation_modal_house_letter"
+                                        type="text"
+                                        maxLength={1}
+                                        value={form.values.house_letter || ''}
+                                        onChange={(e) => form.update({ house_letter: e.target.value })}
+                                        data-dusk="productReserveFormHouseLetter"
+                                        aria-label={translate('modal_reserve_product.fill_notes.labels.house_letter')}
+                                    />
+                                    <FormError error={form.errors?.house_letter} />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="row">
+                        <div className="col col-xs-12 col-lg-6">
+                            <div className="row">
+                                <div className="col col-xs-6 col-lg-6 form-group">
                                     <label className="form-label" htmlFor="reservation_modal_house_nr_addition">
                                         {translate('modal_reserve_product.fill_notes.labels.house_nr_addition')}
                                     </label>
@@ -199,27 +230,24 @@ export default function BlockReservationAddress({
                                     />
                                     <FormError error={form.errors?.house_nr_addition} />
                                 </div>
+                                <div className="col col-xs-6 col-lg-6 form-group">
+                                    <label className="form-label" htmlFor="reservation_modal_postal_code">
+                                        {translate('modal_reserve_product.fill_notes.labels.postal_code')}
+                                    </label>
+                                    <input
+                                        className="form-control"
+                                        id="reservation_modal_postal_code"
+                                        type="text"
+                                        value={form.values.postal_code || ''}
+                                        onChange={(e) => form.update({ postal_code: e.target.value })}
+                                        data-dusk="productReserveFormPostalCode"
+                                        autoComplete="postal_code"
+                                        aria-label={translate('modal_reserve_product.fill_notes.labels.postal_code')}
+                                    />
+                                    <FormError error={form.errors?.postal_code} />
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div className="row">
-                        <div className="col col-xs-12 col-lg-6 form-group">
-                            <label className="form-label" htmlFor="reservation_modal_postal_code">
-                                {translate('modal_reserve_product.fill_notes.labels.postal_code')}
-                            </label>
-                            <input
-                                className="form-control"
-                                id="reservation_modal_postal_code"
-                                type="text"
-                                value={form.values.postal_code || ''}
-                                onChange={(e) => form.update({ postal_code: e.target.value })}
-                                data-dusk="productReserveFormPostalCode"
-                                autoComplete="postal_code"
-                                aria-label={translate('modal_reserve_product.fill_notes.labels.postal_code')}
-                            />
-                            <FormError error={form.errors?.postal_code} />
-                        </div>
-
                         <div className="col col-xs-12 col-lg-6 form-group">
                             <label className="form-label" htmlFor="reservation_modal_city">
                                 {translate('modal_reserve_product.fill_notes.labels.city')}
@@ -251,6 +279,7 @@ export default function BlockReservationAddress({
                                 postal_code: '',
                                 street: '',
                                 house_nr: '',
+                                house_letter: '',
                                 house_nr_addition: '',
                                 city: '',
                             })

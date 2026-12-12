@@ -37,6 +37,8 @@ export default {
             city_placeholder: 'Plaats',
             house: 'Huisnummer',
             house_placeholder: 'Huisnummer',
+            house_letter: 'Huisletter',
+            house_letter_placeholder: 'Huisletter',
             house_addition: 'Huisnummer toevoeging',
             house_addition_placeholder: 'Huisnummer toevoeging',
             email_to_me: 'E-mail naar mij',
