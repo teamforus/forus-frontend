@@ -170,6 +170,7 @@ export default {
             labels: {
                 street: 'Straat',
                 house_nr: 'Huisnummer',
+                house_letter: 'Huisletter',
                 house_nr_addition: 'Huisnummertoevoeging',
                 postal_code: 'Postcode',
                 city: 'Plaats',

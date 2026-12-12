@@ -9,6 +9,7 @@ export default interface Household {
     city?: string;
     street?: string;
     house_nr?: string;
+    house_letter?: string;
     house_nr_addition?: string;
     postal_code?: string;
     neighborhood_name?: string;

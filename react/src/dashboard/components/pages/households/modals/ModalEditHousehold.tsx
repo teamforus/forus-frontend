@@ -38,6 +38,7 @@ export default function ModalEditHousehold({
         city: string;
         street: string;
         house_nr: string;
+        house_letter: string;
         house_nr_addition: string;
         postal_code: string;
         neighborhood_name: string;
@@ -51,6 +52,7 @@ export default function ModalEditHousehold({
             city: household?.city ?? '',
             street: household?.street ?? '',
             house_nr: household?.house_nr ?? '',
+            house_letter: household?.house_letter ?? '',
             house_nr_addition: household?.house_nr_addition ?? '',
             postal_code: household?.postal_code ?? '',
             neighborhood_name: household?.neighborhood_name ?? '',
@@ -73,6 +75,7 @@ export default function ModalEditHousehold({
                           city: values.city,
                           street: values.street,
                           house_nr: values.house_nr,
+                          house_letter: values.house_letter,
                           house_nr_addition: values.house_nr_addition,
                           postal_code: values.postal_code,
                           neighborhood_name: values.neighborhood_name,

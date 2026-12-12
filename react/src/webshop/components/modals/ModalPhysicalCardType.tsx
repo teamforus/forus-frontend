@@ -100,6 +100,7 @@ export default function ModalPhysicalCardType({
     const requestPhysicalCardForm = useFormBuilder<{
         address?: string;
         house?: string;
+        house_letter?: string;
         house_addition?: string;
         postcode?: string;
         city?: string;
@@ -108,6 +109,7 @@ export default function ModalPhysicalCardType({
         {
             address: '',
             house: '',
+            house_letter: '',
             house_addition: '',
             postcode: '',
             city: '',
@@ -132,10 +134,12 @@ export default function ModalPhysicalCardType({
     );
 
     const addressPreview = useCallback(() => {
-        const { address, house, house_addition, postcode, city } = requestPhysicalCardForm.values;
+        const { address, house, house_letter, house_addition, postcode, city } = requestPhysicalCardForm.values;
 
         return [
-            [address, house, house_addition].filter((value) => value).join(' '),
+            [address, [house, house_letter].filter((value) => value).join(''), house_addition]
+                .filter((value) => value)
+                .join(' '),
             [postcode, city].filter((value) => value).join(' '),
         ];
     }, [requestPhysicalCardForm.values]);
@@ -449,7 +453,7 @@ export default function ModalPhysicalCardType({
                                     </div>
                                 </div>
                                 <div className="row">
-                                    <div className="form-group col col-xs-12 col-lg-6">
+                                    <div className="form-group col col-xs-12 col-lg-4">
                                         <label
                                             className="form-label"
                                             htmlFor="modal_physical_card.modal_section.request_new_card.house">
@@ -469,7 +473,29 @@ export default function ModalPhysicalCardType({
                                         />
                                         <FormError error={requestPhysicalCardForm.errors?.house} />
                                     </div>
-                                    <div className="form-group col col-xs-12 col-lg-6">
+                                    <div className="form-group col col-xs-12 col-lg-4">
+                                        <label
+                                            className="form-label"
+                                            htmlFor="modal_physical_card.modal_section.request_new_card.house_letter">
+                                            {translate(
+                                                'modal_physical_card.modal_section.request_new_card.house_letter',
+                                            )}
+                                        </label>
+                                        <input
+                                            className="form-control"
+                                            id="modal_physical_card.modal_section.request_new_card.house_letter"
+                                            maxLength={1}
+                                            value={requestPhysicalCardForm.values.house_letter}
+                                            onChange={(e) => {
+                                                requestPhysicalCardForm.update({ house_letter: e.target.value });
+                                            }}
+                                            aria-label={translate(
+                                                'modal_physical_card.modal_section.request_new_card.house_letter',
+                                            )}
+                                        />
+                                        <FormError error={requestPhysicalCardForm.errors?.house_letter} />
+                                    </div>
+                                    <div className="form-group col col-xs-12 col-lg-4">
                                         <label
                                             className="form-label"
                                             htmlFor="modal_physical_card.modal_section.request_new_card.house_addition">

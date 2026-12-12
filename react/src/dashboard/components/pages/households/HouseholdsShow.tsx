@@ -100,6 +100,7 @@ export default function HouseholdsShow() {
                             { label: 'Woonplaats', value: household?.city },
                             { label: 'Straatnaam', value: household?.street },
                             { label: 'Huisnummer', value: household?.house_nr },
+                            { label: 'Huisletter', value: household?.house_letter },
                             { label: 'Huisnummer toevoeging', value: household?.house_nr_addition },
                             { label: 'Postcode', value: household?.postal_code },
                             { label: 'Woonwijk', value: household?.neighborhood_name },

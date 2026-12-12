@@ -16,6 +16,7 @@ export default function FundRequestStepPhysicalCardRequestAddress({
     errors: {
         'physical_card_request_address.street'?: string;
         'physical_card_request_address.house_nr'?: string;
+        'physical_card_request_address.house_letter'?: string;
         'physical_card_request_address.house_nr_addition'?: string;
         'physical_card_request_address.postal_code'?: string;
         'physical_card_request_address.city'?: string;
@@ -23,6 +24,7 @@ export default function FundRequestStepPhysicalCardRequestAddress({
     address: {
         street?: string;
         house_nr?: string;
+        house_letter?: string;
         house_nr_addition?: string;
         postal_code?: string;
         city?: string;
@@ -30,6 +32,7 @@ export default function FundRequestStepPhysicalCardRequestAddress({
     setAddress: (address: {
         street?: string;
         house_nr?: string;
+        house_letter?: string;
         house_nr_addition?: string;
         postal_code?: string;
         city?: string;
@@ -106,6 +109,29 @@ export default function FundRequestStepPhysicalCardRequestAddress({
                                         <FormError error={errors?.['physical_card_request_address.house_nr']} />
                                     </div>
                                     <div className="col col-xs-6 col-lg-6 form-group">
+                                        <label className="form-label" htmlFor="application_address_house_letter">
+                                            {translate(
+                                                'fund_request.sign_up.fund_request_physical_card_request.labels.house_letter',
+                                            )}
+                                        </label>
+                                        <input
+                                            className="form-control"
+                                            id="application_address_house_letter"
+                                            type="text"
+                                            maxLength={1}
+                                            value={address.house_letter || ''}
+                                            onChange={(e) => setAddress({ house_letter: e.target.value })}
+                                            data-dusk="applicationAddressFormHouseLetter"
+                                        />
+                                        <FormError error={errors?.['physical_card_request_address.house_letter']} />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="row">
+                            <div className="col col-xs-12 col-lg-6">
+                                <div className="row">
+                                    <div className="col col-xs-6 col-lg-6 form-group">
                                         <label className="form-label" htmlFor="application_address_house_nr_addition">
                                             {translate(
                                                 'fund_request.sign_up.fund_request_physical_card_request.labels.house_nr_addition',
@@ -123,29 +149,26 @@ export default function FundRequestStepPhysicalCardRequestAddress({
                                             error={errors?.['physical_card_request_address.house_nr_addition']}
                                         />
                                     </div>
+                                    <div className="col col-xs-6 col-lg-6 form-group">
+                                        <label
+                                            className="form-label form-label-required"
+                                            htmlFor="application_address_postal_code">
+                                            {translate(
+                                                'fund_request.sign_up.fund_request_physical_card_request.labels.postal_code',
+                                            )}
+                                        </label>
+                                        <input
+                                            className="form-control"
+                                            id="application_address_postal_code"
+                                            type="text"
+                                            value={address.postal_code || ''}
+                                            onChange={(e) => setAddress({ postal_code: e.target.value })}
+                                            data-dusk="applicationAddressFormPostalCode"
+                                        />
+                                        <FormError error={errors?.['physical_card_request_address.postal_code']} />
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <div className="row">
-                            <div className="col col-xs-12 col-lg-6 form-group">
-                                <label
-                                    className="form-label form-label-required"
-                                    htmlFor="application_address_postal_code">
-                                    {translate(
-                                        'fund_request.sign_up.fund_request_physical_card_request.labels.postal_code',
-                                    )}
-                                </label>
-                                <input
-                                    className="form-control"
-                                    id="application_address_postal_code"
-                                    type="text"
-                                    value={address.postal_code || ''}
-                                    onChange={(e) => setAddress({ postal_code: e.target.value })}
-                                    data-dusk="applicationAddressFormPostalCode"
-                                />
-                                <FormError error={errors?.['physical_card_request_address.postal_code']} />
-                            </div>
-
                             <div className="col col-xs-12 col-lg-6 form-group">
                                 <label className="form-label form-label-required" htmlFor="application_address_city">
                                     {translate('fund_request.sign_up.fund_request_physical_card_request.labels.city')}
