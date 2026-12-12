@@ -6,6 +6,10 @@
     cursor: default;
     margin: 0 0 30px;
 
+    &:has(> main > .section-products:last-child) {
+        margin-bottom: 0;
+    }
+
     .showcase-splash {
         position: absolute;
         left: 0;
