@@ -16,8 +16,8 @@ export interface DealHistoryItem {
     id: number;
     amount?: string;
     amount_locale?: string;
-    amount_identity?: string;
-    amount_identity_locale?: string;
+    amount_identity?: string | null;
+    amount_identity_locale?: string | null;
     limit_total?: number;
     limit_total_unlimited?: boolean;
     limit_per_identity?: number;
