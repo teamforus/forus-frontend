@@ -55,6 +55,11 @@ export function useAuthService() {
 
     const handleAuthTarget = useCallback(
         (rawTarget: string = null) => {
+            if (rawTarget === 'home') {
+                navigateState(WebshopRoutes.HOME);
+                return true;
+            }
+
             const target = rawTarget ? rawTarget.split('-') : null;
 
             if (target && target[0] == 'fundRequest') {
