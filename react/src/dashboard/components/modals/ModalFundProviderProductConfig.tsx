@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, useMemo, useState } from 'react';
 import { ModalState } from '../../modules/modals/context/ModalContext';
 import useFormBuilder from '../../hooks/useFormBuilder';
 import Fund from '../../props/models/Fund';
@@ -42,7 +42,6 @@ export default function ModalFundProviderProductConfig({
 
     const fundService = useFundService();
 
-    const [budgetExtendedSettings, setBudgetExtendedSettings] = useState(false);
     const [hasExtendedSettings] = useState(
         fund?.show_qr_limits || fund?.show_requester_limits || fund?.show_payment_source,
     );
@@ -50,6 +49,17 @@ export default function ModalFundProviderProductConfig({
     const deal = useMemo(() => {
         return product.deals_history.find((deal) => deal.active) || null;
     }, [product.deals_history]);
+
+    const initialPaymentSource =
+        deal?.payment_source ?? product.deals_history[0]?.payment_source ?? product.default_payment_source;
+
+    const [budgetExtendedSettings, setBudgetExtendedSettings] = useState(
+        Boolean(
+            (fund.show_payment_source && initialPaymentSource !== product.default_payment_source) ||
+            (deal?.payment_type === 'budget' &&
+                (deal.limit_total || deal.limit_per_identity || !deal.allow_scanning || deal.expire_at)),
+        ),
+    );
 
     const stockAmount = useMemo(
         () => (product.unlimited_stock ? 100 : product.stock_amount),
@@ -67,6 +77,8 @@ export default function ModalFundProviderProductConfig({
         ].filter((item) => item);
     }, [fund?.show_subsidies, isInformationalProduct]);
 
+    const hasFixedPrice = product.price_type === 'regular' || product.price_type === 'free';
+
     const form = useFormBuilder<{
         expire_at?: string;
         expires_with_fund?: 0 | 1;
@@ -83,7 +95,7 @@ export default function ModalFundProviderProductConfig({
         deal
             ? {
                   payment_type: deal.payment_type,
-                  payment_source: deal.payment_source,
+                  payment_source: initialPaymentSource,
                   allow_scanning: deal.allow_scanning ? 1 : 0,
                   expire_at: deal.expire_at ? deal.expire_at : fundProvider.fund.end_date,
                   expires_with_fund: !deal.expire_at ? 1 : 0,
@@ -96,12 +108,12 @@ export default function ModalFundProviderProductConfig({
                       : Math.min(deal.limit_per_identity, product.stock_amount),
                   limit_per_identity_unlimited: deal.limit_per_identity_unlimited ?? true,
                   ...(deal.payment_type === 'subsidy'
-                      ? { amount: deal.amount, gratis: deal.amount === product.price }
+                      ? { amount: deal.amount, gratis: hasFixedPrice && deal.amount === product.price }
                       : {}),
               }
             : {
                   payment_type: 'budget',
-                  payment_source: product.deals_history[0]?.payment_source ?? product.default_payment_source,
+                  payment_source: initialPaymentSource,
                   allow_scanning: 1,
                   expire_at: fundProvider.fund.end_date,
                   expires_with_fund: 1,
@@ -132,7 +144,9 @@ export default function ModalFundProviderProductConfig({
                 id: product.id,
                 payment_type: payment_type,
                 amount: payment_type === 'budget' ? null : gratis ? product.price : amount,
-                ...(fund.show_payment_source && extendedSettings ? { payment_source: values.payment_source } : {}),
+                ...(fund.show_payment_source
+                    ? { payment_source: extendedSettings ? values.payment_source : product.default_payment_source }
+                    : {}),
                 ...(fund.show_qr_limits
                     ? {
                           allow_scanning: extendedSettings ? allow_scanning : 1,
@@ -183,20 +197,6 @@ export default function ModalFundProviderProductConfig({
                 });
         },
     );
-
-    useEffect(() => {
-        if (deal?.payment_type === 'budget') {
-            if (
-                deal.limit_total ||
-                deal.limit_per_identity ||
-                !deal.allow_scanning ||
-                deal.expire_at ||
-                deal.payment_source === 'external'
-            ) {
-                setBudgetExtendedSettings(true);
-            }
-        }
-    }, [deal]);
 
     return (
         <div className={classNames('modal', 'modal-animated', 'modal-md', modal.loading && 'modal-loading')}>
@@ -263,7 +263,7 @@ export default function ModalFundProviderProductConfig({
                                         )}
                                     </FormGroupInfo>
 
-                                    {(product.price_type === 'free' || product.price_type === 'regular') && (
+                                    {hasFixedPrice && (
                                         <CheckboxControl
                                             title={'Volledige bijdrage'}
                                             checked={form.values.gratis}
@@ -565,7 +565,7 @@ export default function ModalFundProviderProductConfig({
                                 <div className="block block-provider-product-overview">
                                     <div className="provider-product-overview-title">Transactie details</div>
                                     <div className="row">
-                                        {(product.price_type === 'free' || product.price_type === 'regular') && (
+                                        {hasFixedPrice && (
                                             <div className="col col-md-3 col-xs-3">
                                                 <div className="provider-product-overview-label">Totaalprijs</div>
                                                 <div className="provider-product-overview-value">
