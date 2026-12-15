@@ -113,6 +113,7 @@ export default interface SponsorProduct {
     };
     monitored_history?: Array<SponsorProductHistoryItem>;
     fund_provider_product_chat?: FundProviderChat;
+    default_payment_source: ProductPaymentSource;
     deals_history?: Array<DealHistoryItem>;
     is_available?: boolean;
     monitored_changes_count?: number;

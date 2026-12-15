@@ -37,9 +37,8 @@ export default function ModalReservationApprove({
 
     const canShareNoteByEmail = reservations.every((reservation) => !!reservation.identity_email);
 
-    const externalReservations = reservations.filter(
-        (reservation) => reservation.payment_source === 'external' && Number(reservation.amount_external) > 0,
-    );
+    const canAccept = reservations.every((reservation) => reservation.acceptable);
+    const hasCheckoutPricedReservation = reservations.some((reservation) => reservation.checkout_price_required);
 
     const form = useFormBuilder(
         {
@@ -47,6 +46,12 @@ export default function ModalReservationApprove({
             share_note_by_email: false,
         },
         (values) => {
+            if (!canAccept) {
+                form.setIsLocked(false);
+
+                return;
+            }
+
             setProgress(0);
 
             const total = reservations.length;
@@ -103,7 +108,7 @@ export default function ModalReservationApprove({
                     <ModalButton
                         type="primary"
                         button={{ onClick: form.submit }}
-                        disabled={form.isLocked}
+                        disabled={!canAccept || form.isLocked}
                         text={translate('modals.modal_product_reservation_approve.buttons.submit')}
                     />
                 </>
@@ -124,15 +129,8 @@ export default function ModalReservationApprove({
             </div>
 
             <div className="flex flex-vertical flex-gap">
-                {externalReservations.length > 0 && (
-                    <InfoBox type="warning" iconColor="warning" iconType="warning">
-                        <div>{translate('components.product_payment.confirm_external')}</div>
-                        {externalReservations.map((reservation) => (
-                            <div key={reservation.id}>
-                                #{reservation.code} {reservation.product.name}: {reservation.amount_external_locale}
-                            </div>
-                        ))}
-                    </InfoBox>
+                {canAccept && hasCheckoutPricedReservation && (
+                    <InfoBox>{translate('components.product_payment.unpriced_discount')}</InfoBox>
                 )}
 
                 <FormPane title={translate('modals.modal_product_reservation_approve.form_title')}>

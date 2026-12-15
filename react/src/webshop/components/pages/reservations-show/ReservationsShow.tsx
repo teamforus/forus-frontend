@@ -77,6 +77,8 @@ export default function ReservationsShow() {
         }
     }, [fetchReservation, isCheckout]);
 
+    const hasExtraPayment = Number(reservation?.amount_extra) > 0;
+
     return (
         <BlockShowcaseProfile
             breadcrumbItems={[
@@ -146,7 +148,7 @@ export default function ReservationsShow() {
                                                     {reservation.fund.name}
                                                 </div>
                                             </div>
-                                            {reservation.amount_extra > 0 && (
+                                            {hasExtraPayment && (
                                                 <div className="block-key-value-list-item">
                                                     <div className="key-value-list-item-label">
                                                         {translate('reservation.details.labels.amount')}
@@ -154,11 +156,11 @@ export default function ReservationsShow() {
                                                     <div
                                                         className="key-value-list-item-value"
                                                         data-dusk="reservationOverviewCode">
-                                                        {reservation.amount_locale}
+                                                        {reservation.amount_voucher_locale}
                                                     </div>
                                                 </div>
                                             )}
-                                            {reservation.amount_extra > 0 && (
+                                            {hasExtraPayment && (
                                                 <div className="block-key-value-list-item">
                                                     <div className="key-value-list-item-label">
                                                         {translate('reservation.details.labels.extra_payment')}
@@ -187,7 +189,8 @@ export default function ReservationsShow() {
                                                             {translate(
                                                                 reservation.state === 'accepted'
                                                                     ? 'product_payment.external_received'
-                                                                    : reservation.state === 'pending'
+                                                                    : reservation.state === 'pending' &&
+                                                                        !reservation.expired
                                                                       ? 'product_payment.external_due'
                                                                       : 'product_payment.external_amount',
                                                             )}
@@ -209,9 +212,9 @@ export default function ReservationsShow() {
                                                         {reservation.checkout_price_required &&
                                                             !reservation.expired && (
                                                                 <div>
-                                                                    {translate(
-                                                                        'reservation.details.labels.price_at_checkout',
-                                                                    )}
+                                                                    {reservation.payment_source === 'external'
+                                                                        ? translate('product_payment.checkout_external')
+                                                                        : translate('product_payment.checkout_voucher')}
                                                                 </div>
                                                             )}
                                                     </div>
@@ -253,16 +256,14 @@ export default function ReservationsShow() {
                                                     </button>
                                                 )}
 
-                                            {reservation.state === 'waiting' &&
-                                                stateData.expiresIn > 0 &&
-                                                !showLoadingBtn && (
-                                                    <button
-                                                        className="button button-primary button-sm"
-                                                        onClick={(e) => payReservationExtra(e, reservation)}>
-                                                        <em className="mdi mdi-credit-card-outline icon-start" />
-                                                        {translate('reservation.labels.pay_extra')}
-                                                    </button>
-                                                )}
+                                            {reservation.can_pay_extra && !showLoadingBtn && (
+                                                <button
+                                                    className="button button-primary button-sm"
+                                                    onClick={(e) => payReservationExtra(e, reservation)}>
+                                                    <em className="mdi mdi-credit-card-outline icon-start" />
+                                                    {translate('reservation.labels.pay_extra')}
+                                                </button>
+                                            )}
 
                                             {showLoadingBtn && (
                                                 <button className="button button-primary button-sm" disabled={true}>
@@ -276,7 +277,7 @@ export default function ReservationsShow() {
                             </div>
                         </div>
 
-                        {reservation.state === 'waiting' && stateData.expiresIn && !showLoadingBtn && (
+                        {reservation.state === 'waiting' && stateData.expiresIn > 0 && !showLoadingBtn && (
                             <TranslateHtml
                                 i18n={'reservation.expiring'}
                                 values={stateData}

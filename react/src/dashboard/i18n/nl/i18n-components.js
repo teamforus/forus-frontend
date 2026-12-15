@@ -9,12 +9,9 @@ export default {
             'Deze keuze geldt alleen voor het deel dat de aanvrager zelf betaalt. De sponsor betaalt de subsidie.',
         external_description:
             'De aanvrager betaalt rechtstreeks aan de aanbieder. Het saldo van het tegoed blijft gelijk.',
-        discount_unavailable:
-            'Aanbod met alleen een kortingsbedrag of kortingspercentage kan bij externe betaling niet worden gereserveerd.',
+        checkout_required: 'Reken deze reservering af via de aanbiedersapp.',
+        unpriced_discount: 'Pas de korting toe bij het afrekenen. De aanvrager betaalt rechtstreeks aan u.',
         external_amount: 'Extern te betalen bedrag',
-        confirm_external: 'Bevestig dat u de betalingen hebt ontvangen voordat u de reserveringen accepteert.',
-        confirm_create:
-            'U accepteert de reservering zodra u deze aanmaakt. Bevestig dat de aanvrager u rechtstreeks heeft betaald.',
     },
     batch_progress: {
         elapsed: 'Verstreken: {{duration}}',

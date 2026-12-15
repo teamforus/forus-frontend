@@ -1,6 +1,7 @@
 import Media from './Media';
 import type BaseTransaction from '../../../props/models/BaseTransaction';
 import type TinyProduct from '../../../props/models/TinyProduct';
+import type { ProductPaymentSource } from './ProductPayment';
 import Reservation from './Reservation';
 import Voucher from './Voucher';
 import Note from './Note';
@@ -20,8 +21,11 @@ export default interface Transaction extends BaseTransaction {
     amount: string;
     amount_preset_id?: number;
     amount_locale: string;
+    payment_source?: ProductPaymentSource;
     amount_extra_cash?: string;
     amount_extra_cash_locale?: string;
+    amount_extra_payment_method?: 'cash' | 'card' | 'other' | null;
+    amount_extra_payment_method_locale?: string | null;
     amount_external?: string | null;
     amount_external_locale?: string | null;
     timestamp: number;

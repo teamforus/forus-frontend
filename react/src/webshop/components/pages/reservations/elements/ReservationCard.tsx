@@ -29,12 +29,14 @@ export default function ReservationCard({
         return reservation ? composeStateAndExpires(reservation) : null;
     }, [composeStateAndExpires, reservation]);
 
-    const hasExternalPayment = reservation.payment_source === 'external' && Number(reservation.amount_external) > 0;
+    const extraAmount = Number(reservation.amount_extra);
+    const showExtraPayment = extraAmount > 0 && !reservation.canceled;
+    const hasExternalPayment = reservation.external_price_locale != null;
 
     const externalLabel =
         reservation.state === 'accepted'
             ? 'external_received'
-            : reservation.state === 'pending'
+            : reservation.state === 'pending' && !reservation.expired
               ? 'external_due'
               : 'external_amount';
 
@@ -128,13 +130,15 @@ export default function ReservationCard({
                                         )}
                                     </div>
                                     <div className="reservation-value">
-                                        {hasExternalPayment
-                                            ? reservation.amount_external_locale
-                                            : reservation.price_voucher_locale}
+                                        {reservation.external_price_locale ?? reservation.price_voucher_locale}
+
+                                        {reservation.checkout_price_required && !reservation.expired && (
+                                            <div>{translate(`product_payment.${reservation.payment_source}`)}</div>
+                                        )}
                                     </div>
                                 </div>
 
-                                {reservation.amount_extra > 0 && (
+                                {extraAmount > 0 && (
                                     <div className="reservation-value-item">
                                         <div className="reservation-value-title">
                                             {translate('reservations.card.value.paid_by_self')}
@@ -191,7 +195,7 @@ export default function ReservationCard({
                                     )}
                                 </div>
                                 <div className="reservation-actions">
-                                    {reservation.amount_extra > 0 && !reservation.canceled && (
+                                    {showExtraPayment && (
                                         <div className="reservation-action">
                                             <button
                                                 type="button"
@@ -219,20 +223,19 @@ export default function ReservationCard({
                                                 </button>
                                             )}
 
-                                            {reservation.state === 'waiting' &&
-                                                reservation.extra_payment_expires_in > 0 && (
-                                                    <button
-                                                        className="button button-dark button-xs"
-                                                        type="button"
-                                                        onClick={(e) => payReservationExtra(e, reservation)}>
-                                                        <em className="mdi mdi-credit-card-outline icon-start" />
-                                                        {translate('reservations.card.actions.proceed_to_payment')}
-                                                    </button>
-                                                )}
+                                            {reservation.can_pay_extra && (
+                                                <button
+                                                    className="button button-dark button-xs"
+                                                    type="button"
+                                                    onClick={(e) => payReservationExtra(e, reservation)}>
+                                                    <em className="mdi mdi-credit-card-outline icon-start" />
+                                                    {translate('reservations.card.actions.proceed_to_payment')}
+                                                </button>
+                                            )}
                                         </div>
                                     )}
 
-                                    {reservation.amount_extra == 0 && reservation.cancelable && (
+                                    {extraAmount === 0 && reservation.cancelable && (
                                         <div className="reservation-action">
                                             {(reservation.cancelable ||
                                                 ['accepted', 'pending', 'waiting'].includes(reservation.state)) && (
@@ -255,7 +258,7 @@ export default function ReservationCard({
             </div>
 
             <div className="reservation-actions reservation-actions-mobile">
-                {reservation.amount_extra > 0 && !reservation.canceled && (
+                {showExtraPayment && (
                     <div className="reservation-action">
                         <button
                             type="button"
@@ -282,7 +285,7 @@ export default function ReservationCard({
                             </button>
                         )}
 
-                        {reservation.state === 'waiting' && reservation.extra_payment_expires_in > 0 && (
+                        {reservation.can_pay_extra && (
                             <button
                                 className="button button-dark button-xs"
                                 type="button"
@@ -294,7 +297,7 @@ export default function ReservationCard({
                     </div>
                 )}
 
-                {reservation.amount_extra == 0 && reservation.cancelable && (
+                {extraAmount === 0 && reservation.cancelable && (
                     <div className="reservation-action">
                         {(reservation.cancelable || ['accepted', 'pending', 'waiting'].includes(reservation.state)) && (
                             <button
@@ -351,11 +354,9 @@ export default function ReservationCard({
                     )}
                 </div>
 
-                {reservation.amount_extra > 0 && !reservation.canceled && (
-                    <div className="reservation-details-toggle-divider" />
-                )}
+                {showExtraPayment && <div className="reservation-details-toggle-divider" />}
 
-                {reservation.amount_extra > 0 && !reservation.canceled && (
+                {showExtraPayment && (
                     <button
                         className="button button-text button-xs"
                         type="button"
@@ -375,7 +376,7 @@ export default function ReservationCard({
             {showExtraDetails && (
                 <div className="reservation-details">
                     <div className="reservation-details-pane">
-                        {reservation.amount_extra > 0 && !reservation.canceled && (
+                        {showExtraPayment && (
                             <div className="reservation-details-contant">
                                 <ul className="reservation-details-list">
                                     <li className="reservation-details-item">
@@ -391,7 +392,7 @@ export default function ReservationCard({
                                             {translate('reservations.card.details.paid_from_credit')}
                                         </div>
                                         <div className="reservation-details-item-value">
-                                            {reservation.amount_locale}
+                                            {reservation.amount_voucher_locale}
                                         </div>
                                     </li>
                                     <li className="reservation-details-item">

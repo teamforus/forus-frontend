@@ -33,6 +33,7 @@ export interface ProductFund {
     logo: SmallMedia | null;
     user_price: UserPrice;
     payment_source: ProductPaymentSource;
+    checkout_price_required: boolean;
     external_payment_required: boolean;
     limit: number | null;
     end_at: string | null;

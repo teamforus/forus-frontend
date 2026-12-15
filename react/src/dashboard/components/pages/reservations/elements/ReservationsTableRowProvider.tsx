@@ -81,7 +81,9 @@ export default function ReservationsTableRowProvider({
             <td>{reservation.amount_locale}</td>
             <td>{translate(`components.product_payment.${reservation.payment_source}`)}</td>
 
-            {showExtraPayments && <td>{reservation.amount_extra ? reservation.amount_extra_locale : '-'}</td>}
+            {showExtraPayments && (
+                <td>{Number(reservation.amount_extra) > 0 ? reservation.amount_extra_locale : '-'}</td>
+            )}
 
             <td>
                 <div className={'flex flex-vertical'}>

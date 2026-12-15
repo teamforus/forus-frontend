@@ -357,8 +357,12 @@ export default function ProductsForm({
                     delete valueData.price_original;
                 }
 
-                if (values.price_type === 'regular' || values.price_type === 'free') {
+                if (!hasDiscountPriceType) {
                     delete valueData.price_discount;
+                }
+
+                if (hasVariablePrice) {
+                    delete valueData.reservation_extra_payments;
                 }
 
                 if (values.unlimited_stock) {
@@ -415,9 +419,10 @@ export default function ProductsForm({
 
     const { update: updateForm } = form;
 
-    const isInformational = useMemo(() => {
-        return form.values?.price_type === 'informational';
-    }, [form.values?.price_type]);
+    const priceType = form.values?.price_type;
+    const isInformational = priceType === 'informational';
+    const hasDiscountPriceType = priceType === 'discount_fixed' || priceType === 'discount_percentage';
+    const hasVariablePrice = isInformational || hasDiscountPriceType;
 
     const cancel = useCallback(() => {
         if (fundProvider) {
@@ -842,13 +847,7 @@ export default function ProductsForm({
                                     {form.values.price_type === 'informational' && (
                                         <FormGroup
                                             label={'Bedrag'}
-                                            info={
-                                                <Fragment>
-                                                    Dit aanbod is alleen ter informatie. Het laat een voorbeeld of een
-                                                    productcategorie zien. Er is geen prijs of korting. Bijvoorbeeld:
-                                                    Schoolartikelen. Kom naar de winkel en bekijk ons aanbod.
-                                                </Fragment>
-                                            }
+                                            info={translate('product_edit.informational.price')}
                                             input={(id) => (
                                                 <input
                                                     id={id}
@@ -1220,11 +1219,11 @@ export default function ProductsForm({
                                 label={'QR-code scannen op locatie'}
                                 error={form.errors.qr_enabled}
                                 info={
-                                    <Fragment>
-                                        De klant toont bij het afrekenen op uw locatie een QR-code. Scan deze QR-code
-                                        met de app `Me` (gratis beschikbaar voor iOS en Android). Het aankoopbedrag
-                                        wordt overgemaakt op uw bankrekening.
-                                    </Fragment>
+                                    isInformational
+                                        ? translate('product_edit.informational.qr')
+                                        : hasDiscountPriceType
+                                          ? translate('product_edit.discount.qr')
+                                          : translate('product_edit.tooltips.qr_enabled')
                                 }
                                 input={(id) => (
                                     <SelectControl
@@ -1242,11 +1241,21 @@ export default function ProductsForm({
                                 )}
                             />
 
-                            {allowsReservations && !isInformational && (
+                            {allowsReservations && (
                                 <FormGroup
-                                    label={'Online betalen'}
+                                    label={
+                                        hasVariablePrice
+                                            ? translate('product_edit.labels.online_reservations')
+                                            : translate('product_edit.labels.reservation_enabled')
+                                    }
                                     error={form.errors.reservation_enabled}
-                                    info={translate('product_edit.tooltips.reservation_enabled')}
+                                    info={
+                                        isInformational
+                                            ? translate('product_edit.informational.booking')
+                                            : hasDiscountPriceType
+                                              ? translate('product_edit.discount.booking')
+                                              : translate('product_edit.tooltips.reservation_enabled')
+                                    }
                                     input={(id) => (
                                         <SelectControl
                                             disabled={!isEditable}
@@ -1264,32 +1273,37 @@ export default function ProductsForm({
                                 />
                             )}
 
-                            {form.values.reservation_enabled && !isInformational && (
-                                <FormPane title={'Instellingen online betalen'}>
-                                    <FormGroup
-                                        label={'Reserveringen accepteren'}
-                                        error={form.errors.reservation_policy}
-                                        info={
-                                            <Fragment>
-                                                Geef aan of u reserveringen handmatig of automatisch wilt goedkeuren.
-                                                Deze (algemene) instelling kunt u later aanpassen op de pagina
-                                                Reserveringen - Instellingen.
-                                            </Fragment>
-                                        }
-                                        input={(id) => (
-                                            <SelectControl
-                                                id={id}
-                                                propValue={'label'}
-                                                propKey={'value'}
-                                                allowSearch={false}
-                                                value={form.values.reservation_policy}
-                                                onChange={(reservation_policy: ReservationPolicy) => {
-                                                    form.update({ reservation_policy });
-                                                }}
-                                                options={reservationPolicies}
-                                            />
-                                        )}
-                                    />
+                            {form.values.reservation_enabled && (!hasVariablePrice || allowsReservations) && (
+                                <FormPane
+                                    title={
+                                        hasVariablePrice
+                                            ? translate('product_edit.labels.reservation_settings')
+                                            : translate('product_edit.labels.online_payment_settings')
+                                    }>
+                                    {!isInformational && (
+                                        <FormGroup
+                                            label={translate('product_edit.labels.reservation_policy')}
+                                            error={form.errors.reservation_policy}
+                                            info={
+                                                hasDiscountPriceType
+                                                    ? translate('product_edit.discount.reservation_policy')
+                                                    : translate('product_edit.tooltips.reservation_policy')
+                                            }
+                                            input={(id) => (
+                                                <SelectControl
+                                                    id={id}
+                                                    propValue={'label'}
+                                                    propKey={'value'}
+                                                    allowSearch={false}
+                                                    value={form.values.reservation_policy}
+                                                    onChange={(reservation_policy: ReservationPolicy) => {
+                                                        form.update({ reservation_policy });
+                                                    }}
+                                                    options={reservationPolicies}
+                                                />
+                                            )}
+                                        />
+                                    )}
 
                                     <FormGroup
                                         label={translate('product_edit.labels.reservation_note')}
@@ -1462,7 +1476,7 @@ export default function ProductsForm({
                             )}
                         </FormPane>
 
-                        {allowsExtraPayments && !isInformational && (
+                        {allowsExtraPayments && !hasVariablePrice && (
                             <FormPane title={'Bijbetaal opties'}>
                                 <FormGroup
                                     label={translate('product_edit.labels.extra_payments')}

@@ -9,7 +9,6 @@ import Voucher from '../../../../dashboard/props/models/Voucher';
 import useFormBuilder from '../../../../dashboard/hooks/useFormBuilder';
 import { useProductReservationService } from '../../../services/ProductReservationService';
 import useComposeVoucherCardData from '../../../services/helpers/useComposeVoucherCardData';
-import { useProductService } from '../../../services/ProductService';
 import useAppConfigs from '../../../hooks/useAppConfigs';
 import { startOfDay, addDays, getUnixTime, differenceInDays } from 'date-fns';
 import useAuthIdentity from '../../../hooks/useAuthIdentity';
@@ -72,7 +71,6 @@ export default function ModalProductReserve({
     const pushSuccess = usePushSuccess();
     const navigateState = useNavigateState();
 
-    const productService = useProductService();
     const profileService = useProfileService();
     const productReservationService = useProductReservationService();
 
@@ -106,32 +104,20 @@ export default function ModalProductReserve({
         return !!authIdentity.email;
     }, [authIdentity?.email]);
 
-    const productMeta = useMemo(() => {
-        return productService.checkEligibility(product, vouchers);
-    }, [product, productService, vouchers]);
-
-    const productFund = useMemo(() => {
-        return productMeta.funds?.find((item) => item.id == fund.id);
-    }, [fund?.id, productMeta?.funds]);
-
-    const extraPaymentAllowed = useMemo(() => {
-        return productFund?.meta.isReservationExtraPaymentAvailable;
-    }, [productFund]);
+    const checkoutNotice = fund.checkout_price_required && (
+        <BlockInfoBox className="block-info-box-primary">
+            {fund.user_price.type !== 'informational' && <strong>{fund.user_price.value}</strong>}
+            &nbsp;
+            <div>{translate(`product_payment.checkout_${fund.payment_source}`)}</div>
+        </BlockInfoBox>
+    );
 
     const vouchersList = useMemo(() => {
-        return vouchers
-            .map((item) => composerVoucherCardData({ ...item }))
-            .map((voucher) => {
-                const productPrice = parseFloat(product.price);
-                const voucherAmount = parseFloat(voucher.amount);
-
-                return {
-                    ...voucher,
-                    amount_extra:
-                        extraPaymentAllowed && productPrice > voucherAmount ? productPrice - voucherAmount : 0,
-                };
-            });
-    }, [composerVoucherCardData, extraPaymentAllowed, product.price, vouchers]);
+        return vouchers.map((voucher) => ({
+            ...composerVoucherCardData(voucher),
+            amount_extra: Number(voucher.query_product.amount_extra),
+        }));
+    }, [composerVoucherCardData, vouchers]);
 
     const vouchersNeedExtraPayment = useMemo(() => {
         return vouchersList.filter((item) => item.amount_extra > 0)?.length;
@@ -464,11 +450,7 @@ export default function ModalProductReserve({
     const transValues = useMemo(() => {
         const reservationExpireDate = getUnixTime(addDays(startOfDay(new Date()), 14));
 
-        const dates = [
-            product.expire_at,
-            productFund.end_at,
-            ...vouchers.map((v) => v.query_product?.reservable_expire_at),
-        ];
+        const dates = [product.expire_at, fund.end_at, ...vouchers.map((v) => v.query_product?.reservable_expire_at)];
 
         const closestDate = Math.min(
             reservationExpireDate,
@@ -480,12 +462,12 @@ export default function ModalProductReserve({
         return {
             days_to_cancel: daysToCancel,
             product_name: product.name,
-            product_price: product.price,
+            product_price: vouchers[0].query_product.price_user,
             provider_name: product.organization.name,
             fund_name: vouchers[0].fund.name,
             fund: vouchers[0].fund.name,
         };
-    }, [productFund.end_at, product.expire_at, product.name, product.organization.name, product.price, vouchers]);
+    }, [fund.end_at, product.expire_at, product.name, product.organization.name, vouchers]);
 
     const makeControlForCustomField = useCallback(
         (field: Field) => {
@@ -685,6 +667,8 @@ export default function ModalProductReserve({
                             <BlockProgressSteps step={step} steps={steps} finalStep={STEP_RESERVATION_FINISHED} />
                         </div>
 
+                        {checkoutNotice && <div className="modal-section">{checkoutNotice}</div>}
+
                         {fund.external_payment_required && (
                             <div className="modal-section">
                                 <BlockInfoBox>{translate('product_payment.description')}</BlockInfoBox>
@@ -749,7 +733,7 @@ export default function ModalProductReserve({
                                                     </div>
                                                 </div>
 
-                                                {extraPaymentAllowed && voucher.amount_extra > 0 && (
+                                                {voucher.amount_extra > 0 && (
                                                     <div className="voucher-extra-payment">
                                                         <div className="voucher-extra-payment-value">
                                                             {currencyFormat(voucher.amount_extra)}
@@ -1243,6 +1227,8 @@ export default function ModalProductReserve({
                         </div>
 
                         <div className="modal-section reservation-overview">
+                            {checkoutNotice}
+
                             {fund.external_payment_required && (
                                 <BlockInfoBox className="block-info-box-primary">
                                     <TranslateHtml
@@ -1577,8 +1563,11 @@ export default function ModalProductReserve({
                                     <div className="payment-key">
                                         {translate('modal_reserve_product.extra_payment.offer_cost')}
                                     </div>
-                                    <div className="payment-value">{product.price_locale}</div>
+                                    <div className="payment-value">
+                                        {currencyFormat(Number(voucher.query_product.price_user))}
+                                    </div>
                                 </div>
+
                                 {!voucher?.fund?.hide_voucher_amount && (
                                     <div className="payment-amount">
                                         <div className="payment-key">
@@ -1587,7 +1576,9 @@ export default function ModalProductReserve({
                                         <div className="payment-value">{voucher.amount_locale}</div>
                                     </div>
                                 )}
+
                                 <div className="divider" />
+
                                 <div className="payment-amount">
                                     <div className="payment-key">
                                         {translate('modal_reserve_product.extra_payment.extra_payment')}

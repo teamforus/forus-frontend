@@ -18,7 +18,7 @@ export default function ReservationOverviewPane({ reservation }: { reservation: 
 
                 {reservation.payment_source === 'external' && (
                     <KeyValueItem label={translate('components.product_payment.external_amount')}>
-                        {reservation.amount_external_locale}
+                        {reservation.amount_external_locale ?? <TableEmptyValue />}
                     </KeyValueItem>
                 )}
 

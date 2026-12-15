@@ -12,7 +12,6 @@ export default {
             amount: 'Betaald van tegoed',
             amount_extra: 'Zelf bijbetaald',
             extra_payment: 'Bijbetaling',
-            price_at_checkout: 'Bedrag wordt bij de aanbieder bepaald.',
             price: 'Bedrag',
             cancellation_note: 'Bericht van de aanbieder:',
             rejection_note: 'Bericht van de aanbieder:',

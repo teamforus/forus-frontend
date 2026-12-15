@@ -86,11 +86,13 @@ export default function ProductFunds({
                             </div>
                             <div className="product-funds-item-details-props">
                                 {/* Price */}
-                                {fund.user_price.type !== 'informational' && (
+                                {(fund.user_price.type !== 'informational' || fund.checkout_price_required) && (
                                     <Fragment>
                                         <div className="product-funds-item-details-prop product-funds-item-details-prop-price">
                                             <div className="product-funds-item-details-prop-value">
-                                                {fund.user_price.value}
+                                                {fund.user_price.type === 'informational'
+                                                    ? translate('product_payment.price_at_checkout')
+                                                    : fund.user_price.value}
                                             </div>
                                         </div>
                                         <div className="product-funds-item-details-prop-separator" />
@@ -98,7 +100,8 @@ export default function ProductFunds({
                                 )}
 
                                 {((fund.payment_source === 'voucher' && fund.user_price.type !== 'informational') ||
-                                    fund.external_payment_required) && (
+                                    fund.external_payment_required ||
+                                    fund.checkout_price_required) && (
                                     <Fragment>
                                         <div className="product-funds-item-details-prop">
                                             <em

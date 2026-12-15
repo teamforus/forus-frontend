@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { ModalState } from '../../modules/modals/context/ModalContext';
 import Organization from '../../props/models/Organization';
 import Reservation from '../../props/models/Reservation';
@@ -20,7 +20,8 @@ interface ProductOption {
     name: string;
     price_locale: string | null;
     payment_source?: ProductPaymentSource;
-    price_user?: string;
+    acceptable?: boolean;
+    checkout_price_required?: boolean;
     price_user_locale?: string;
 }
 
@@ -41,7 +42,6 @@ export default function ModalReservationCreate({
     const productReservationService = useProductReservationService();
 
     const [step, setStep] = useState<'voucher' | 'product' | 'overview'>('voucher');
-    const [product, setProduct] = useState<ProductOption>(null);
     const [products, setProducts] = useState<ProductOption[]>(null);
 
     const formVouchers = useFormBuilder({ number: '' }, (values) => {
@@ -91,6 +91,12 @@ export default function ModalReservationCreate({
             product_id: null,
         },
         (values) => {
+            if (!selectedProduct?.acceptable) {
+                formProducts.setIsLocked(false);
+
+                return;
+            }
+
             const data = { ...values, number: formVouchers.values.number.trim().replace(/-/g, '') };
 
             productReservationService
@@ -112,9 +118,9 @@ export default function ModalReservationCreate({
         },
     );
 
-    useEffect(() => {
-        setProduct(products?.find((item) => item.id == formProducts.values.product_id));
-    }, [formProducts?.values?.product_id, products]);
+    const selectedProduct = products?.find((item) => item.id !== null && item.id === formProducts.values.product_id);
+    const showExternalAmount =
+        selectedProduct?.payment_source === 'external' && !selectedProduct.checkout_price_required;
 
     return (
         <div
@@ -171,7 +177,7 @@ export default function ModalReservationCreate({
                     onSubmit={(e) => {
                         e.preventDefault();
 
-                        if (formProducts.values.product_id) {
+                        if (selectedProduct) {
                             setStep('overview');
                         }
                     }}>
@@ -194,7 +200,9 @@ export default function ModalReservationCreate({
                                                 propKey={'id'}
                                                 options={products}
                                                 value={formProducts.values.product_id}
-                                                onChange={(product_id: number) => formProducts.update({ product_id })}
+                                                onChange={(product_id: number | null) =>
+                                                    formProducts.update({ product_id })
+                                                }
                                             />
                                         </FormGroupInfo>
 
@@ -218,10 +226,7 @@ export default function ModalReservationCreate({
                         <button className="button button-default" type="button" onClick={() => setStep('voucher')}>
                             Annuleren
                         </button>
-                        <button
-                            className="button button-primary"
-                            type="submit"
-                            disabled={!formProducts.values.product_id}>
+                        <button className="button button-primary" type="submit" disabled={!selectedProduct}>
                             Bevestigen
                         </button>
                     </div>
@@ -240,10 +245,14 @@ export default function ModalReservationCreate({
 
                             <div className="row">
                                 <div className="col col-lg-8 col-lg-offset-2 flex flex-vertical flex-gap">
-                                    {product?.payment_source === 'external' && Number(product.price_user) > 0 && (
+                                    {selectedProduct && !selectedProduct.acceptable && (
                                         <InfoBox type="warning" iconColor="warning" iconType="warning">
-                                            {translate('components.product_payment.confirm_create')}
+                                            {translate('components.product_payment.checkout_required')}
                                         </InfoBox>
+                                    )}
+
+                                    {selectedProduct?.checkout_price_required && selectedProduct.acceptable && (
+                                        <InfoBox>{translate('components.product_payment.unpriced_discount')}</InfoBox>
                                     )}
 
                                     <div className="block block-compact-datalist">
@@ -260,7 +269,7 @@ export default function ModalReservationCreate({
                                                 <strong>Aanbod</strong>
                                             </div>
                                             <div className="datalist-value text-primary text-right">
-                                                <strong>{product?.name}</strong>
+                                                <strong>{selectedProduct?.name}</strong>
                                             </div>
                                         </div>
                                         <div className="datalist-row">
@@ -268,7 +277,7 @@ export default function ModalReservationCreate({
                                                 <strong>Bedrag</strong>
                                             </div>
                                             <div className="datalist-value text-primary text-right">
-                                                <strong>{product?.price_locale}</strong>
+                                                <strong>{selectedProduct?.price_locale}</strong>
                                             </div>
                                         </div>
                                         <div className="datalist-row">
@@ -277,12 +286,14 @@ export default function ModalReservationCreate({
                                             </div>
                                             <div className="datalist-value text-primary text-right">
                                                 <strong>
-                                                    {translate(`components.product_payment.${product?.payment_source}`)}
+                                                    {translate(
+                                                        `components.product_payment.${selectedProduct?.payment_source}`,
+                                                    )}
                                                 </strong>
                                             </div>
                                         </div>
 
-                                        {product?.payment_source === 'external' && (
+                                        {showExternalAmount && (
                                             <div className="datalist-row">
                                                 <div className="datalist-key">
                                                     <strong>
@@ -291,7 +302,7 @@ export default function ModalReservationCreate({
                                                 </div>
 
                                                 <div className="datalist-value text-primary text-right">
-                                                    <strong>{product.price_user_locale}</strong>
+                                                    <strong>{selectedProduct.price_user_locale}</strong>
                                                 </div>
                                             </div>
                                         )}
@@ -304,7 +315,7 @@ export default function ModalReservationCreate({
                         <button className="button button-default" type={'button'} onClick={() => setStep('product')}>
                             Annuleren
                         </button>
-                        <button className="button button-primary" type="submit">
+                        <button className="button button-primary" type="submit" disabled={!selectedProduct?.acceptable}>
                             Bevestigen
                         </button>
                     </div>

@@ -101,7 +101,7 @@ export default function ModalFundProviderProductConfig({
               }
             : {
                   payment_type: 'budget',
-                  payment_source: 'voucher',
+                  payment_source: product.deals_history[0]?.payment_source ?? product.default_payment_source,
                   allow_scanning: 1,
                   expire_at: fundProvider.fund.end_date,
                   expires_with_fund: 1,
@@ -132,11 +132,7 @@ export default function ModalFundProviderProductConfig({
                 id: product.id,
                 payment_type: payment_type,
                 amount: payment_type === 'budget' ? null : gratis ? product.price : amount,
-                ...(fund.show_payment_source
-                    ? {
-                          payment_source: extendedSettings ? values.payment_source : 'voucher',
-                      }
-                    : {}),
+                ...(fund.show_payment_source && extendedSettings ? { payment_source: values.payment_source } : {}),
                 ...(fund.show_qr_limits
                     ? {
                           allow_scanning: extendedSettings ? allow_scanning : 1,
@@ -233,13 +229,7 @@ export default function ModalFundProviderProductConfig({
                                     <CheckboxControl
                                         checked={budgetExtendedSettings}
                                         flat={true}
-                                        onChange={(e) => {
-                                            setBudgetExtendedSettings(e.target.checked);
-
-                                            if (!e.target.checked && fund.show_payment_source) {
-                                                form.update({ payment_source: 'voucher' });
-                                            }
-                                        }}
+                                        onChange={(e) => setBudgetExtendedSettings(e.target.checked)}
                                         title={'Aangepaste instellingen'}
                                     />
                                 )}
@@ -336,16 +326,6 @@ export default function ModalFundProviderProductConfig({
                                             {form.values.payment_source === 'external' && (
                                                 <InfoBox>
                                                     {translate('components.product_payment.external_description')}
-
-                                                    {['discount_fixed', 'discount_percentage'].includes(
-                                                        product.price_type,
-                                                    ) && (
-                                                        <div>
-                                                            {translate(
-                                                                'components.product_payment.discount_unavailable',
-                                                            )}
-                                                        </div>
-                                                    )}
                                                 </InfoBox>
                                             )}
                                         </FormPane>

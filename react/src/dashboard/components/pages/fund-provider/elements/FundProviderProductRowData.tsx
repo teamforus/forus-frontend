@@ -136,10 +136,12 @@ export default function FundProviderProductRowData({
                 </td>
             )}
 
-            {fund.show_payment_source && (!isInformationalProduct || !history) && (
+            {fund.show_payment_source && (
                 <td>
                     {deal || fundProvider?.allow_products ? (
-                        translate(`components.product_payment.${deal?.payment_source ?? 'voucher'}`)
+                        translate(
+                            `components.product_payment.${deal?.payment_source ?? product.default_payment_source}`,
+                        )
                     ) : (
                         <TableEmptyValue />
                     )}

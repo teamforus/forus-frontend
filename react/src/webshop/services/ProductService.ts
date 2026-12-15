@@ -63,22 +63,14 @@ export class ProductService {
         });
 
         const funds = [...product.funds].map((fund) => {
-            const { feature_reservations_enabled, feature_reservation_extra_payments_enabled } = fund;
-
             const applicableVouchers = regularActiveVouchers.filter((voucher) => voucher.fund.id == fund.id);
             const reservableVouchers = applicableVouchers.filter(
                 (voucher) => voucher.query_product && voucher.query_product.reservable,
             );
 
             const isReservable = reservableVouchers.length > 0;
-            const isReservationAvailable = isReservable && productAvailable && feature_reservations_enabled;
-            const isReservationExtraPaymentAvailable =
-                isReservationAvailable && feature_reservation_extra_payments_enabled;
-
-            const meta = {
-                ...{ applicableVouchers, reservableVouchers },
-                ...{ isReservationAvailable, isReservationExtraPaymentAvailable },
-            };
+            const isReservationAvailable = isReservable && productAvailable && fund.feature_reservations_enabled;
+            const meta = { applicableVouchers, reservableVouchers, isReservationAvailable };
 
             return { ...fund, meta };
         });

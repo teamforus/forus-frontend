@@ -268,7 +268,7 @@ export default function TransactionDetailsPane({
                         </KeyValueItem>
                     )}
 
-                    {transaction.amount_extra_cash && (
+                    {Number(transaction.amount_extra_cash) > 0 && (
                         <KeyValueItem label={translate('financial_dashboard_transaction.labels.amount_extra_cash')}>
                             {transaction.amount_extra_cash_locale}
                         </KeyValueItem>
