@@ -116,7 +116,7 @@ export default function ActiveFilterLabels({
             }
 
             if (type === 'fund') {
-                return funds?.find((fund) => fund.id === firstValue)?.name || '';
+                return funds?.find((fund) => fund.id === firstValue)?.name || `#${firstValue}`;
             }
 
             if (type === 'organization') {
@@ -200,7 +200,7 @@ export default function ActiveFilterLabels({
             );
         }
 
-        if (filter.activeValues.from || (filter.activeValues.to && filter.activeValues.to !== priceMax)) {
+        if (filter.activeValues.from || (filter.activeValues.to != null && filter.activeValues.to !== priceMax)) {
             labels.push({
                 type: 'price',
                 key: null,

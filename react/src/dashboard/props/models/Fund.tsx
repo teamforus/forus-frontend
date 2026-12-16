@@ -61,6 +61,7 @@ export default interface Fund {
     show_qr_limits?: boolean;
     show_qr_code?: boolean;
     show_requester_limits?: boolean;
+    show_payment_source?: boolean;
     allow_direct_payments?: boolean;
     fund_form_id?: number;
     archived?: boolean;
@@ -78,6 +79,7 @@ export default interface Fund {
     limit_sum_vouchers_locale?: string;
     limit_voucher_top_up_amount?: string;
     limit_voucher_total_amount?: string;
+    external_payment_min_voucher_balance: string;
     type_locale?: string;
     url_webshop?: string;
     backoffice?: {

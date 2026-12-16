@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, useMemo, useState } from 'react';
 import { ModalState } from '../../modules/modals/context/ModalContext';
 import useFormBuilder from '../../hooks/useFormBuilder';
 import Fund from '../../props/models/Fund';
@@ -19,6 +19,8 @@ import { dateFormat, dateParse } from '../../helpers/dates';
 import { currencyFormat } from '../../helpers/string';
 import usePushSuccess from '../../hooks/usePushSuccess';
 import FormPane from '../elements/forms/elements/FormPane';
+import InfoBox from '../elements/info-box/InfoBox';
+import type { ProductPaymentSource } from '../../props/models/ProductPayment';
 
 export default function ModalFundProviderProductConfig({
     modal,
@@ -40,12 +42,24 @@ export default function ModalFundProviderProductConfig({
 
     const fundService = useFundService();
 
-    const [budgetExtendedSettings, setBudgetExtendedSettings] = useState(false);
-    const [hasExtendedSettings] = useState(fund?.show_qr_limits || fund?.show_requester_limits);
+    const [hasExtendedSettings] = useState(
+        fund?.show_qr_limits || fund?.show_requester_limits || fund?.show_payment_source,
+    );
 
     const deal = useMemo(() => {
         return product.deals_history.find((deal) => deal.active) || null;
     }, [product.deals_history]);
+
+    const initialPaymentSource =
+        deal?.payment_source ?? product.deals_history[0]?.payment_source ?? product.default_payment_source;
+
+    const [budgetExtendedSettings, setBudgetExtendedSettings] = useState(
+        Boolean(
+            (fund.show_payment_source && initialPaymentSource !== product.default_payment_source) ||
+            (deal?.payment_type === 'budget' &&
+                (deal.limit_total || deal.limit_per_identity || !deal.allow_scanning || deal.expire_at)),
+        ),
+    );
 
     const stockAmount = useMemo(
         () => (product.unlimited_stock ? 100 : product.stock_amount),
@@ -63,6 +77,8 @@ export default function ModalFundProviderProductConfig({
         ].filter((item) => item);
     }, [fund?.show_subsidies, isInformationalProduct]);
 
+    const hasFixedPrice = product.price_type === 'regular' || product.price_type === 'free';
+
     const form = useFormBuilder<{
         expire_at?: string;
         expires_with_fund?: 0 | 1;
@@ -73,11 +89,13 @@ export default function ModalFundProviderProductConfig({
         amount?: string;
         gratis?: boolean;
         payment_type?: 'budget' | 'subsidy';
+        payment_source: ProductPaymentSource;
         allow_scanning?: 0 | 1;
     }>(
         deal
             ? {
                   payment_type: deal.payment_type,
+                  payment_source: initialPaymentSource,
                   allow_scanning: deal.allow_scanning ? 1 : 0,
                   expire_at: deal.expire_at ? deal.expire_at : fundProvider.fund.end_date,
                   expires_with_fund: !deal.expire_at ? 1 : 0,
@@ -90,11 +108,12 @@ export default function ModalFundProviderProductConfig({
                       : Math.min(deal.limit_per_identity, product.stock_amount),
                   limit_per_identity_unlimited: deal.limit_per_identity_unlimited ?? true,
                   ...(deal.payment_type === 'subsidy'
-                      ? { amount: deal.amount, gratis: deal.amount === product.price }
+                      ? { amount: deal.amount, gratis: hasFixedPrice && deal.amount === product.price }
                       : {}),
               }
             : {
                   payment_type: 'budget',
+                  payment_source: initialPaymentSource,
                   allow_scanning: 1,
                   expire_at: fundProvider.fund.end_date,
                   expires_with_fund: 1,
@@ -123,17 +142,31 @@ export default function ModalFundProviderProductConfig({
 
             const productData = {
                 id: product.id,
-                ...{ payment_type },
-            };
-
-            const productDataExtended = {
+                payment_type: payment_type,
                 amount: payment_type === 'budget' ? null : gratis ? product.price : amount,
-                expire_at: expires_with_fund ? null : expire_at,
-                allow_scanning: allow_scanning,
-                limit_total: limit_total_unlimited || isInformationalProduct ? null : limit_total,
-                limit_total_unlimited,
-                limit_per_identity: limit_per_identity_unlimited || isInformationalProduct ? null : limit_per_identity,
-                limit_per_identity_unlimited,
+                ...(fund.show_payment_source
+                    ? { payment_source: extendedSettings ? values.payment_source : product.default_payment_source }
+                    : {}),
+                ...(fund.show_qr_limits
+                    ? {
+                          allow_scanning: extendedSettings ? allow_scanning : 1,
+                      }
+                    : {}),
+                ...(fund.show_requester_limits
+                    ? {
+                          expire_at: extendedSettings && !expires_with_fund ? expire_at : null,
+                          limit_total:
+                              extendedSettings && !limit_total_unlimited && !isInformationalProduct
+                                  ? limit_total
+                                  : null,
+                          limit_total_unlimited: extendedSettings ? limit_total_unlimited : true,
+                          limit_per_identity:
+                              extendedSettings && !limit_per_identity_unlimited && !isInformationalProduct
+                                  ? limit_per_identity
+                                  : null,
+                          limit_per_identity_unlimited: extendedSettings ? limit_per_identity_unlimited : true,
+                      }
+                    : {}),
             };
 
             const stripPrefixFromKeys = function (obj: object, prefix: string) {
@@ -147,19 +180,7 @@ export default function ModalFundProviderProductConfig({
 
             fundService
                 .updateProvider(fund.organization_id, fund.id, fundProvider.id, {
-                    enable_products: [
-                        {
-                            ...productData,
-                            amount: null,
-                            expire_at: null,
-                            allow_scanning: 1,
-                            limit_total: null,
-                            limit_total_unlimited: true,
-                            limit_per_identity: null,
-                            limit_per_identity_unlimited: true,
-                            ...(extendedSettings ? productDataExtended : {}),
-                        },
-                    ],
+                    enable_products: [productData],
                 })
                 .then((res) => {
                     onUpdate(res.data.data);
@@ -176,14 +197,6 @@ export default function ModalFundProviderProductConfig({
                 });
         },
     );
-
-    useEffect(() => {
-        if (deal?.payment_type === 'budget') {
-            if (deal.limit_total || deal.limit_per_identity || !deal.allow_scanning || deal.expire_at) {
-                setBudgetExtendedSettings(true);
-            }
-        }
-    }, [deal]);
 
     return (
         <div className={classNames('modal', 'modal-animated', 'modal-md', modal.loading && 'modal-loading')}>
@@ -250,7 +263,7 @@ export default function ModalFundProviderProductConfig({
                                         )}
                                     </FormGroupInfo>
 
-                                    {(product.price_type === 'free' || product.price_type === 'regular') && (
+                                    {hasFixedPrice && (
                                         <CheckboxControl
                                             title={'Volledige bijdrage'}
                                             checked={form.values.gratis}
@@ -267,6 +280,57 @@ export default function ModalFundProviderProductConfig({
                                     hasExtendedSettings &&
                                     budgetExtendedSettings)) && (
                                 <Fragment>
+                                    {fund.show_payment_source && (
+                                        <FormPane
+                                            title={translate('components.product_payment.source')}
+                                            description={
+                                                <Fragment>
+                                                    {translate('components.product_payment.description')}
+
+                                                    {form.values.payment_type === 'subsidy' && (
+                                                        <Fragment>
+                                                            {' '}
+                                                            {translate(
+                                                                'components.product_payment.subsidy_description',
+                                                            )}
+                                                        </Fragment>
+                                                    )}
+                                                </Fragment>
+                                            }>
+                                            <FormGroup
+                                                error={form.errors.payment_source}
+                                                label={translate('components.product_payment.source')}
+                                                input={(id) => (
+                                                    <SelectControl
+                                                        id={id}
+                                                        propKey="key"
+                                                        propValue="label"
+                                                        value={form.values.payment_source}
+                                                        onChange={(payment_source: ProductPaymentSource) => {
+                                                            form.update({ payment_source });
+                                                        }}
+                                                        options={[
+                                                            {
+                                                                key: 'voucher',
+                                                                label: translate('components.product_payment.voucher'),
+                                                            },
+                                                            {
+                                                                key: 'external',
+                                                                label: translate('components.product_payment.external'),
+                                                            },
+                                                        ]}
+                                                    />
+                                                )}
+                                            />
+
+                                            {form.values.payment_source === 'external' && (
+                                                <InfoBox>
+                                                    {translate('components.product_payment.external_description')}
+                                                </InfoBox>
+                                            )}
+                                        </FormPane>
+                                    )}
+
                                     {fund.show_qr_limits && (
                                         <FormPane title={'Toon QR-code op de webshop'}>
                                             <FormGroupInfo
@@ -501,7 +565,7 @@ export default function ModalFundProviderProductConfig({
                                 <div className="block block-provider-product-overview">
                                     <div className="provider-product-overview-title">Transactie details</div>
                                     <div className="row">
-                                        {(product.price_type === 'free' || product.price_type === 'regular') && (
+                                        {hasFixedPrice && (
                                             <div className="col col-md-3 col-xs-3">
                                                 <div className="provider-product-overview-label">Totaalprijs</div>
                                                 <div className="provider-product-overview-value">

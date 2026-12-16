@@ -141,6 +141,7 @@ export type AppConfigProp = {
     has_reimbursements: boolean;
     has_physical_cards: boolean;
     has_payouts: boolean;
+    has_provider_sign_up?: boolean;
     announcements: Array<Announcement>;
     auth_page?: {
         title: string;
@@ -237,6 +238,8 @@ export type AppConfigProp = {
     show_providers_map: boolean;
     show_provider_map: boolean;
     show_office_map: boolean;
+    webshop_wallet_mode?: 'vouchers_only' | 'passes_only' | 'both_vouchers_primary' | 'both_passes_primary';
+    webshop_fund_filter_in_wallet?: boolean;
     show_voucher_map: boolean;
     show_product_map: boolean;
     show_fund_image_list: boolean;
