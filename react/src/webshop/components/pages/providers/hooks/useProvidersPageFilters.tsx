@@ -4,8 +4,7 @@ import useFilterNext from '../../../../../dashboard/modules/filter_next/useFilte
 import { BooleanParam, NumberParam, NumericArrayParam, StringParam } from 'use-query-params';
 import useRootProductCategories from '../../products/hooks/useRootProductCategories';
 import useSetProgress from '../../../../../dashboard/hooks/useSetProgress';
-import Fund from '../../../../props/models/Fund';
-import { useFundService } from '../../../../services/FundService';
+import useCatalogFunds from '../../../../hooks/useCatalogFunds';
 import BusinessType from '../../../../../dashboard/props/models/BusinessType';
 import { useBusinessTypeService } from '../../../../../dashboard/services/BusinessTypeService';
 import { BaseTypeFilterProviders } from '../../../elements/active-filter-labels/ActiveFilterLabels';
@@ -21,7 +20,6 @@ export type ProviderFilters = BaseTypeFilterProviders & {
 export default function useProvidersPageFilters() {
     const translate = useTranslate();
     const setProgress = useSetProgress();
-    const fundService = useFundService();
     const businessTypeService = useBusinessTypeService();
 
     const [sortByOptions] = useState<
@@ -35,8 +33,8 @@ export default function useProvidersPageFilters() {
         { id: 2, label: translate('providers.sort.name_desc'), value: { order_by: 'name', order_dir: 'desc' } },
     ]);
 
-    const [funds, setFunds] = useState<Array<Fund>>(null);
     const [businessTypes, setBusinessTypes] = useState<Array<BusinessType>>(null);
+
     const { productCategoriesIconMap, productCategories } = useRootProductCategories();
 
     const initialFilterValues = useMemo<ProviderFilters>(() => {
@@ -73,6 +71,8 @@ export default function useProvidersPageFilters() {
         },
     );
 
+    const funds = useCatalogFunds();
+
     const buildProvidersQuery = useCallback((values: ProviderFilters) => {
         return {
             q: values.q,
@@ -88,27 +88,16 @@ export default function useProvidersPageFilters() {
     }, []);
 
     const countFiltersApplied = useMemo(() => {
-        return [filterActiveValues.q, filterActiveValues.fund_id, filterActiveValues.business_type_id].filter(
-            (value) => value,
-        ).length;
+        return [
+            filterActiveValues.q,
+            ...(filterActiveValues.fund_ids ?? []),
+            filterActiveValues.business_type_id,
+        ].filter((value) => value).length;
     }, [filterActiveValues]);
-
-    const showProviderSignUp = useMemo(() => {
-        return funds?.some((fund) => fund.allow_provider_sign_up) || false;
-    }, [funds]);
 
     const providersQuery = useMemo(() => {
         return buildProvidersQuery(filterActiveValues);
     }, [buildProvidersQuery, filterActiveValues]);
-
-    useEffect(() => {
-        setProgress(0);
-
-        fundService
-            .list({ has_providers: 1 })
-            .then((res) => setFunds(res.data.data))
-            .finally(() => setProgress(100));
-    }, [fundService, setProgress]);
 
     useEffect(() => {
         setProgress(0);
@@ -130,7 +119,6 @@ export default function useProvidersPageFilters() {
         productCategories,
         productCategoriesIconMap,
         providersQuery,
-        showProviderSignUp,
         sortByOptions,
     };
 }

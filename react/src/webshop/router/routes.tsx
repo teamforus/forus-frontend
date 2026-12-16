@@ -27,6 +27,8 @@ import ReservationsShow from '../components/pages/reservations-show/Reservations
 import PhysicalCards from '../components/pages/physical_cards/PhysicalCards';
 import BookmarkedProducts from '../components/pages/bookmarked-products/BookmarkedProducts';
 import Vouchers from '../components/pages/vouchers/Vouchers';
+import VoucherPasses from '../components/pages/voucher-passes/VoucherPasses';
+import VoucherPassesShow from '../components/pages/voucher-passes-show/VoucherPassesShow';
 import Sitemap from '../components/pages/sitemap/Sitemap';
 import MeApp from '../components/pages/me-app/MeApp';
 import Accessibility from '../components/pages/cms-pages/Accessibility';
@@ -168,6 +170,18 @@ router.state(WebshopRoutes.PROVIDER_OFFICE, <ProvidersOffice />, {
 router.state(WebshopRoutes.VOUCHERS, <Vouchers />, {
     path: `/tegoeden`,
     altPath: `/vouchers`,
+    protected: true,
+});
+
+router.state(WebshopRoutes.VOUCHER_PASSES, <VoucherPasses />, {
+    path: '/passen',
+    altPath: '/voucher-passes',
+    protected: true,
+});
+
+router.state(WebshopRoutes.VOUCHER_PASS, <VoucherPassesShow />, {
+    path: '/passen/:id',
+    altPath: '/voucher-passes/:id',
     protected: true,
 });
 

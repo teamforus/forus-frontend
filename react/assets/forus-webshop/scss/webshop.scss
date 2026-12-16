@@ -60,10 +60,13 @@
 @use 'includes/blocks/block-fund';
 @use 'includes/blocks/block-map';
 @use 'includes/blocks/block-product';
-@use 'includes/blocks/block-transactions';
+@use 'includes/blocks/block-detail-list';
 @use 'includes/blocks/block-voucher';
+@use 'includes/blocks/block-pass';
+@use 'includes/blocks/block-details-help';
 @use 'includes/blocks/block-voucher-share-options';
 @use 'includes/blocks/block-vouchers';
+@use 'includes/blocks/block-voucher-passes';
 @use 'includes/blocks/block-profile';
 @use 'includes/blocks/block-preferences';
 @use 'includes/blocks/block-file-uploader';

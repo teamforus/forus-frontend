@@ -432,6 +432,14 @@
         "Kies een optie"
     ],
     [
+        "auth.header.digid.description",
+        "In welke gemeente woon je?"
+    ],
+    [
+        "auth.header.digid.title",
+        "Inloggen met DigiD"
+    ],
+    [
         "auth.logout",
         "Uitloggen"
     ],
@@ -2185,7 +2193,7 @@
     ],
     [
         "funds.funds.potjeswijzer.title",
-        "Potjes"
+        "Potjes gemeente"
     ],
     [
         "funds.funds.schagen.title",
@@ -2229,7 +2237,7 @@
     ],
     [
         "funds.header.potjeswijzer.title",
-        "Potjes"
+        "Potjes gemeente"
     ],
     [
         "funds.header.subtitle",
@@ -2349,7 +2357,7 @@
     ],
     [
         "funds.partners.potjeswijzer.title",
-        "Potjes partners"
+        "Overige potjes"
     ],
     [
         "funds.partners.schagen.description",
@@ -5392,16 +5400,16 @@
         "Regelingen"
     ],
     [
-        "navbar.potjeswijzer.funds",
-        "Potjes"
+        "navbar.potjeswijzer.explanation_page",
+        "Contact"
     ],
     [
-        "navbar.potjeswijzer.funds_kindpakket",
-        "Kindpakket"
+        "navbar.potjeswijzer.funds",
+        "Potjes gemeente"
     ],
     [
         "navbar.potjeswijzer.partner_funds",
-        "Potjes partners"
+        "Overige potjes"
     ],
     [
         "navbar.vergoedingen.funds",
@@ -6760,6 +6768,46 @@
         "{{ name }} is verwijderd uit het verlanglijstje!"
     ],
     [
+        "product_payment.cancellation",
+        "Hebt u al aan de aanbieder betaald? Neem dan contact op met de aanbieder voor een terugbetaling. Bij annulering krijgt u dit bedrag niet automatisch terug."
+    ],
+    [
+        "product_payment.choose_voucher",
+        "Kies het tegoed"
+    ],
+    [
+        "product_payment.confirm_amount",
+        "U betaalt <strong>{{amount}}</strong> rechtstreeks aan de aanbieder."
+    ],
+    [
+        "product_payment.description",
+        "Met uw tegoed reserveert u dit aanbod. U betaalt rechtstreeks aan de aanbieder."
+    ],
+    [
+        "product_payment.external",
+        "Rechtstreeks aan de aanbieder"
+    ],
+    [
+        "product_payment.external_amount",
+        "Bedrag voor de aanbieder"
+    ],
+    [
+        "product_payment.external_due",
+        "Te betalen aan de aanbieder"
+    ],
+    [
+        "product_payment.external_received",
+        "Betaald aan de aanbieder"
+    ],
+    [
+        "product_payment.source",
+        "Betaalwijze"
+    ],
+    [
+        "product_payment.voucher",
+        "Tegoed"
+    ],
+    [
         "product.breadcrumbs.back",
         "Terug"
     ],
@@ -6800,6 +6848,10 @@
         "Activeren"
     ],
     [
+        "product.discount",
+        "{{value}} korting"
+    ],
+    [
         "product.funds.fund",
         "Tegoed:"
     ],
@@ -6825,7 +6877,7 @@
     ],
     [
         "product.labels.buy_now",
-        "Koop nu!"
+        "Kies dit aanbod"
     ],
     [
         "product.labels.category",
@@ -6913,7 +6965,7 @@
     ],
     [
         "product.labels.login_to_order",
-        "Log in om te bestellen"
+        "Log in en bekijk mijn tegoed"
     ],
     [
         "product.labels.max_limit",
@@ -9049,7 +9101,7 @@
     ],
     [
         "top_navbar.buttons.mobile.dropdown.potjeswijzer.funds",
-        "Potjes"
+        "Potjes gemeente"
     ],
     [
         "top_navbar.buttons.mobile.dropdown.preferences_emails",
@@ -9129,7 +9181,7 @@
     ],
     [
         "top_navbar.buttons.potjeswijzer.activate",
-        "Potjes"
+        "Potjes gemeente"
     ],
     [
         "top_navbar.buttons.products",
@@ -9256,12 +9308,16 @@
         "Sociale partners"
     ],
     [
+        "top_navbar.items.potjeswijzer.explanation",
+        "Contact"
+    ],
+    [
         "top_navbar.items.potjeswijzer.funds",
-        "Potjes"
+        "Potjes gemeente"
     ],
     [
         "top_navbar.items.potjeswijzer.partner_funds",
-        "Potjes partners"
+        "Overige potjes"
     ],
     [
         "top_navbar.items.products",
@@ -9301,7 +9357,7 @@
     ],
     [
         "top_navbar.items.westerkwartier.funds",
-        "Potjes"
+        "Potjes gemeente"
     ],
     [
         "top_navbar.language.prefix",

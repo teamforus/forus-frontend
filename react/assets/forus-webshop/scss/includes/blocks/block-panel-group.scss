@@ -24,14 +24,21 @@
             outline-offset: -2px !important;
 
             .panel-header-icon {
-                line-height: 28px;
                 font-size: 25px;
+                flex: 0 0 28px;
+                display: flex;
+                line-height: 28px;
+                height: 28px;
+                width: 28px;
                 color: var(--color-primary);
 
                 .mdi {
                     line-height: inherit;
                     font-size: inherit;
                     color: inherit;
+                    background: none;
+                    width: inherit;
+                    height: inherit;
                 }
             }
 
