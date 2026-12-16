@@ -116,7 +116,7 @@ export default function ActiveFilterLabels({
             }
 
             if (type === 'fund') {
-                return funds?.find((fund) => fund.id === firstValue)?.name || '';
+                return funds?.find((fund) => fund.id === firstValue)?.name || `#${firstValue}`;
             }
 
             if (type === 'organization') {
