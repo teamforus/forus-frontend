@@ -49,13 +49,8 @@ export default function IdentitiesTableRowItems({
             <td>
                 <TableDateTime value={identity.last_activity_at_locale} />
             </td>
-            <td>{identity?.records?.city?.[0]?.value_locale || <TableEmptyValue />}</td>
-            <td>{identity?.records?.street?.[0]?.value_locale || <TableEmptyValue />}</td>
-            <td>{identity?.records?.house_number?.[0]?.value_locale || <TableEmptyValue />}</td>
-            <td>{identity?.records?.house_number_addition?.[0]?.value_locale || <TableEmptyValue />}</td>
-            <td>{identity?.records?.postal_code?.[0]?.value_locale || <TableEmptyValue />}</td>
-            <td>{identity?.records?.municipality_name?.[0]?.value_locale || <TableEmptyValue />}</td>
-            <td>{identity?.records?.neighborhood_name?.[0]?.value_locale || <TableEmptyValue />}</td>
+            <td>{identity?.count_vouchers ?? <TableEmptyValue />}</td>
+            <td>{identity?.count_reimbursements ?? <TableEmptyValue />}</td>
 
             <td className={'table-td-actions text-right'}>{actions}</td>
         </Fragment>

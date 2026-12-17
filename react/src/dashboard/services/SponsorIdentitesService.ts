@@ -200,13 +200,8 @@ export class SponsorIdentitiesService<T = SponsorIdentity, B = ProfileBankAccoun
             'birth_date',
             'last_login',
             'last_activity',
-            'city',
-            'street',
-            'house_number',
-            'house_number_addition',
-            'postal_code',
-            'municipality_name',
-            'neighborhood_name',
+            'count_vouchers',
+            'count_reimbursements',
         ].filter((item) => item);
 
         return list.map((key) => ({

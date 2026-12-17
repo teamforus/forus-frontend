@@ -314,7 +314,7 @@ export default function IdentitiesTable() {
                 tableOptions={{
                     filter,
                     sortable: true,
-                    sortableExclude: ['identity_provider_status'],
+                    sortableExclude: ['identity_provider_status', 'count_vouchers', 'count_reimbursements'],
                     hasTooltips: true,
                 }}
                 paginator={{ key: paginatorKey, data: identities, filterValues, filterUpdate }}>
