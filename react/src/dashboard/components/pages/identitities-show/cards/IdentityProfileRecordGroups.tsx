@@ -7,9 +7,9 @@ import { hasPermission } from '../../../../helpers/utils';
 import { dateParse } from '../../../../helpers/dates';
 import useTranslate from '../../../../hooks/useTranslate';
 import Card from '../../../elements/card/Card';
-import KeyValueItem from '../../../elements/key-value/KeyValueItem';
 import EmptyCard from '../../../elements/empty-card/EmptyCard';
-import IdentityRecordKeyValueWithHistory from '../elements/IdentityRecordKeyValueWithHistory';
+import IdentityProfileRecordsTable from '../elements/IdentityProfileRecordsTable';
+import IdentityProfileRecordsTableItem from '../elements/IdentityProfileRecordsTableItem';
 import useEditProfileRecords from '../hooks/useEditProfileRecords';
 import { ProfileFieldGroup } from '../types';
 
@@ -65,32 +65,25 @@ export default function IdentityProfileRecordGroups({
                         {rows.length === 0 ? (
                             <EmptyCard type="card-section" title={translate('identities.custom_records.empty')} />
                         ) : (
-                            <div className="card-section">
-                                <div className="card-block card-block-keyvalue card-block-keyvalue-md">
-                                    {rows.map((field) => (
-                                        <Fragment key={field.key}>
-                                            <KeyValueItem label={field.name} className="text-black">
-                                                <IdentityRecordKeyValueWithHistory
-                                                    records={identity.records[field.key]}
-                                                    onEdit={
-                                                        canManage && field.recordType
-                                                            ? () =>
-                                                                  editRecords(identity, field.name, fetchIdentity, [
-                                                                      field.key,
-                                                                  ])
-                                                            : undefined
-                                                    }
-                                                />
-                                            </KeyValueItem>
-                                            {field.key === 'birth_date' && (
-                                                <KeyValueItem label={translate('identities.profile_groups.age')}>
-                                                    {age ?? '---'}
-                                                </KeyValueItem>
-                                            )}
-                                        </Fragment>
-                                    ))}
-                                </div>
-                            </div>
+                            <IdentityProfileRecordsTable>
+                                {rows.map((field) => (
+                                    <IdentityProfileRecordsTableItem
+                                        key={field.key}
+                                        name={field.name}
+                                        records={identity.records[field.key]}
+                                        extra={
+                                            field.key === 'birth_date' && age
+                                                ? `${translate('identities.profile_groups.age')}: ${age}`
+                                                : undefined
+                                        }
+                                        onEdit={
+                                            canManage && field.recordType
+                                                ? () => editRecords(identity, field.name, fetchIdentity, [field.key])
+                                                : undefined
+                                        }
+                                    />
+                                ))}
+                            </IdentityProfileRecordsTable>
                         )}
                     </Card>
                 );
