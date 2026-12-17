@@ -1,0 +1,48 @@
+@mixin option-card($border-color: #ebedf0) {
+    display: flex;
+    flex-direction: row;
+    border: 1px solid $border-color;
+    border-radius: calc(var(--border-radius) / 2);
+    padding: 15px;
+    cursor: pointer;
+    background-color: #fff;
+    transition:
+        background-color 0.4s,
+        border-color 0.4s;
+
+    &:hover {
+        background-color: #f4f5f7;
+    }
+}
+
+@mixin option-card-media {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 15px;
+}
+
+@mixin option-card-media-img {
+    width: 40px;
+    display: block;
+}
+
+@mixin option-card-details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+@mixin option-card-title {
+    display: flex;
+    flex-direction: row;
+    font: 700 16px/24px var(--base-font);
+    flex-wrap: wrap;
+}
+
+@mixin option-card-description {
+    display: flex;
+    flex-direction: row;
+    font: 400 13px/18px var(--base-font);
+    flex-wrap: wrap;
+}
