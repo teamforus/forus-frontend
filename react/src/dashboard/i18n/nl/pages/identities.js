@@ -132,6 +132,8 @@ export default {
         mobile: 'Het mobiele telefoonnummer waaronder de persoon bereikbaar is.',
         city: 'De naam van een door het bevoegde gemeentelijke orgaan als zodanig aangewezen gedeelte van het gemeentelijk grondgebied.',
         house_number: 'De numerieke aanduiding zoals deze door de gemeente aan het object is toegekend.',
+        house_letter:
+            'De alfabetische aanduiding (huisletter) zoals deze door de gemeente aan het object is toegekend.',
         house_number_addition: 'De huisnummertoevoeging zoals deze door de gemeente aan het object is toegekend.',
         street: 'De officiële door de gemeente vastgestelde naam van een straat waar de persoon woonachtig is.',
         house_composition:

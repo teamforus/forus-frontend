@@ -11,6 +11,7 @@ export default function HouseholdAddress({
             city: string;
             street: string;
             house_nr: string;
+            house_letter: string;
             house_nr_addition: string;
             postal_code: string;
             neighborhood_name: string;
@@ -29,12 +30,20 @@ export default function HouseholdAddress({
                 </div>
             </div>
             <div className="row">
-                <div className="col col-xs-12 col-sm-6">
-                    <ProfileRecordsField recordType={{ key: 'house_nr', name: 'Huisnummer' }} form={form} />
+                <div className="col col-xs-12 col-sm-4">
+                    <ProfileRecordsField
+                        recordType={{ key: 'house_nr', name: 'Huisnummer' }}
+                        infoKey="house_number"
+                        form={form}
+                    />
                 </div>
-                <div className="col col-xs-12 col-sm-6">
+                <div className="col col-xs-12 col-sm-4">
+                    <ProfileRecordsField recordType={{ key: 'house_letter', name: 'Huisletter' }} form={form} />
+                </div>
+                <div className="col col-xs-12 col-sm-4">
                     <ProfileRecordsField
                         recordType={{ key: 'house_nr_addition', name: 'Huisnummer toevoeging' }}
+                        infoKey="house_number_addition"
                         form={form}
                     />
                 </div>

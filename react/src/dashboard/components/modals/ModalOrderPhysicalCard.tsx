@@ -41,6 +41,7 @@ export default function ModalOrderPhysicalCard({
     const form = useFormBuilder<{
         address: string;
         house: string;
+        house_letter: string;
         house_addition: string;
         postcode: string;
         city: string;
@@ -49,6 +50,7 @@ export default function ModalOrderPhysicalCard({
         {
             address: '',
             house: '',
+            house_letter: '',
             house_addition: '',
             postcode: '',
             city: '',
@@ -82,13 +84,15 @@ export default function ModalOrderPhysicalCard({
             physicalCardsRequestService
                 .validate(voucher.fund.organization_id, voucher.address, form.values)
                 .then(() => {
-                    const { address, house, house_addition, postcode, city } = form.values;
+                    const { address, house, house_letter, house_addition, postcode, city } = form.values;
 
                     form.setErrors(null);
                     setState('confirmation');
 
                     setAddressPreview([
-                        [address, house, house_addition].filter((value) => value).join(' '),
+                        [address, [house, house_letter].filter((value) => value).join(''), house_addition]
+                            .filter((value) => value)
+                            .join(' '),
                         [postcode, city].filter((value) => value).join(' '),
                     ]);
                 })
@@ -182,6 +186,25 @@ export default function ModalOrderPhysicalCard({
                                         )}
                                         onChange={(e) => form.update({ house: e.target.value })}
                                         autoComplete="address-line2"
+                                    />
+                                )}
+                            />
+
+                            <FormGroup
+                                label={translate(
+                                    'modals.modal_physical_card_order.modal_section.request_new_card.house_letter',
+                                )}
+                                error={form.errors?.house_letter}
+                                input={(id) => (
+                                    <input
+                                        className="form-control"
+                                        defaultValue={form.values.house_letter}
+                                        id={id}
+                                        maxLength={1}
+                                        placeholder={translate(
+                                            'modals.modal_physical_card_order.modal_section.request_new_card.house_letter_placeholder',
+                                        )}
+                                        onChange={(e) => form.update({ house_letter: e.target.value })}
                                     />
                                 )}
                             />

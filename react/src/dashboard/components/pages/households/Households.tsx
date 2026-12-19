@@ -230,9 +230,9 @@ export default function Households() {
                         <td>{household.city || <TableEmptyValue />}</td>
                         <td>{household.postal_code || <TableEmptyValue />}</td>
                         <td>
-                            {[household.house_nr, household.house_nr_addition].filter((item) => item).join(' ') || (
-                                <TableEmptyValue />
-                            )}
+                            {[`${household.house_nr ?? ''}${household.house_letter ?? ''}`, household.house_nr_addition]
+                                .filter((item) => item)
+                                .join(' ') || <TableEmptyValue />}
                         </td>
                         <td>{household.neighborhood_name || <TableEmptyValue />}</td>
                         <td>{household.municipality_name || <TableEmptyValue />}</td>

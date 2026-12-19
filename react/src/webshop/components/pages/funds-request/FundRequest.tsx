@@ -112,6 +112,7 @@ export default function FundRequest() {
     const [address, setAddress] = useState<{
         street?: string;
         house_nr?: string;
+        house_letter?: string;
         house_nr_addition?: string;
         postal_code?: string;
         city?: string;

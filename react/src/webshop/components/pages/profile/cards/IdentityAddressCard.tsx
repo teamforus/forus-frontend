@@ -21,7 +21,14 @@ export default function IdentityAddressCard({
     setProfile?: Dispatch<SetStateAction<Profile>>;
     recordTypesByKey: ProfileRecords;
 }) {
-    const [fields] = useState(['city', 'street', 'house_number', 'house_number_addition', 'postal_code']);
+    const [fields] = useState([
+        'city',
+        'street',
+        'house_number',
+        'house_letter',
+        'house_number_addition',
+        'postal_code',
+    ]);
 
     const [editAddress, setEditAddress] = useState(false);
 
@@ -43,6 +50,7 @@ export default function IdentityAddressCard({
             city: '',
             street: '',
             house_number: '',
+            house_letter: '',
             house_number_addition: '',
             postal_code: '',
         },
@@ -74,6 +82,7 @@ export default function IdentityAddressCard({
             city: profile.records.city?.[0]?.value || '',
             street: profile.records.street?.[0]?.value || '',
             house_number: profile.records.house_number?.[0]?.value || '',
+            house_letter: profile.records.house_letter?.[0]?.value || '',
             house_number_addition: profile.records.house_number_addition?.[0]?.value || '',
             postal_code: profile.records.postal_code?.[0]?.value || '',
         });
@@ -82,6 +91,7 @@ export default function IdentityAddressCard({
         profile.records.city,
         profile.records.street,
         profile.records.house_number,
+        profile.records.house_letter,
         profile.records.house_number_addition,
         profile.records.postal_code,
     ]);
@@ -179,6 +189,10 @@ export default function IdentityAddressCard({
                             {
                                 label: recordTypesByKey?.house_number?.name,
                                 value: <IdentityRecordKeyValueListHistory records={profile.records.house_number} />,
+                            },
+                            {
+                                label: recordTypesByKey?.house_letter?.name,
+                                value: <IdentityRecordKeyValueListHistory records={profile.records.house_letter} />,
                             },
                             {
                                 label: recordTypesByKey?.house_number_addition?.name,
