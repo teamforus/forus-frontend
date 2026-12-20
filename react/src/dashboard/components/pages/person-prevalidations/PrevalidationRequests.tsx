@@ -23,9 +23,6 @@ import TableEmptyValue from '../../elements/table-empty-value/TableEmptyValue';
 import { createEnumParam, NumberParam, StringParam } from 'use-query-params';
 import { Permission } from '../../../props/models/Organization';
 import { usePrevalidationRequestService } from '../../../services/PrevalidationRequestService';
-import ModalPrevalidationRequestsUpload from '../../modals/ModalPrevalidationRequestsUpload';
-import RecordType from '../../../props/models/RecordType';
-import { useRecordTypeService } from '../../../services/RecordTypeService';
 import PrevalidationRequestStateLabels from '../../elements/resource-states/PrevalidationRequestStateLabels';
 import TableRowActions from '../../elements/tables/TableRowActions';
 import usePushSuccess from '../../../hooks/usePushSuccess';
@@ -49,13 +46,10 @@ export default function PrevalidationRequests() {
 
     const fundService = useFundService();
     const paginatorService = usePaginatorService();
-    const recordTypeService = useRecordTypeService();
     const prevalidationRequestService = usePrevalidationRequestService();
 
     const [funds, setFunds] = useState<Array<Fund>>([]);
     const [paginatorKey] = useState('prevalidation_requests');
-
-    const [recordTypes, setRecordTypes] = useState<Array<RecordType>>(null);
     const [prevalidationRequests, setPrevalidationRequests] = useState<
         PaginationData<PrevalidationRequest> & { meta: { failed_count?: number } }
     >(null);
@@ -129,21 +123,6 @@ export default function PrevalidationRequests() {
             .finally(() => setProgress(100));
     }, [setProgress, fundService, activeOrganization?.id]);
 
-    const uploadPrevalidationRequests = useCallback(
-        (funds: Array<Fund>, fundId: number, onCreate?: () => void) => {
-            openModal((modal) => (
-                <ModalPrevalidationRequestsUpload
-                    modal={modal}
-                    funds={funds}
-                    fundId={fundId}
-                    onCompleted={onCreate}
-                    recordTypes={recordTypes}
-                />
-            ));
-        },
-        [openModal, recordTypes],
-    );
-
     const resubmitRequest = useCallback(
         (request: PrevalidationRequest) => {
             prevalidationRequestService
@@ -205,19 +184,6 @@ export default function PrevalidationRequests() {
         ],
     );
 
-    const fetchRecordTypes = useCallback(() => {
-        setProgress(0);
-
-        recordTypeService
-            .list()
-            .then((res) => setRecordTypes(res.data))
-            .finally(() => setProgress(100));
-    }, [recordTypeService, setProgress]);
-
-    useEffect(() => {
-        fetchRecordTypes();
-    }, [fetchRecordTypes]);
-
     useEffect(() => {
         fetchPrevalidationRequests();
     }, [fetchPrevalidationRequests]);
@@ -251,20 +217,15 @@ export default function PrevalidationRequests() {
                             </button>
                         )}
 
-                        <button
-                            id="prevalidations_upload_csv"
+                        <StateNavLink
+                            name={DashboardRoutes.PREVALIDATION_REQUESTS_UPLOAD}
+                            params={{ organizationId: activeOrganization.id }}
+                            query={filterValuesActive?.fund_id ? { fund_id: filterValuesActive.fund_id } : {}}
                             className="button button-primary"
-                            data-dusk="uploadPrevalidationRequestsBatchButton"
-                            onClick={() => {
-                                uploadPrevalidationRequests(
-                                    funds,
-                                    filterValuesActive?.fund_id,
-                                    fetchPrevalidationRequests,
-                                );
-                            }}>
+                            dataDusk="uploadPrevalidationRequestsBatchButton">
                             <em className="mdi mdi-upload icon-start" />
                             {translate('prevalidation_requests.buttons.upload')}
-                        </button>
+                        </StateNavLink>
 
                         <div className="form-group">
                             <SelectControl

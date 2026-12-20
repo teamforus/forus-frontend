@@ -457,6 +457,7 @@ function VoucherPassesUploadContent({ organizationId }: { organizationId: number
                                                     {translate('voucher_passes.upload.parsed', {
                                                         count: csv.rows.length,
                                                         file: file.name,
+                                                        interpolation: { escapeValue: false },
                                                     })}
                                                 </p>
                                             </InfoBox>

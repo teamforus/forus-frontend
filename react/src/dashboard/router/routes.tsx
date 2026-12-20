@@ -47,6 +47,7 @@ import MolliePrivacy from '../components/pages/mollie-privacy/MolliePrivacy';
 import Reimbursements from '../components/pages/reimbursements/Reimbursements';
 import RequesterImports from '../components/pages/requester-imports/RequesterImports';
 import RequesterImportsUpload from '../components/pages/requester-imports-upload/RequesterImportsUpload';
+import PrevalidationRequestsUpload from '../components/pages/prevalidation-requests-upload/PrevalidationRequestsUpload';
 import RequesterImportsSync from '../components/pages/requester-imports-sync/RequesterImportsSync';
 import VoucherPasses from '../components/pages/voucher-passes/VoucherPasses';
 import VoucherPassesUpload from '../components/pages/voucher-passes-upload/VoucherPassesUpload';
@@ -751,6 +752,12 @@ router.state(DashboardRoutes.CSV_VALIDATION, <Prevalidations />, {
 router.state(DashboardRoutes.PREVALIDATION_REQUESTS, <PrevalidationRequests />, {
     path: `/organisaties/:organizationId/prevalidation-requests`,
     altPath: `/organizations/:organizationId/prevalidation-requests`,
+});
+
+router.state(DashboardRoutes.PREVALIDATION_REQUESTS_UPLOAD, <PrevalidationRequestsUpload />, {
+    path: `/organisaties/:organizationId/prevalidation-requests/upload`,
+    altPath: `/organizations/:organizationId/prevalidation-requests/upload`,
+    fallbackState: DashboardRoutes.PREVALIDATION_REQUESTS,
 });
 
 router.state(DashboardRoutes.FUND_PRODUCT_LIMITS, <FundProductLimits />, {

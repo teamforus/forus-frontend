@@ -8,9 +8,12 @@ import { RequesterImportMappingColumn } from '../../../../props/models/Requester
 export function parseRequesterImportCsv(
     text: string,
     allowedKeys: string[],
-    translate: (key: string, options?: object) => string,
+    translateEscaped: (key: string, options?: object) => string,
     mapping: Record<string, RequesterImportMappingColumn>,
 ): RequesterImportCsv {
+    const translate = (key: string, options: object = {}) =>
+        translateEscaped(key, { ...options, interpolation: { escapeValue: false } });
+
     const columns = new Map(
         Object.entries(mapping)
             .filter(([key]) => allowedKeys.includes(key))

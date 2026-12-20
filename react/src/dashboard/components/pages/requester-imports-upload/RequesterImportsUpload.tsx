@@ -510,6 +510,7 @@ function RequesterImportsUploadContent({ organizationId }: { organizationId: num
                                                     {translate('requester_imports.parsed', {
                                                         count: csv.rows.length,
                                                         file: file.name,
+                                                        interpolation: { escapeValue: false },
                                                     })}
                                                 </p>
                                             </InfoBox>
