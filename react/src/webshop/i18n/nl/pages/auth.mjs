@@ -7,7 +7,6 @@ export default {
     back: 'Terug',
     header: {
         digid: {
-            title: 'Inloggen met DigiD',
             description: 'In welke gemeente woon je?',
         },
     },
@@ -26,7 +25,7 @@ export default {
         },
         digid: {
             title: 'DigiD',
-            description: 'Open DigiD inlogscherm',
+            description: 'Inloggen',
         },
     },
     privacy_link: {

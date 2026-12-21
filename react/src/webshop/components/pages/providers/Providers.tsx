@@ -43,7 +43,6 @@ export default function Providers() {
         productCategories,
         productCategoriesIconMap,
         providersQuery,
-        showProviderSignUp,
         sortByOptions,
     } = useProvidersPageFilters();
 
@@ -109,7 +108,7 @@ export default function Providers() {
                         providersTotal={providers?.meta?.total}
                     />
 
-                    {!filterValues.show_map && appConfigs?.pages?.provider && showProviderSignUp && (
+                    {!filterValues.show_map && appConfigs?.pages?.provider && appConfigs.has_provider_sign_up && (
                         <StateNavLink
                             name={WebshopRoutes.SIGN_UP}
                             className="button button-primary hide-sm"

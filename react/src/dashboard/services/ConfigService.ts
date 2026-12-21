@@ -7,6 +7,7 @@ import ImplementationPage from '../../webshop/props/models/ImplementationPage';
 import Language from '../props/models/Language';
 
 export type AuthPageLoginOption = 'email' | 'digid' | 'qr' | 'entra';
+export type WebshopWalletMode = 'vouchers_only' | 'passes_only' | 'both_vouchers_primary' | 'both_passes_primary';
 
 export type AppConfigProp = {
     entra_dashboard_login_available: boolean;
@@ -141,6 +142,7 @@ export type AppConfigProp = {
     has_reimbursements: boolean;
     has_physical_cards: boolean;
     has_payouts: boolean;
+    has_provider_sign_up?: boolean;
     announcements: Array<Announcement>;
     auth_page?: {
         title: string;
@@ -237,6 +239,10 @@ export type AppConfigProp = {
     show_providers_map: boolean;
     show_provider_map: boolean;
     show_office_map: boolean;
+    webshop_wallet_mode?: WebshopWalletMode;
+    webshop_reservation_mode?: WebshopWalletMode;
+    pass_reservation_profile_mode?: 'prefill' | 'locked';
+    webshop_fund_filter_in_wallet?: boolean;
     show_voucher_map: boolean;
     show_product_map: boolean;
     show_fund_image_list: boolean;

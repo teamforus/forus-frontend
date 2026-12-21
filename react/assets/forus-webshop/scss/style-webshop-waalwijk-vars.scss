@@ -17,7 +17,7 @@ $primaryColorLight: #2a2a7f;
     --color-primary: #{$primaryColor};
     --color-primary-light: #{$primaryColorLight};
 
-    --color-default: $primaryColo;
+    --color-default: $primaryColor;
     --color-default-light: #{$primaryColorLight};
 
     --color-danger: #e63b3b;
@@ -303,7 +303,8 @@ $primaryColorLight: #2a2a7f;
     --showcase-title-count-background: var(--color-primary);
     --showcase-title-count-border-radius: calc(var(--border-radius) / 2);
 
-    --showcase-splash-shape-bg: #ffffff;
+    --showcase-splash-shape-bg: var(--color-primary);
+    --showcase-splash-shape-radius: 0;
 
     // Breadcrumbs
     --breadcrumb-size: 16px;

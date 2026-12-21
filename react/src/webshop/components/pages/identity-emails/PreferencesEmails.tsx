@@ -13,12 +13,14 @@ import FormError from '../../../../dashboard/components/elements/forms/errors/Fo
 import useSetProgress from '../../../../dashboard/hooks/useSetProgress';
 import BlockShowcaseProfile from '../../elements/block-showcase/BlockShowcaseProfile';
 import Auth2FARestriction from '../../elements/auth2fa-restriction/Auth2FARestriction';
+import useWalletRoutes from '../../../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
 import Label from '../../elements/label/Label';
 import useAuthIdentity from '../../../hooks/useAuthIdentity';
 import { useNavigateState } from '../../../modules/state_router/Router';
 
 export default function PreferencesEmails() {
+    const [primaryWalletRoute] = useWalletRoutes();
     const translate = useTranslate();
     const setProgress = useSetProgress();
     const pushSuccess = usePushSuccess();
@@ -135,14 +137,14 @@ export default function PreferencesEmails() {
         }
 
         if (!authIdentity.can_manage_emails) {
-            navigateState(WebshopRoutes.VOUCHERS, {}, {}, { replace: true });
+            navigateState(primaryWalletRoute, {}, {}, { replace: true });
             return;
         }
 
         if (auth2FAState && !auth2FAState?.restrictions?.emails?.restricted) {
             fetchEmails();
         }
-    }, [authIdentity, auth2FAState, fetchEmails, navigateState]);
+    }, [authIdentity, auth2FAState, fetchEmails, navigateState, primaryWalletRoute]);
 
     useEffect(() => {
         return () => window.clearTimeout(emailDisableTimeout);
@@ -218,7 +220,7 @@ export default function PreferencesEmails() {
                                                         <button
                                                             type={'button'}
                                                             disabled={emailDisabled[email.id]}
-                                                            className="button button-text button-text-primary"
+                                                            className="button button-text"
                                                             onClick={() => makePrimary(email)}
                                                             data-dusk="identityEmailListItemSetPrimary">
                                                             <em className="mdi mdi-check-circle icon-start" />
@@ -231,7 +233,7 @@ export default function PreferencesEmails() {
                                                         <button
                                                             type={'button'}
                                                             disabled={emailDisabled[email.id]}
-                                                            className="button button-text button-text-primary"
+                                                            className="button button-text"
                                                             onClick={() => resendVerification(email.id)}
                                                             data-dusk="btnResendVerificationEmail">
                                                             <em className="mdi mdi-reload icon-start" />

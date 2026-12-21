@@ -8,8 +8,7 @@ import { BooleanParam, NumberParam, NumericArrayParam, StringParam } from 'use-q
 import useRootProductCategories from './useRootProductCategories';
 import Organization from '../../../../../dashboard/props/models/Organization';
 import { useOrganizationService } from '../../../../../dashboard/services/OrganizationService';
-import { useFundService } from '../../../../services/FundService';
-import Fund from '../../../../props/models/Fund';
+import useCatalogFunds from '../../../../hooks/useCatalogFunds';
 import { BaseTypeFilterProducts } from '../../../elements/active-filter-labels/ActiveFilterLabels';
 
 export type ProductsPageFilters = BaseTypeFilterProducts & {
@@ -23,14 +22,12 @@ export type ProductsPageFilters = BaseTypeFilterProducts & {
 
 export default function useProductsPageFilters() {
     const appConfigs = useAppConfigs();
-    const fundService = useFundService();
     const productService = useProductService();
     const organizationService = useOrganizationService();
     const translate = useTranslate();
     const setProgress = useSetProgress();
 
     const [sortByOptions] = useState(productService.getSortOptions(translate));
-    const [funds, setFunds] = useState<Array<Fund>>(null);
     const [providers, setProviders] = useState<Array<Organization>>(null);
 
     const { productCategoriesIconMap, productCategories } = useRootProductCategories();
@@ -103,12 +100,14 @@ export default function useProductsPageFilters() {
         },
     );
 
+    const funds = useCatalogFunds();
+
     const countFiltersApplied = useMemo(() => {
         return [
             filterValues.q,
-            filterValues.fund_id,
+            ...(filterValues.fund_ids ?? []),
             filterValues.organization_id,
-            filterValues.product_category_id,
+            ...(filterValues.product_category_ids ?? []),
         ].filter((value) => value).length;
     }, [filterValues]);
 
@@ -149,6 +148,10 @@ export default function useProductsPageFilters() {
         };
     }, []);
 
+    const productsQuery = useMemo(() => {
+        return buildProductsQuery(filterValuesActive);
+    }, [buildProductsQuery, filterValuesActive]);
+
     const fetchProviders = useCallback(() => {
         setProgress(0);
 
@@ -158,26 +161,9 @@ export default function useProductsPageFilters() {
             .then(() => setProgress(100));
     }, [organizationService, setProgress]);
 
-    const fetchFunds = useCallback(() => {
-        setProgress(0);
-
-        fundService
-            .list({ has_providers: 1 })
-            .then((res) => setFunds(res.data.data))
-            .finally(() => setProgress(100));
-    }, [fundService, setProgress]);
-
-    useEffect(() => {
-        fetchFunds();
-    }, [fetchFunds]);
-
     useEffect(() => {
         fetchProviders();
     }, [fetchProviders]);
-
-    const productsQuery = useMemo(() => {
-        return buildProductsQuery(filterValuesActive);
-    }, [buildProductsQuery, filterValuesActive]);
 
     return {
         countFiltersApplied,

@@ -50,7 +50,7 @@ export default function ModalVoucherPassEdit({
             external_id: pass.external_id || '',
             owner_bsn: pass.owner_bsn,
             target_bsn: pass.target_bsn,
-            type_names: pass.types.map((type) => type.name),
+            type_name: pass.type?.name ?? null,
             fund_ids: [...pass.fund_ids],
             print_label: pass.print_label || '',
             state: pass.state,
@@ -173,20 +173,23 @@ export default function ModalVoucherPassEdit({
                             />
                         ))}
 
-                        <div inert={form.isLocked}>
-                            <MultiSelectControl<string>
-                                label={translate('voucher_passes.fields.type_names')}
-                                placeholder={translate('voucher_passes.select')}
-                                value={form.values.type_names}
-                                options={configuration.types.map((type) => ({ id: type.name, name: type.name }))}
-                                onChange={(value) => form.update({ type_names: value })}
-                            />
-                            <FormError
-                                error={Object.entries(form.errors)
-                                    .filter(([key]) => key === 'type_names' || key.startsWith('type_names.'))
-                                    .flatMap(([, messages]) => messages)}
-                            />
-                        </div>
+                        <FormGroup
+                            label={translate('voucher_passes.fields.type_name')}
+                            error={form.errors.type_name}
+                            input={(id) => (
+                                <SelectControl
+                                    id={id}
+                                    propKey="value"
+                                    value={form.values.type_name}
+                                    options={[
+                                        { value: null, name: translate('voucher_passes.no_type') },
+                                        ...configuration.types.map(({ name }) => ({ value: name, name })),
+                                    ]}
+                                    disabled={form.isLocked}
+                                    onChange={(value: string | null) => form.update({ type_name: value })}
+                                />
+                            )}
+                        />
 
                         <div inert={form.isLocked}>
                             <MultiSelectControl

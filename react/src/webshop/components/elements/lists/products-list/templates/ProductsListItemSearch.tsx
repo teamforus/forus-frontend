@@ -1,4 +1,5 @@
 import React, { Fragment } from 'react';
+import ProductDiscount from '../../../product-discount/ProductDiscount';
 import Product from '../../../../../props/models/Product';
 import useAssetUrl from '../../../../../hooks/useAssetUrl';
 
@@ -20,7 +21,10 @@ export default function ProductsListItemSearch({ product, price }: { product: Pr
                 </div>
 
                 <div className="search-actions">
-                    <div className="search-price">{price}</div>
+                    <div className="search-price">
+                        {price}
+                        <ProductDiscount discount={product.user_discount} />
+                    </div>
                 </div>
             </div>
         </Fragment>

@@ -6,8 +6,18 @@ import type ReservationField from './ReservationField';
 
 export type ReservationFieldRequirement = 'global' | 'no' | 'optional' | 'required';
 export type ReservationNoteMode = 'global' | 'no' | 'custom';
+export type ProductDiscountDisplay = 'amount' | 'percentage';
+
+export interface ProductUserDiscount {
+    type: ProductDiscountDisplay;
+    value: string;
+}
 
 export default interface ProviderProduct extends BaseProduct {
+    user_discount: ProductUserDiscount | null;
+    price_original: string | null;
+    price_discounted: boolean;
+    price_discount_display: ProductDiscountDisplay;
     qr_enabled: boolean;
     reservation_enabled: boolean;
     reservation_policy: ReservationPolicy;

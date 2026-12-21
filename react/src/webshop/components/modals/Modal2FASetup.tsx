@@ -1,4 +1,4 @@
-import React, { FormEvent, useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { ModalState } from '../../../dashboard/modules/modals/context/ModalContext';
 import Identity2FAState from '../../../dashboard/props/models/Identity2FAState';
 import useAssetUrl from '../../hooks/useAssetUrl';
@@ -137,7 +137,7 @@ export default function Modal2FASetup({
     }, [cancel, goToStep, identity2FAService, pushDanger, translate]);
 
     const submitPhoneNumber = useCallback(
-        (e?: React.FormEvent) => {
+        (e?: React.SubmitEvent<HTMLFormElement>) => {
             e?.preventDefault();
             makePhone2FA();
         },
@@ -145,7 +145,7 @@ export default function Modal2FASetup({
     );
 
     const submitAuthenticator = useCallback(
-        (e?: FormEvent) => {
+        (e?: React.SubmitEvent<HTMLFormElement>) => {
             e?.preventDefault();
             goToStep('provider_confirmation');
         },
@@ -153,7 +153,7 @@ export default function Modal2FASetup({
     );
 
     const activateProvider = useCallback(
-        (e?: React.FormEvent) => {
+        (e?: React.SubmitEvent<HTMLFormElement>) => {
             e?.preventDefault();
 
             if (!auth2FA || !provider || lock()) {
@@ -182,7 +182,7 @@ export default function Modal2FASetup({
     );
 
     const verifyAuthProvider = useCallback(
-        (e?: React.FormEvent) => {
+        (e?: React.SubmitEvent<HTMLFormElement>) => {
             e?.preventDefault();
 
             if (!auth2FA || lock()) {
@@ -540,7 +540,7 @@ export default function Modal2FASetup({
                             {type == 'phone' && (
                                 <div className="modal-section-description">
                                     <button
-                                        className="button button-text button-text-primary button-sm"
+                                        className="button button-text button-sm"
                                         type="button"
                                         onClick={() => resendCode()}
                                         disabled={timer?.time > 0}>
@@ -646,7 +646,7 @@ export default function Modal2FASetup({
                             {type == 'phone' && (
                                 <div className="modal-section-description">
                                     <button
-                                        className="button button-text button-text-primary button-sm"
+                                        className="button button-text button-sm"
                                         type="button"
                                         onClick={() => resendCode()}
                                         disabled={timer?.time > 0}>

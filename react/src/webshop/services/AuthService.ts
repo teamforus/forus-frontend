@@ -3,9 +3,11 @@ import { useFundService } from './FundService';
 import { useVoucherService } from './VoucherService';
 import useEnvData from '../hooks/useEnvData';
 import { useNavigateState } from '../modules/state_router/Router';
+import useWalletRoutes from '../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../modules/state_router/RouterBuilder';
 
 export function useAuthService() {
+    const [primaryWalletRoute] = useWalletRoutes();
     const envData = useEnvData();
     const navigateState = useNavigateState();
 
@@ -42,18 +44,22 @@ export function useAuthService() {
                     });
                 }
 
-                // Go to vouchers list
-                return navigateState(WebshopRoutes.VOUCHERS);
+                return navigateState(primaryWalletRoute);
             }
 
             // Otherwise go home
             return defaultState !== false ? navigateState(defaultState, defaultStateParams) : false;
         },
-        [envData.config?.flags?.activateFirstFund, fundService, navigateState, voucherService],
+        [envData.config?.flags?.activateFirstFund, fundService, navigateState, primaryWalletRoute, voucherService],
     );
 
     const handleAuthTarget = useCallback(
         (rawTarget: string = null) => {
+            if (rawTarget === 'home') {
+                navigateState(WebshopRoutes.HOME);
+                return true;
+            }
+
             const target = rawTarget ? rawTarget.split('-') : null;
 
             if (target && target[0] == 'fundRequest') {

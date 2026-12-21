@@ -1,17 +1,23 @@
 import Office from '../Office';
+import type { ProductPaymentSource } from '../ProductPayment';
 import Organization from '../Organization';
 import Media from '../Media';
 import ProductCategory from '../ProductCategory';
 import FundProviderChat from '../FundProviderChat';
 import type { ProductPriceType, ReservationPolicy, ReservationToggle } from '../../../../props/models/BaseProduct';
-import type { ReservationFieldRequirement, ReservationNoteMode } from '../Product';
+import type {
+    ProductDiscountDisplay,
+    ProductUserDiscount,
+    ReservationFieldRequirement,
+    ReservationNoteMode,
+} from '../Product';
 
 export interface DealHistoryItem {
     id: number;
     amount?: string;
     amount_locale?: string;
-    amount_identity?: string;
-    amount_identity_locale?: string;
+    amount_identity?: string | null;
+    amount_identity_locale?: string | null;
     limit_total?: number;
     limit_total_unlimited?: boolean;
     limit_per_identity?: number;
@@ -27,8 +33,9 @@ export interface DealHistoryItem {
     updated_at?: string;
     updated_at_locale?: string;
     payment_type?: 'budget' | 'subsidy';
-    allow_scanning: 1 | 0;
     payment_type_locale?: string;
+    payment_source: ProductPaymentSource;
+    allow_scanning: 1 | 0;
 }
 
 export interface SponsorProductHistoryItem {
@@ -48,6 +55,7 @@ export interface SponsorProductFundItem {
     implementation?: { id: number; name: string };
     organization_id: number;
     fund_provider_id?: number;
+    excluded: boolean;
     organization_name: string;
     logo: Media;
     url?: string;
@@ -55,6 +63,10 @@ export interface SponsorProductFundItem {
 }
 
 export default interface SponsorProduct {
+    user_discount: ProductUserDiscount | null;
+    price_original: string | null;
+    price_discounted: boolean;
+    price_discount_display: ProductDiscountDisplay;
     id: number;
     name: string;
     description: string;
@@ -101,6 +113,7 @@ export default interface SponsorProduct {
     };
     monitored_history?: Array<SponsorProductHistoryItem>;
     fund_provider_product_chat?: FundProviderChat;
+    default_payment_source: ProductPaymentSource;
     deals_history?: Array<DealHistoryItem>;
     is_available?: boolean;
     monitored_changes_count?: number;

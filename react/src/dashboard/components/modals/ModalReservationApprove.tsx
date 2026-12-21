@@ -37,12 +37,21 @@ export default function ModalReservationApprove({
 
     const canShareNoteByEmail = reservations.every((reservation) => !!reservation.identity_email);
 
+    const canAccept = reservations.every((reservation) => reservation.acceptable);
+    const hasCheckoutPricedReservation = reservations.some((reservation) => reservation.checkout_price_required);
+
     const form = useFormBuilder(
         {
             note: '',
             share_note_by_email: false,
         },
         (values) => {
+            if (!canAccept) {
+                form.setIsLocked(false);
+
+                return;
+            }
+
             setProgress(0);
 
             const total = reservations.length;
@@ -99,7 +108,7 @@ export default function ModalReservationApprove({
                     <ModalButton
                         type="primary"
                         button={{ onClick: form.submit }}
-                        disabled={form.isLocked}
+                        disabled={!canAccept || form.isLocked}
                         text={translate('modals.modal_product_reservation_approve.buttons.submit')}
                     />
                 </>
@@ -119,41 +128,47 @@ export default function ModalReservationApprove({
                     )}
             </div>
 
-            <FormPane title={translate('modals.modal_product_reservation_approve.form_title')}>
-                <FormGroup
-                    required={false}
-                    label={translate('modals.modal_product_reservation_approve.labels.message')}
-                    info={translate('modals.modal_product_reservation_approve.tooltips.message')}
-                    error={form.errors?.note}
-                    input={(id) => (
-                        <textarea
-                            className="form-control"
-                            id={id}
-                            value={form.values.note}
-                            placeholder={translate('modals.modal_product_reservation_approve.placeholders.message')}
-                            onChange={(e) => form.update({ note: e.target.value })}
-                        />
-                    )}
-                />
-
-                <FormGroup
-                    input={() => (
-                        <CheckboxControl
-                            className="checkbox-compact"
-                            checked={form.values.share_note_by_email}
-                            disabled={!canShareNoteByEmail}
-                            title={translate('modals.modal_product_reservation_approve.labels.notify')}
-                            onChange={(e) => form.update({ share_note_by_email: e.target.checked })}
-                        />
-                    )}
-                />
-
-                {!canShareNoteByEmail && (
-                    <InfoBox type="warning" iconColor="default">
-                        {translate('provider_message.info.note_email_missing')}
-                    </InfoBox>
+            <div className="flex flex-vertical flex-gap">
+                {canAccept && hasCheckoutPricedReservation && (
+                    <InfoBox>{translate('components.product_payment.unpriced_discount')}</InfoBox>
                 )}
-            </FormPane>
+
+                <FormPane title={translate('modals.modal_product_reservation_approve.form_title')}>
+                    <FormGroup
+                        required={false}
+                        label={translate('modals.modal_product_reservation_approve.labels.message')}
+                        info={translate('modals.modal_product_reservation_approve.tooltips.message')}
+                        error={form.errors?.note}
+                        input={(id) => (
+                            <textarea
+                                className="form-control"
+                                id={id}
+                                value={form.values.note}
+                                placeholder={translate('modals.modal_product_reservation_approve.placeholders.message')}
+                                onChange={(e) => form.update({ note: e.target.value })}
+                            />
+                        )}
+                    />
+
+                    <FormGroup
+                        input={() => (
+                            <CheckboxControl
+                                className="checkbox-compact"
+                                checked={form.values.share_note_by_email}
+                                disabled={!canShareNoteByEmail}
+                                title={translate('modals.modal_product_reservation_approve.labels.notify')}
+                                onChange={(e) => form.update({ share_note_by_email: e.target.checked })}
+                            />
+                        )}
+                    />
+
+                    {!canShareNoteByEmail && (
+                        <InfoBox type="warning" iconColor="default">
+                            {translate('provider_message.info.note_email_missing')}
+                        </InfoBox>
+                    )}
+                </FormPane>
+            </div>
         </Modal>
     );
 }

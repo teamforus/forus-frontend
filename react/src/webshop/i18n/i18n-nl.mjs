@@ -1,4 +1,5 @@
 import form from './nl/components/form.mjs';
+import product_payment from './nl/components/product-payment.mjs';
 import push from './nl/components/push.mjs';
 import navbar from './nl/components/navbar.mjs';
 import buttons from './nl/components/buttons.mjs';
@@ -27,6 +28,7 @@ import records from './nl/pages/records.mjs';
 import products from './nl/pages/products.mjs';
 import voucher from './nl/pages/voucher.mjs';
 import vouchers from './nl/pages/vouchers.mjs';
+import voucher_passes from './nl/pages/voucher-passes.mjs';
 import reservations from './nl/pages/reservations.mjs';
 import reservation from './nl/pages/reservation.mjs';
 import physical_cards from './nl/pages/physical-cards.mjs';
@@ -63,7 +65,6 @@ import modal_physical_card from './nl/modals/modal_physical_card.mjs';
 import expired_identity from './nl/modals/modal-expired-identity-proxy.mjs';
 import pdf_preview from './nl/modals/modal-pdf-preview.mjs';
 import modal from './nl/modals/modal.mjs';
-import modal_product_reserve_extra_payment from './nl/modals/modal-product-reserve-extra-payment.mjs';
 import modal_product_reserve_cancel from './nl/modals/modal-product-reserve-cancel.mjs';
 import modal_reserve_product from './nl/modals/modal_reserve_product.mjs';
 import modal_image_preview from './nl/modal_image_preview.mjs';
@@ -131,6 +132,8 @@ export default {
         'products-show': 'Aanbieding{{pageTitleSuffix}}',
         'products-apply': 'Aanbieding kopen{{pageTitleSuffix}}',
         vouchers: 'Mijn tegoed{{pageTitleSuffix}}',
+        'voucher-passes': 'Mijn passen{{pageTitleSuffix}}',
+        'voucher-pass': 'Mijn pas{{pageTitleSuffix}}',
         voucher: 'Uw tegoed - {{fund_name}}{{pageTitleSuffix}}',
         reservations: 'Reserveringen{{pageTitleSuffix}}',
         provider: 'Aanbieder - {{provider_name}}{{pageTitleSuffix}}',
@@ -428,8 +431,8 @@ export default {
         auto_close_after: 'Automatisch sluiten na {{ dismissTime }} seconden',
         auto_close_disabled: 'Automatisch sluiten is uitgeschakeld',
         adjust: 'Aanpassen',
-        hide_notifications: 'Hide +{{ count }} notifications',
-        show_notifications: 'Show +{{ count }} notifications',
+        hide_notifications: 'Verberg extra meldingen ({{ count }})',
+        show_notifications: 'Toon extra meldingen ({{ count }})',
     },
 
     confirm_reimbursement_destroy: {
@@ -485,12 +488,14 @@ export default {
 
     meapp_index: meapp_index,
     product: product,
+    product_payment: product_payment,
     records_validations: records_validations,
     records_create: records_create,
     records_validate: records_validate,
     records: records,
     voucher: voucher,
     vouchers: vouchers,
+    voucher_passes: voucher_passes,
 
     payouts: payouts,
     reservation: reservation,
@@ -512,7 +517,6 @@ export default {
     expired_identity: expired_identity,
     pdf_preview: pdf_preview,
     modal: modal,
-    modal_product_reserve_extra_payment: modal_product_reserve_extra_payment,
     modal_product_reserve_cancel: modal_product_reserve_cancel,
     modal_reserve_product: modal_reserve_product,
     modal_image_preview: modal_image_preview,

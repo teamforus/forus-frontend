@@ -1,4 +1,18 @@
 export default {
+    product_payment: {
+        source: 'Betaalwijze',
+        voucher: 'Tegoed',
+        external: 'Externe betaling',
+        description:
+            'Kies of de aanvrager met het tegoed betaalt of rechtstreeks aan de aanbieder, buiten het platform om.',
+        subsidy_description:
+            'Deze keuze geldt alleen voor het deel dat de aanvrager zelf betaalt. De sponsor betaalt de subsidie.',
+        external_description:
+            'De aanvrager betaalt rechtstreeks aan de aanbieder. Het saldo van het tegoed blijft gelijk.',
+        checkout_required: 'Reken deze reservering af via de aanbiedersapp.',
+        unpriced_discount: 'Pas de korting toe bij het afrekenen. De aanvrager betaalt rechtstreeks aan u.',
+        external_amount: 'Extern te betalen bedrag',
+    },
     batch_progress: {
         elapsed: 'Verstreken: {{duration}}',
         remaining: 'Geschatte resterende tijd: ongeveer {{duration}}',
@@ -59,6 +73,7 @@ export default {
             requester_count: 'Aanvragers',
             implementation: 'Implementatie',
             status: 'Status',
+            available: 'Beschikbaar',
             actions: 'Actie',
             sponsor: 'Sponsor',
         },
@@ -67,8 +82,9 @@ export default {
             remaining: 'Totaal resterend bedrag op het fonds.',
             requester_count: 'Aantal inwoners met een aanvraag.',
             implementation: 'Gekoppelde implementatie/webshop.',
-            status: 'Status van het fonds.',
-            sponsor: 'Sponsor',
+            status: 'Status van de aanvraag van het fonds.',
+            available: 'Een instelling voor de aanbieder om het aanbod beschikbaar te laten zijn op de webshop.',
+            sponsor: 'Naam van de sponsor',
         },
         filters: {
             search: 'Zoeken',
@@ -239,6 +255,7 @@ export default {
     },
     fund_provider_products: {
         labels: {
+            payment_source: 'Betaalwijze',
             used: 'Gebruikt',
             reserved: 'Gereserveerd',
             price: 'Prijs',
@@ -254,12 +271,13 @@ export default {
             updated_on: 'Aangepast op',
         },
         tooltips: {
+            payment_source: 'Hoe de aanvrager voor dit aanbod betaalt. De bijdrage van de sponsor blijft gelijk.',
             used: 'Aantal keer dat aanbod is gebruikt.',
             reserved: 'Aantal keer dat aanbod is gereserveerd.',
             price: 'Prijs van het aanbod.',
             product_details: 'Details van het aanbod: naam, prijs, totaal aantal producten, aantal gebruikt.',
             acceptance: 'Type goedkeuring (bijv. subsidie met bedrag vanuit gemeente).',
-            user_price: 'Bedrag dat vanuit tegoed wordt besteed.',
+            user_price: 'Het deel dat de aanvrager zelf betaalt, met het tegoed of rechtstreeks aan de aanbieder.',
             limit_total: 'Totaal aantal keer dat het aanbod gebruikt kan worden.',
             limit_per_user: 'Totaal aantal keer dat het aanbod gebruikt kan worden.',
             messages: 'Berichten tussen aanbieder en gemeente.',

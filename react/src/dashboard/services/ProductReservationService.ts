@@ -184,6 +184,7 @@ export class ProductReservationService<T = ProviderReservation> {
             'product',
             isSponsor ? 'provider' : null,
             'price',
+            'payment_source',
             showExtraPayments ? 'amount_extra' : null,
             'customer',
             'created_at',

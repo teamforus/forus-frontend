@@ -39,6 +39,7 @@ export default function SponsorProductsTable({
                 name={DashboardRoutes.SPONSOR_PRODUCT}
                 params={{ productId: product?.id, organizationId: activeOrganization.id }}
                 className={'tr-clickable'}
+                dataDusk={`tableSponsorProductRow${product.id}`}
                 customElement={'tr'}>
                 <td title={product.name}>
                     <TableEntityMain
@@ -68,6 +69,7 @@ export default function SponsorProductsTable({
                 </td>
 
                 <td>{product.price_locale}</td>
+                <td>{product.user_discount?.value ?? <TableEmptyValue />}</td>
 
                 {product?.price_type === 'informational' ? (
                     <td>

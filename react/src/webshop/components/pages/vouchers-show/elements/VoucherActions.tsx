@@ -12,11 +12,12 @@ import ModalNotification from '../../../modals/ModalNotification';
 import useOpenModal from '../../../../../dashboard/hooks/useOpenModal';
 import useTranslate from '../../../../../dashboard/hooks/useTranslate';
 import { useVoucherService } from '../../../../services/VoucherService';
-import { useNavigate } from 'react-router';
+import { useNavigateState } from '../../../../modules/state_router/Router';
 import VoucherShareOptions from './VoucherShareOptions';
 import useVoucherCard from '../hooks/useVoucherCard';
 import { makeQrCodeContent } from '../../../../../dashboard/helpers/utils';
 import IconReimbursement from '../../../../../../assets/forus-webshop/resources/_webshop-common/assets/img/icon-reimbursement.svg';
+import useWalletRoutes from '../../../../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../../../../modules/state_router/RouterBuilder';
 import ModalVoucherPayout from '../../../modals/ModalVoucherPayout';
 import useBankAccountsForPayout from '../../../../hooks/useBankAccountsForPayout';
@@ -31,9 +32,10 @@ export default function VoucherActions({
     setVoucher: Dispatch<SetStateAction<Voucher>>;
     fetchVoucher: () => void;
 }) {
+    const [primaryWalletRoute] = useWalletRoutes();
     const translate = useTranslate();
     const openModal = useOpenModal();
-    const navigateState = useNavigate();
+    const navigateState = useNavigateState();
 
     const voucherService = useVoucherService();
 
@@ -140,11 +142,11 @@ export default function VoucherActions({
                     cancelBtnText={translate('voucher.delete_voucher.buttons.close')}
                     confirmBtnText={translate('voucher.delete_voucher.buttons.submit')}
                     onConfirm={() =>
-                        voucherService.destroy(voucher.number).then(() => navigateState(WebshopRoutes.VOUCHERS))
+                        voucherService.destroy(voucher.number).then(() => navigateState(primaryWalletRoute))
                     }
                 />
             )),
-        [navigateState, openModal, translate, voucherService],
+        [navigateState, openModal, primaryWalletRoute, translate, voucherService],
     );
 
     const canRequestPayout = voucherPageEligibleVouchers.length > 0;

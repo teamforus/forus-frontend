@@ -1,4 +1,5 @@
 import ExtraPayment from './ExtraPayment';
+import type { ProductPaymentSource } from './ProductPayment';
 import type Media from './Media';
 import Transaction from './Transaction';
 import FileModel from './File';
@@ -36,9 +37,11 @@ export interface ProviderReservationProduct extends ReservationProduct {
 
 export default interface Reservation {
     id: number;
+    external_price_locale?: string | null;
+    checkout_price_required?: boolean;
     code: string;
-    amount_extra?: number;
-    amount_extra_locale?: number;
+    amount_extra?: string;
+    amount_extra_locale?: string;
     voucher_id?: number;
     extra_payment?: ExtraPayment;
     state?: string;
@@ -49,8 +52,13 @@ export default interface Reservation {
     price_locale?: string;
     price_voucher?: string;
     price_voucher_locale?: string;
-    amount?: string;
+    amount?: string | null;
     amount_locale?: string;
+    amount_voucher?: string;
+    amount_voucher_locale?: string;
+    payment_source: ProductPaymentSource;
+    amount_external: string | null;
+    amount_external_locale: string | null;
     created_at?: string;
     created_at_locale?: string;
     first_name?: string;
@@ -61,7 +69,8 @@ export default interface Reservation {
     birth_date_locale?: string;
     identity_email?: string;
     identity_physical_card?: string;
-    extra_payment_expires_in?: number;
+    extra_payment_expires_in?: number | null;
+    can_pay_extra?: boolean;
     archivable?: boolean;
     archived?: boolean;
     canceled?: boolean;

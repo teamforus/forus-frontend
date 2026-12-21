@@ -12,6 +12,7 @@ export default {
         hartvanwestbrabant: 'Start aanvraag',
         midden_drenthe: 'Tegoed activeren',
         berg_en_dal: 'Tegoed activeren',
+        gelrepas: 'Pas aanvragen',
     },
     language: {
         prefix: 'Uw taal:',

@@ -67,7 +67,6 @@ export default interface EnvDataWebshopProp {
             showStartButton?: boolean;
 
             showFooterSponsorLogo?: boolean;
-            productDetailsOnlyAvailableFunds?: boolean;
 
             menuItems?: Array<MenuItem>;
         };

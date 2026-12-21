@@ -2,8 +2,8 @@ import ApiResponse, { ApiResponseSingle, RequestConfig, ResponseSimple } from '.
 import { useState } from 'react';
 import ApiRequestService from '../../dashboard/services/ApiRequestService';
 import RequesterProduct from '../props/models/Product';
+import type ProductReservationOptions from '../props/models/ProductReservationOptions';
 import type BasicProduct from '../../props/models/BasicProduct';
-import Voucher from '../../dashboard/props/models/Voucher';
 
 export class ProductService {
     /**
@@ -45,47 +45,19 @@ export class ProductService {
         return this.apiRequest.get(`${this.prefix}/${id}`, {}, config);
     }
 
+    public reservationOptions(
+        id: number,
+        config: RequestConfig = {},
+    ): Promise<ApiResponseSingle<ProductReservationOptions>> {
+        return this.apiRequest.get(`${this.prefix}/${id}/reservation-options`, {}, config);
+    }
+
     public bookmark(id: number): Promise<ApiResponseSingle<RequesterProduct>> {
         return this.apiRequest.post(`${this.prefix}/${id}/bookmark`);
     }
 
     public removeBookmark(id: number): Promise<ApiResponseSingle<RequesterProduct>> {
         return this.apiRequest.post(`${this.prefix}/${id}/remove-bookmark`);
-    }
-
-    public checkEligibility(product: RequesterProduct, vouchers: Array<Voucher> = []) {
-        const fundIds = product.funds.map((fund) => fund.id);
-        const productAvailable = !product.sold_out && !product.deleted && !product.expired;
-
-        // regular active vouchers for product funds
-        const regularActiveVouchers = vouchers.filter((voucher) => {
-            return fundIds.indexOf(voucher.fund.id) != -1 && voucher.type === 'regular' && !voucher.expired;
-        });
-
-        const funds = [...product.funds].map((fund) => {
-            const { feature_reservations_enabled, feature_reservation_extra_payments_enabled } = fund;
-
-            const applicableVouchers = regularActiveVouchers.filter((voucher) => voucher.fund.id == fund.id);
-            const reservableVouchers = applicableVouchers.filter(
-                (voucher) => voucher.query_product && voucher.query_product.reservable,
-            );
-
-            const isReservable = reservableVouchers.length > 0;
-            const isReservationAvailable = isReservable && productAvailable && feature_reservations_enabled;
-            const isReservationExtraPaymentAvailable =
-                isReservationAvailable && feature_reservation_extra_payments_enabled;
-
-            const meta = {
-                ...{ applicableVouchers, reservableVouchers },
-                ...{ isReservationAvailable, isReservationExtraPaymentAvailable },
-            };
-
-            return { ...fund, meta };
-        });
-
-        const hasReservableFunds = funds.filter((fund) => fund.meta.isReservationAvailable).length > 0;
-
-        return { regularActiveVouchers, funds, hasReservableFunds };
     }
 
     public getSortOptions(translate: (key: string) => string): Array<{

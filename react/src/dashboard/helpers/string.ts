@@ -18,6 +18,12 @@ export const currencyFormat = (value: number, currency = '€ ') => {
     return currency + (value % 1 == 0 ? string.slice(0, -2) + '-' : string);
 };
 
+export const currencyFormatPositive = (value: number | string | null, currency = '€ ') => {
+    const amount = Number(value);
+
+    return amount > 0 ? currencyFormat(amount, currency) : null;
+};
+
 export const numberFormat = (number: number, showFractions: boolean = false) => {
     return new Intl.NumberFormat('en-US', {
         minimumFractionDigits: showFractions ? 2 : 0,

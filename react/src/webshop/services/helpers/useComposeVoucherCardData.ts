@@ -6,7 +6,7 @@ import { uniqueId } from 'lodash';
 import Office from '../../../dashboard/props/models/Office';
 import Reimbursement from '../../props/models/Reimbursement';
 
-type CardTransaction = {
+export type CardTransaction = {
     id?: number;
     unique_id?: string;
     timestamp?: number;

@@ -113,6 +113,9 @@ export class ProductService {
             alternative_text: apiResource.alternative_text,
 
             price: parseFloat(apiResource.price),
+            price_original: apiResource.price_original !== null ? parseFloat(apiResource.price_original) : null,
+            price_discounted: apiResource.price_discounted,
+            price_discount_display: apiResource.price_discount_display ?? 'amount',
             price_type: apiResource.price_type,
             price_discount: apiResource.price_discount !== null ? parseFloat(apiResource.price_discount) : null,
 
@@ -148,7 +151,9 @@ export class ProductService {
     }
 
     public getColumns(): Array<ConfigurableTableColumn> {
-        const list = ['id', 'name', 'stock_amount', 'price', 'expire_at', 'expired_at'].filter((item) => item);
+        const list = ['id', 'name', 'stock_amount', 'price', 'discount', 'expire_at', 'expired_at'].filter(
+            (item) => item,
+        );
 
         return list.map((key) => ({
             key,
@@ -162,7 +167,16 @@ export class ProductService {
     }
 
     public getColumnsSponsor(tab: 'products' | 'history' = 'products'): Array<ConfigurableTableColumn> {
-        const productsList = ['name', 'last_updated', 'nr_funds', 'price', 'stock_amount', 'category', 'created_at'];
+        const productsList = [
+            'name',
+            'last_updated',
+            'nr_funds',
+            'price',
+            'discount',
+            'stock_amount',
+            'category',
+            'created_at',
+        ];
         const historyList = ['name', 'last_updated', 'nr_changes', 'fund'];
 
         const list = (tab === 'products' ? productsList : historyList).filter((item) => item);
