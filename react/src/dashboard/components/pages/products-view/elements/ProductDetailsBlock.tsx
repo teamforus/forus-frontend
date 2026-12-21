@@ -5,6 +5,8 @@ import useAssetUrl from '../../../../hooks/useAssetUrl';
 import Markdown from '../../../../../webshop/components/elements/markdown/Markdown';
 import classNames from 'classnames';
 import ProductDetailsBlockPropertiesPane from './panes/ProductDetailsBlockPropertiesPane';
+import EmptyValue from '../../../elements/empty-value/EmptyValue';
+import useTranslate from '../../../../hooks/useTranslate';
 
 export default function ProductDetailsBlock({
     product,
@@ -18,6 +20,7 @@ export default function ProductDetailsBlock({
     children?: ReactNode | ReactNode[];
 }) {
     const assetUrl = useAssetUrl();
+    const translate = useTranslate();
     const media = product?.photos || [];
     const [mediaIndex, setMediaIndex] = useState(0);
 
@@ -83,6 +86,9 @@ export default function ProductDetailsBlock({
                     <div className="block-product-details flex-grow">
                         <div className="block-product-name">{product.name}</div>
                         <div className="block-product-price">{product.price_locale}</div>
+                        <div className="block-product-discount">
+                            {translate('product.labels.discount')}: {product.user_discount?.value ?? <EmptyValue />}
+                        </div>
                     </div>
                 </div>
 

@@ -209,55 +209,6 @@
         }
     }
 
-    .voucher-help {
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-
-        .voucher-help-title {
-            display: flex;
-            align-items: center;
-            font: 700 16px/24px var(--base-font);
-            color: #222222;
-        }
-
-        .voucher-help-props {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-
-            .voucher-help-prop {
-                display: flex;
-                align-items: center;
-                gap: 10px;
-
-                .voucher-help-prop-label {
-                    display: flex;
-                    font: 400 16px/24px var(--base-font);
-                    flex: 0 0 200px;
-                    color: #353535;
-                }
-
-                .voucher-help-prop-value {
-                    display: flex;
-                    font: 600 16px/24px var(--base-font);
-                    flex: 1 1 auto;
-                    color: #353535;
-
-                    &.voucher-help-prop-value-link {
-                        color: var(--tc-link);
-                        text-decoration: none;
-                        cursor: pointer;
-
-                        &:hover {
-                            text-decoration: underline;
-                        }
-                    }
-                }
-            }
-        }
-    }
-
     .voucher-physical-cards {
         display: flex;
         flex-direction: column;
@@ -436,32 +387,6 @@
                         .mdi {
                             font-size: 18px;
                         }
-                    }
-                }
-            }
-        }
-
-        .voucher-help {
-            .voucher-help-title {
-                font: 700 15px/24px var(--base-font);
-            }
-
-            .voucher-help-props {
-                gap: 20px;
-
-                .voucher-help-prop {
-                    flex-direction: column;
-                    align-items: flex-start;
-                    gap: 0;
-
-                    .voucher-help-prop-label {
-                        flex: auto;
-                        font: 600 14px/20px var(--base-font);
-                    }
-
-                    .voucher-help-prop-value {
-                        flex: auto;
-                        font: 700 14px/20px var(--base-font);
                     }
                 }
             }

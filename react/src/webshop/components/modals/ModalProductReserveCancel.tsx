@@ -7,6 +7,7 @@ import useTranslate from '../../../dashboard/hooks/useTranslate';
 import StateNavLink from '../../modules/state_router/StateNavLink';
 import { clickOnKeyEnter } from '../../../dashboard/helpers/wcag';
 import { WebshopRoutes } from '../../modules/state_router/RouterBuilder';
+import BlockInfoBox from '../elements/block-info-box/BlockInfoBox';
 
 export default function ModalProductReserveCancel({
     modal,
@@ -89,6 +90,12 @@ export default function ModalProductReserveCancel({
                             </Fragment>
                         )}
                     </div>
+
+                    {reservation.payment_source === 'external' && Number(reservation.amount_external) > 0 && (
+                        <div className="modal-section">
+                            <BlockInfoBox>{translate('product_payment.cancellation')}</BlockInfoBox>
+                        </div>
+                    )}
                 </div>
                 <div className="modal-footer">
                     <button className="button button-sm button-light" onClick={modal.close}>

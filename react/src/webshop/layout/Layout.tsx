@@ -45,14 +45,12 @@ export const Layout = ({ children }: { children: React.ReactElement }) => {
                 <BlockSkipLinks />
                 <LoadingBar />
 
-                <Fragment>
-                    {isReady && (
-                        <Fragment>
-                            <TopNavbar />
-                            {children}
-                        </Fragment>
-                    )}
-                </Fragment>
+                {isReady && (
+                    <Fragment>
+                        <TopNavbar />
+                        <Fragment key={route.pathname}>{children}</Fragment>
+                    </Fragment>
+                )}
 
                 <LayoutFooter />
 

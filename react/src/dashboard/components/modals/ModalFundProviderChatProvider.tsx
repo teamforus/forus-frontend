@@ -2,6 +2,7 @@ import React, { useCallback } from 'react';
 import { ModalState } from '../../modules/modals/context/ModalContext';
 import useProductChatService from '../../services/ProductChatService';
 import Organization from '../../props/models/Organization';
+import type OrganizationBasic from '../../props/models/OrganizationBasic';
 import FundProviderChat from '../../props/models/FundProviderChat';
 import Product from '../../props/models/Product';
 import ModalFundProviderChat from './fund-provider-chat/ModalFundProviderChat';
@@ -18,7 +19,7 @@ export default function ModalFundProviderChatProvider({
     className?: string;
     chat: FundProviderChat;
     product: Product;
-    providerOrganization: Organization;
+    providerOrganization: OrganizationBasic;
     sponsorOrganization: Organization;
 }) {
     const chatService = useProductChatService();

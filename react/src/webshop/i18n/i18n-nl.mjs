@@ -1,4 +1,5 @@
 import form from './nl/components/form.mjs';
+import product_payment from './nl/components/product-payment.mjs';
 import push from './nl/components/push.mjs';
 import navbar from './nl/components/navbar.mjs';
 import buttons from './nl/components/buttons.mjs';
@@ -27,6 +28,7 @@ import records from './nl/pages/records.mjs';
 import products from './nl/pages/products.mjs';
 import voucher from './nl/pages/voucher.mjs';
 import vouchers from './nl/pages/vouchers.mjs';
+import voucher_passes from './nl/pages/voucher-passes.mjs';
 import reservations from './nl/pages/reservations.mjs';
 import reservation from './nl/pages/reservation.mjs';
 import physical_cards from './nl/pages/physical-cards.mjs';
@@ -131,6 +133,8 @@ export default {
         'products-show': 'Aanbieding{{pageTitleSuffix}}',
         'products-apply': 'Aanbieding kopen{{pageTitleSuffix}}',
         vouchers: 'Mijn tegoed{{pageTitleSuffix}}',
+        'voucher-passes': 'Mijn passen{{pageTitleSuffix}}',
+        'voucher-pass': 'Mijn pas{{pageTitleSuffix}}',
         voucher: 'Uw tegoed - {{fund_name}}{{pageTitleSuffix}}',
         reservations: 'Reserveringen{{pageTitleSuffix}}',
         provider: 'Aanbieder - {{provider_name}}{{pageTitleSuffix}}',
@@ -485,12 +489,14 @@ export default {
 
     meapp_index: meapp_index,
     product: product,
+    product_payment: product_payment,
     records_validations: records_validations,
     records_create: records_create,
     records_validate: records_validate,
     records: records,
     voucher: voucher,
     vouchers: vouchers,
+    voucher_passes: voucher_passes,
 
     payouts: payouts,
     reservation: reservation,

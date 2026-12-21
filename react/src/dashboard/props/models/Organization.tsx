@@ -108,7 +108,8 @@ export default interface Organization {
     is_provider: boolean;
     is_validator: boolean;
     bsn_enabled: boolean;
-    allow_batch_reservations: boolean;
+    allow_provider_reservations_single: boolean;
+    allow_provider_reservations_batch: boolean;
     allow_manual_bulk_processing: boolean;
     allow_fund_request_record_edit: boolean;
     allow_bi_connection: boolean;

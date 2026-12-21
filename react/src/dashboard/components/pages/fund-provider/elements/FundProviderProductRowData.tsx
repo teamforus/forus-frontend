@@ -136,6 +136,18 @@ export default function FundProviderProductRowData({
                 </td>
             )}
 
+            {fund.show_payment_source && (
+                <td>
+                    {deal || fundProvider?.allow_products ? (
+                        translate(
+                            `components.product_payment.${deal?.payment_source ?? product.default_payment_source}`,
+                        )
+                    ) : (
+                        <TableEmptyValue />
+                    )}
+                </td>
+            )}
+
             {fund.show_requester_limits && (!isInformationalProduct || !history) && (
                 <Fragment>
                     <td>{deal?.limit_total ? deal.limit_total : <TableEmptyValue />}</td>

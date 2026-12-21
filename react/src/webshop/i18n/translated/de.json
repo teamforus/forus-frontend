@@ -171,7 +171,13 @@
         "terms_link": {
             "text": "Ich stimme den <a tabIndex=\"3\" target=\"_blank\" href=\"{{ link_url }}\">Bedingungen und Konditionen</a> zu"
         },
-        "title": "Anmeldung"
+        "title": "Anmeldung",
+        "header": {
+            "digid": {
+                "description": "In welcher Gemeinde wohnst du?",
+                "title": "Mit DigiD anmelden"
+            }
+        }
     },
     "block_funds": {
         "labels": {
@@ -844,11 +850,11 @@
             "fijnder": {
                 "title": "Schemata"
             },
-            "potjeswijzer": {
-                "title": "Töpfchen"
-            },
             "gelrepas": {
                 "title": "Erläuterungen nach Gemeinden"
+            },
+            "potjeswijzer": {
+                "title": "Hilfsangebote der Gemeinde"
             }
         },
         "header": {
@@ -862,7 +868,7 @@
             },
             "potjeswijzer": {
                 "subtitle": "Nachstehend sehen Sie einige der Töpfe, für die Sie sich bewerben können. Sind Sie neugierig, welche anderen es gibt? Dann kontaktiere: xxxx",
-                "title": "Krüge"
+                "title": "Hilfsangebote der Gemeinde"
             },
             "subtitle": "",
             "title": "Anfrage",
@@ -933,7 +939,7 @@
             },
             "potjeswijzer": {
                 "description": "Auch unsere Partner bieten verschiedene Förderprogramme für Einwohner an. Haben Sie ein geringes Einkommen? Dann ist möglicherweise eine zusätzliche Unterstützung möglich.",
-                "title": "Partner von Potjes"
+                "title": "Weitere Hilfsangebote"
             },
             "eemsdelta": {
                 "title": "Partner"
@@ -2394,7 +2400,6 @@
             "payment_options": "Zahlungsmöglichkeiten",
             "payment_option_link": "Lesen Sie mehr über Zahlungsmöglichkeiten",
             "attention": "Achtung!",
-            "buy_now": "Jetzt kaufen!",
             "choose_credit": "Wählen Sie den Kredit",
             "collapse_section": "Abschnitt Falten",
             "description_card": "Beschreibung",
@@ -2417,10 +2422,11 @@
             "add_to_favorites": "Zu Favoriten hinzufügen",
             "remove_from_favorites": "Aus den Favoriten entfernen",
             "duration_of_promotion": "Dauer",
-            "login_to_order": "Zum Bestellen anmelden",
             "request_one_now": "Eine Anfrage stellen",
             "ideal_logo_alt": "iDEAL | Wero-Logo",
-            "payment_option_ideal": "Online bezahlen (iDEAL | Wero)"
+            "payment_option_ideal": "Online bezahlen (iDEAL | Wero)",
+            "buy_now": "Wählen Sie dieses Angebot",
+            "login_to_order": "Anmelden und mein Guthaben einsehen"
         },
         "low_amount": "Sie haben keinen Kredit mit ausreichendem Guthaben.",
         "map": {
@@ -2433,7 +2439,8 @@
             "informational": "Nur im Geschäft",
             "payout": "Auszahlung"
         },
-        "other_products": "Das könnte Sie auch interessieren?"
+        "other_products": "Das könnte Sie auch interessieren?",
+        "discount": "{{value}} Rabatt"
     },
     "products": {
         "breadcrumbs": {
@@ -3218,9 +3225,6 @@
                         "funds": "Aktivieren Sie"
                     },
                     "payouts": "Auszahlungen",
-                    "potjeswijzer": {
-                        "funds": "Krüge"
-                    },
                     "preferences_emails": "E-Mail-Einstellungen",
                     "preferences_notifications": "Einstellungen für Benachrichtigungen",
                     "reimbursements": "Kostendeckung",
@@ -3244,7 +3248,10 @@
                         "funds": "Aktivieren Sie"
                     },
                     "profile": "Daten",
-                    "physical_cards": "Körperlicher Pass"
+                    "physical_cards": "Körperlicher Pass",
+                    "potjeswijzer": {
+                        "funds": "Hilfsangebote der Gemeinde"
+                    }
                 },
                 "groningen": {
                     "voucher": "Meine Stadtkarte"
@@ -3274,7 +3281,7 @@
                 "activate": "Anfrage"
             },
             "potjeswijzer": {
-                "activate": "Töpfchen"
+                "activate": "Hilfsangebote der Gemeinde"
             }
         },
         "items": {
@@ -3339,15 +3346,16 @@
             },
             "funds": "Regelungen",
             "partner_funds": "Sozialpartner",
-            "potjeswijzer": {
-                "partner_funds": "Partner von Potjes",
-                "funds": "Töpfchen"
-            },
-            "westerkwartier": {
-                "funds": "Töpfchen"
-            },
             "gelrepas": {
                 "funds": "Erläuterungen nach Gemeinden"
+            },
+            "potjeswijzer": {
+                "explanation": "Kontakt",
+                "funds": "Hilfsangebote der Gemeinde",
+                "partner_funds": "Weitere Hilfsangebote"
+            },
+            "westerkwartier": {
+                "funds": "Hilfsangebote der Gemeinde"
             }
         },
         "user_menu": {
@@ -3671,9 +3679,9 @@
             "funds": "Schemata"
         },
         "potjeswijzer": {
-            "funds": "Töpfchen",
-            "funds_kindpakket": "Kinderpaket",
-            "partner_funds": "Partner von Potjes"
+            "explanation_page": "Kontakt",
+            "funds": "Hilfsangebote der Gemeinde",
+            "partner_funds": "Weitere Hilfsangebote"
         }
     },
     "cookie_banner": {
@@ -3897,5 +3905,17 @@
         "confirm_btn": "Senden",
         "description": "Überprüfe, ob du alle Fragen beantwortet und alle Belege beigefügt hast.",
         "title": "Ist die Antwort vollständig?"
+    },
+    "product_payment": {
+        "cancellation": "Haben Sie bereits an den Anbieter gezahlt? Dann wenden Sie sich bitte an den Anbieter, um eine Rückerstattung zu erhalten. Bei einer Stornierung wird Ihnen dieser Betrag nicht automatisch zurückerstattet.",
+        "choose_voucher": "Guthaben auswählen",
+        "confirm_amount": "Sie bezahlen <strong>{{amount}}</strong> direkt an den Anbieter.",
+        "description": "Mit Ihrem Guthaben können Sie dieses Angebot reservieren. Sie zahlen direkt beim Anbieter.",
+        "external": "Direkt beim Anbieter",
+        "external_amount": "Betrag für den Anbieter",
+        "external_due": "Zahlbar an den Anbieter",
+        "external_received": "An den Anbieter gezahlt",
+        "source": "Zahlungsart",
+        "voucher": "Guthaben"
     }
 }

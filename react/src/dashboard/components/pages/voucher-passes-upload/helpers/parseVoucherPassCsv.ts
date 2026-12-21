@@ -71,26 +71,18 @@ export function parseVoucherPassCsv(
                     });
                 }
 
-                if (key === 'type_names' || key === 'fund_ids') {
+                if (key === 'fund_ids') {
                     const items = value ? value.split(',').map((item) => item.trim()) : [];
 
-                    if (
-                        items.some((item) =>
-                            key === 'fund_ids'
-                                ? !/^[1-9]\d*$/.test(item) || !Number.isSafeInteger(Number(item))
-                                : !item,
-                        )
-                    ) {
+                    if (items.some((item) => !/^[1-9]\d*$/.test(item) || !Number.isSafeInteger(Number(item)))) {
                         result.errors.push({
                             row: rowNumber,
                             column: header,
-                            message: translate(
-                                key === 'fund_ids' ? 'voucher_passes.errors.funds' : 'voucher_passes.errors.types',
-                            ),
+                            message: translate('voucher_passes.errors.funds'),
                         });
                     }
 
-                    return [key, key === 'fund_ids' ? [...new Set(items.map(Number))] : [...new Set(items)]];
+                    return [key, [...new Set(items.map(Number))]];
                 }
 
                 if (definition.values) {
