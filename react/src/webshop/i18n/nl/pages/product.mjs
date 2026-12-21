@@ -1,15 +1,11 @@
 export default {
     discount: '{{value}} korting',
+    reservation_options_unavailable:
+        'We konden niet controleren of u dit aanbod kunt reserveren. Probeer het later opnieuw.',
     breadcrumbs: {
         back: 'Terug',
         home: 'Home',
         products: 'Aanbod',
-    },
-    funds: {
-        title: 'Tegoeden',
-        fund: 'Tegoed:',
-        not_available_label: 'Reservering',
-        not_available_value: 'Niet beschikbaar',
     },
     map: {
         title: 'Locaties op kaart',
@@ -38,7 +34,6 @@ export default {
         payment_option_ideal: 'Online bijbetalen (iDEAL | Wero)',
         payment_option_link: 'Lees meer over de betaalmogelijkheden',
 
-        buy_now: 'Kies dit aanbod',
         login_to_order: 'Log in en bekijk mijn tegoed',
         dont_have_voucher: 'Nog geen tegoed?',
         request_one_now: 'Doe een aanvraag',
@@ -51,7 +46,6 @@ export default {
         how_can_i_pay: 'Hoe kan ik betalen?',
         provider: 'Aanbieder',
         description_card: 'Omschrijving',
-        choose_credit: 'Kies het tegoed',
         locations_on_map: 'Locaties op kaart',
 
         collapse_section: 'Sectie samenvouwen',
@@ -73,7 +67,8 @@ export default {
     },
     buttons: {
         buy: 'Reserveren',
-        buy_label: 'Open Reserveringsformulier',
+        show_applicable_funds: 'Bekijk welke tegoeden u kunt gebruiken',
+        see_all_fund_options: 'Bekijk alle tegoeden voor dit aanbod',
         request: 'Activeren',
         open_voucher: 'Open tegoed',
         bookmark: 'Toevoegen aan verlanglijstje',

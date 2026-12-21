@@ -66,6 +66,7 @@
 @use 'includes/blocks/block-details-help';
 @use 'includes/blocks/block-voucher-share-options';
 @use 'includes/blocks/block-vouchers';
+@use 'includes/blocks/block-reservation-vouchers';
 @use 'includes/blocks/block-voucher-passes';
 @use 'includes/blocks/block-profile';
 @use 'includes/blocks/block-preferences';
@@ -162,6 +163,7 @@
 @use 'includes/modals/modal-photo-cropper';
 @use 'includes/modals/modal-physical-cards';
 @use 'includes/modals/modal-product-reserve';
+@use 'includes/modals/modal-reservation-picker';
 @use 'includes/modals/modal-2fa-setup';
 @use 'includes/modals/modal-pin-code';
 @use 'includes/modals/modal-notification';

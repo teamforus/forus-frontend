@@ -15,6 +15,7 @@ export default function SelectControlOptionItem<T>({
     return (
         <div
             id={'option_' + option.id}
+            data-dusk={(option.raw as { dataDusk?: string })?.dataDusk}
             className={classNames('select-control-option', selected && 'active')}
             onClick={(e) => {
                 e.stopPropagation();

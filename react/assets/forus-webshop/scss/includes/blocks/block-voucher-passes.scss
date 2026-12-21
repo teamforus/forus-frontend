@@ -111,6 +111,68 @@
         }
     }
 
+    &.block-voucher-passes-picker {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin: 0;
+
+        h4 {
+            margin: 0;
+            font: 600 14px/20px var(--base-font);
+        }
+
+        .voucher-pass-item {
+            margin: 0;
+
+            .voucher-pass-logo {
+                width: 75px;
+                height: 75px;
+            }
+
+            .voucher-pass-detail-value {
+                display: block;
+            }
+
+            &.voucher-pass-item-selected {
+                flex-wrap: wrap;
+                gap: 8px 12px;
+                padding: 10px 12px;
+                background: var(--showcase-item-background);
+                box-shadow: none;
+
+                .voucher-pass-logo {
+                    align-self: center;
+
+                    .voucher-pass-logo-image {
+                        width: 32px;
+                        height: 32px;
+                    }
+                }
+
+                .voucher-pass-content {
+                    flex: 1 1 150px;
+                    gap: 2px;
+
+                    .voucher-pass-title {
+                        font-size: 16px;
+                        line-height: 22px;
+                    }
+                }
+            }
+        }
+
+        button.voucher-pass-item {
+            width: 100%;
+            cursor: pointer;
+
+            &:focus-visible {
+                outline: 2px solid var(--tc-link);
+                outline-offset: 2px;
+            }
+        }
+    }
+
     @media screen and (max-width: 600px) {
         .voucher-pass-item {
             gap: 12px;

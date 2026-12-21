@@ -5100,11 +5100,11 @@
         "Voornaam: "
     ],
     [
-        "modal_reserve_product.confirm_notes.labels.house_nr",
+        "modal_reserve_product.confirm_notes.labels.house_number",
         "Huisnummer:"
     ],
     [
-        "modal_reserve_product.confirm_notes.labels.house_nr_addition",
+        "modal_reserve_product.confirm_notes.labels.house_number_addition",
         "Huisnummertoevoeging:"
     ],
     [
@@ -5228,11 +5228,11 @@
         "Voornaam"
     ],
     [
-        "modal_reserve_product.fill_notes.labels.house_nr",
+        "modal_reserve_product.fill_notes.labels.house_number",
         "Huisnummer"
     ],
     [
-        "modal_reserve_product.fill_notes.labels.house_nr_addition",
+        "modal_reserve_product.fill_notes.labels.house_number_addition",
         "Huisnummertoevoeging"
     ],
     [
