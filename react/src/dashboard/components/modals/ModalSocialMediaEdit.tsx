@@ -43,6 +43,7 @@ export default function ModalSocialMediaEdit({
             { key: 'facebook', name: 'Facebook' },
             { key: 'twitter', name: 'Twitter' },
             { key: 'youtube', name: 'Youtube' },
+            { key: 'instagram', name: 'Instagram' },
         ].filter((type) => !usedTypes.includes(type.key) || type.key == socialMedia?.type);
     }, [socialMedia?.type, usedTypes]);
 
