@@ -3,7 +3,6 @@ import useAssetUrl from '../../../../../hooks/useAssetUrl';
 import useTranslate from '../../../../../../dashboard/hooks/useTranslate';
 import FundsListItemModel from '../../../../../services/types/FundsListItemModel';
 import Label from '../../../label/Label';
-import useAppConfigs from '../../../../../hooks/useAppConfigs';
 import useFundMeta from '../../../../../hooks/meta/useFundMeta';
 import Voucher from '../../../../../../dashboard/props/models/Voucher';
 import PayoutTransaction from '../../../../../../dashboard/props/models/PayoutTransaction';
@@ -21,8 +20,7 @@ export default function FundsListItemSearch({
     const assetUrl = useAssetUrl();
     const translate = useTranslate();
 
-    const appConfigs = useAppConfigs();
-    const fundMeta = useFundMeta(fund, payouts, vouchers, appConfigs);
+    const fundMeta = useFundMeta(fund, payouts, vouchers);
 
     const onApplySuccess = useCallback(() => {
         document.location.reload();

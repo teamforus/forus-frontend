@@ -185,7 +185,7 @@ export const TopNavbarDesktopMenuUser = () => {
                                 </StateNavLink>
                             )}
 
-                            {(appConfigs.has_fund_requests || authIdentity?.has_fund_requests) && (
+                            {(appConfigs.has_funds_accepting_requests || authIdentity?.has_fund_requests) && (
                                 <StateNavLink
                                     id="fund-requests"
                                     name={WebshopRoutes.FUND_REQUESTS}

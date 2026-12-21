@@ -73,7 +73,7 @@ export default function ProfileMenu({ className }: { className?: string }) {
                 </StateNavLink>
             )}
 
-            {(appConfigs.has_fund_requests || authIdentity?.has_fund_requests) && (
+            {(appConfigs.has_funds_accepting_requests || authIdentity?.has_fund_requests) && (
                 <StateNavLink
                     className="profile-menu-item"
                     name={WebshopRoutes.FUND_REQUESTS}
