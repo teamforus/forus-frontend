@@ -299,7 +299,11 @@ export default function ProductsShow() {
                                             </button>
 
                                             <div className="product-overview-apply">
-                                                {translate('product.labels.dont_have_voucher')}
+                                                {translate(
+                                                    `product.labels.${envData.client_key}.dont_have_voucher`,
+                                                    {},
+                                                    'product.labels.dont_have_voucher',
+                                                )}
                                                 <button
                                                     type="button"
                                                     className="product-overview-apply-link"

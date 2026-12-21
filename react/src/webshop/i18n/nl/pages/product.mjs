@@ -65,6 +65,10 @@ export default {
         remove_from_favorites: 'Verwijder uit favorieten',
         add_to_favorites: 'Toevoegen aan favorieten',
         ideal_logo_alt: 'iDEAL | Wero logo',
+
+        gelrepas: {
+            dont_have_voucher: 'Nog geen Gelrepas?',
+        },
     },
     price: {
         free: 'Gratis',

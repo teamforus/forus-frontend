@@ -142,6 +142,7 @@ export type AppConfigProp = {
     has_physical_cards: boolean;
     has_payouts: boolean;
     has_provider_sign_up?: boolean;
+    has_fund_requests?: boolean;
     announcements: Array<Announcement>;
     auth_page?: {
         title: string;
