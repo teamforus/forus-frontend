@@ -73,14 +73,16 @@ export default function ProfileMenu({ className }: { className?: string }) {
                 </StateNavLink>
             )}
 
-            <StateNavLink
-                className="profile-menu-item"
-                name={WebshopRoutes.FUND_REQUESTS}
-                role="button"
-                aria-current={navigateState?.name == WebshopRoutes.FUND_REQUESTS ? 'page' : null}>
-                {translate('profile_menu.buttons.fund_requests')}
-                <em className="mdi mdi-arrow-right" aria-hidden="true" />
-            </StateNavLink>
+            {(appConfigs.has_funds_accepting_requests || authIdentity?.has_fund_requests) && (
+                <StateNavLink
+                    className="profile-menu-item"
+                    name={WebshopRoutes.FUND_REQUESTS}
+                    role="button"
+                    aria-current={navigateState?.name == WebshopRoutes.FUND_REQUESTS ? 'page' : null}>
+                    {translate('profile_menu.buttons.fund_requests')}
+                    <em className="mdi mdi-arrow-right" aria-hidden="true" />
+                </StateNavLink>
+            )}
 
             {appConfigs.has_payouts && (
                 <StateNavLink

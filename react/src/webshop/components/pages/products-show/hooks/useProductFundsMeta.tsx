@@ -3,7 +3,6 @@ import Fund from '../../../../props/models/Fund';
 import Product from '../../../../props/models/Product';
 import Voucher from '../../../../../dashboard/props/models/Voucher';
 import PayoutTransaction from '../../../../../dashboard/props/models/PayoutTransaction';
-import useAppConfigs from '../../../../hooks/useAppConfigs';
 import useFundMetaBuilder from '../../../../hooks/meta/useFundMetaBuilder';
 import { useProductService } from '../../../../services/ProductService';
 
@@ -13,7 +12,6 @@ export default function useProductFundsMeta(
     vouchers: Array<Voucher>,
     payouts: Array<PayoutTransaction>,
 ) {
-    const appConfigs = useAppConfigs();
     const productService = useProductService();
     const fundMetaBuilder = useFundMetaBuilder();
 
@@ -31,10 +29,9 @@ export default function useProductFundsMeta(
                     funds.find((fund) => fund.id == productFund.id),
                     payouts,
                     vouchers,
-                    appConfigs,
                 ),
                 ...productFund,
             })),
         };
-    }, [product, funds, vouchers, productService, fundMetaBuilder, payouts, appConfigs]);
+    }, [product, funds, vouchers, productService, fundMetaBuilder, payouts]);
 }
