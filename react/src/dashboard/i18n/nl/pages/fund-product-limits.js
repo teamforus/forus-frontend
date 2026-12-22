@@ -38,7 +38,7 @@ export default {
         fund: 'Het fonds waarvoor deze limiet geldt.',
         type: 'Geeft aan op welke producten de limiet wordt toegepast. Bijvoorbeeld: alle producten, alleen geselecteerde producten of alle producten behalve geselecteerde producten.',
         limit_by:
-            'Geeft aan of de limiet geldt voor het aantal verschillende aanbiedingen of voor het totale bedrag van de gereserveerde aanbiedingen.',
+            'Geeft aan of de limiet geldt voor het aantal verschillende aanbiedingen of voor het bedrag dat van het tegoed afgaat.',
         limit: 'Het maximale aantal aanbiedingen of het maximale bedrag dat binnen deze regeling gekozen kan worden. Bijvoorbeeld: bij een limiet van 1 kan er maximaal 1 aanbod gekozen worden.',
         created_at: 'De datum waarop de limiet is aangemaakt.',
         state: 'Geeft aan of de limiet actief of inactief is.',
