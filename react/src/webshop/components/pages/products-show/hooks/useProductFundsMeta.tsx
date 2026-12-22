@@ -1,13 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import useLatestRequest from '../../../../../dashboard/hooks/useLatestRequest';
-import useAppConfigs from '../../../../hooks/useAppConfigs';
 import useFundMetaBuilder from '../../../../hooks/meta/useFundMetaBuilder';
 import type Fund from '../../../../props/models/Fund';
 import type { ProductFund } from '../../../../props/models/Product';
 import { useFundService } from '../../../../services/FundService';
 
 export default function useProductFundsMeta(offers: ProductFund[]) {
-    const appConfigs = useAppConfigs();
     const fundMetaBuilder = useFundMetaBuilder();
 
     const fundService = useFundService();
@@ -18,10 +16,10 @@ export default function useProductFundsMeta(offers: ProductFund[]) {
         const byId = new Map(funds?.map((fund) => [fund.id, fund]));
 
         return offers.map((offer) => ({
-            ...fundMetaBuilder(byId.get(offer.id), [], [], appConfigs),
+            ...fundMetaBuilder(byId.get(offer.id), [], []),
             ...offer,
         }));
-    }, [appConfigs, fundMetaBuilder, funds, offers]);
+    }, [fundMetaBuilder, funds, offers]);
 
     const runFundsRequest = useLatestRequest();
 

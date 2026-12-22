@@ -5,6 +5,7 @@ import useTranslate from '../../../../../dashboard/hooks/useTranslate';
 import type Voucher from '../../../../../dashboard/props/models/Voucher';
 import useAuthIdentity from '../../../../hooks/useAuthIdentity';
 import useBankAccountsForPayout from '../../../../hooks/useBankAccountsForPayout';
+import useEnvData from '../../../../hooks/useEnvData';
 import usePayoutButtonVouchers from '../../../../hooks/usePayoutButtonVouchers';
 import { useNavigateState } from '../../../../modules/state_router/Router';
 import { WebshopRoutes } from '../../../../modules/state_router/RouterBuilder';
@@ -15,6 +16,7 @@ import ModalVoucherPayout from '../../../modals/ModalVoucherPayout';
 
 export default function ProductPayoutActions({ product, onShowFunds }: { product: Product; onShowFunds: () => void }) {
     const openModal = useOpenModal();
+    const envData = useEnvData();
     const translate = useTranslate();
     const authIdentity = useAuthIdentity();
     const navigateState = useNavigateState();
@@ -61,7 +63,11 @@ export default function ProductPayoutActions({ product, onShowFunds }: { product
 
                 {product.funds.length > 0 && (
                     <div className="product-overview-apply">
-                        {translate('product.labels.dont_have_voucher')}
+                        {translate(
+                            `product.labels.${envData.client_key}.dont_have_voucher`,
+                            {},
+                            'product.labels.dont_have_voucher',
+                        )}
                         <button type="button" className="product-overview-apply-link" onClick={onShowFunds}>
                             {translate('product.labels.request_one_now')}
                             <em className="mdi mdi-chevron-right" aria-hidden="true" />

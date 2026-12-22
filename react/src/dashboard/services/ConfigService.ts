@@ -32,7 +32,6 @@ export type AppConfigProp = {
             allowPrevalidations: boolean;
             allowValidationRequests: boolean;
             criteria: boolean;
-            fund_requests: boolean;
             formula_products: boolean;
         };
         products: {
@@ -143,6 +142,7 @@ export type AppConfigProp = {
     has_physical_cards: boolean;
     has_payouts: boolean;
     has_provider_sign_up?: boolean;
+    has_funds_accepting_requests?: boolean;
     announcements: Array<Announcement>;
     auth_page?: {
         title: string;
@@ -196,7 +196,6 @@ export type AppConfigProp = {
         lon?: number;
         lat?: number;
     };
-    funds?: { list: boolean; fund_requests: boolean };
     banner?: Media;
     implementation?: {
         name?: string;
