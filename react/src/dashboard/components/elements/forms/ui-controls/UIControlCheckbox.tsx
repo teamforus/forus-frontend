@@ -9,6 +9,7 @@ export default function UIControlCheckbox({
     value = '',
     checked,
     slim = false,
+    small = false,
     className = '',
     disabled = false,
     dataDusk = null,
@@ -20,6 +21,7 @@ export default function UIControlCheckbox({
     label?: string;
     value?: string;
     slim?: boolean;
+    small?: boolean;
     checked?: boolean;
     className?: string;
     disabled?: boolean;
@@ -42,6 +44,7 @@ export default function UIControlCheckbox({
                 'ui-control',
                 'ui-control-checkbox',
                 className,
+                small && 'ui-control-checkbox-sm',
                 slim && 'ui-control-checkbox-slim',
                 disabled && 'disabled',
             )}>

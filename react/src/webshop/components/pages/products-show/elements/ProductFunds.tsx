@@ -1,48 +1,26 @@
-import React, { Fragment, useCallback, useMemo } from 'react';
-import Fund from '../../../../props/models/Fund';
-import Voucher from '../../../../../dashboard/props/models/Voucher';
-import Product, { ProductFund } from '../../../../props/models/Product';
+import React, { Fragment, useCallback } from 'react';
+import type { ProductFund } from '../../../../props/models/Product';
 import StateNavLink from '../../../../modules/state_router/StateNavLink';
-import useEnvData from '../../../../hooks/useEnvData';
 import useShowTakenByPartnerModal from '../../../../services/helpers/useShowTakenByPartnerModal';
 import { useFundService } from '../../../../services/FundService';
 import { useNavigateState } from '../../../../modules/state_router/Router';
+import useWalletRoutes from '../../../../hooks/useWalletRoutes';
 import useTranslate from '../../../../../dashboard/hooks/useTranslate';
 import useAssetUrl from '../../../../hooks/useAssetUrl';
-import PayoutTransaction from '../../../../../dashboard/props/models/PayoutTransaction';
 import classNames from 'classnames';
 import { WebshopRoutes } from '../../../../modules/state_router/RouterBuilder';
 import useProductFundsMeta from '../hooks/useProductFundsMeta';
-import useReserveProduct from '../hooks/useReserveProduct';
 
-export default function ProductFunds({
-    product,
-    funds,
-    payouts = [],
-    vouchers = [],
-}: {
-    funds: Array<Fund>;
-    product: Product;
-    payouts: Array<PayoutTransaction>;
-    vouchers: Array<Voucher>;
-}) {
-    const envData = useEnvData();
-
+export default function ProductFunds({ funds }: { funds: ProductFund[] }) {
     const assetUrl = useAssetUrl();
     const translate = useTranslate();
+    const [walletRoute] = useWalletRoutes();
     const navigateState = useNavigateState();
-
     const showTakenByPartnerModal = useShowTakenByPartnerModal();
 
     const fundService = useFundService();
-    const reserveProduct = useReserveProduct(product);
-    const productMeta = useProductFundsMeta(product, funds, vouchers, payouts);
 
-    const onlyAvailableFunds = useMemo(() => envData?.config?.flags?.productDetailsOnlyAvailableFunds, [envData]);
-
-    const listFunds = useMemo(() => {
-        return productMeta?.funds.filter((fund) => !onlyAvailableFunds || fund.meta.isReservationAvailable);
-    }, [onlyAvailableFunds, productMeta?.funds]);
+    const { listFunds, loading } = useProductFundsMeta(funds);
 
     const requestFund = useCallback(
         (fund: ProductFund) => {
@@ -60,16 +38,8 @@ export default function ProductFunds({
         [fundService, navigateState, showTakenByPartnerModal],
     );
 
-    if (productMeta?.funds?.length === 0) {
-        return null;
-    }
-
-    if (onlyAvailableFunds && !productMeta?.hasReservableFunds) {
-        return null;
-    }
-
     return (
-        <div className="product-funds-list">
+        <div className="product-funds-list" data-dusk="productFunds">
             {listFunds.map((fund) => (
                 <div key={fund.id} className="product-funds-item" data-dusk={`listFundsRow${fund.id}`}>
                     <div className="product-funds-item-media">
@@ -140,18 +110,16 @@ export default function ProductFunds({
                                 </div>
                             </div>
                         </div>
-                        <div className="product-funds-item-actions">
-                            {fund.meta.isReservationAvailable && (
-                                <button
-                                    type={'button'}
-                                    className="button button-dark button-sm button-flat"
-                                    onClick={() => reserveProduct(fund)}
-                                    aria-label={translate('product.buttons.buy_label')}
-                                    aria-haspopup="dialog"
-                                    data-dusk="reserveProduct">
-                                    {translate('product.buttons.buy')}
+                        <div
+                            className="product-funds-item-actions"
+                            data-dusk={loading ? undefined : 'fundActionsReady'}>
+                            {loading && (
+                                <button type="button" className="button button-primary button-sm" disabled>
+                                    <em className="mdi mdi-loading mdi-spin icon-start" aria-hidden="true" />
+                                    {translate('reservation.details.loading')}
                                 </button>
                             )}
+
                             {fund.external_link_text && fund.external_link_url && (
                                 <a
                                     className={classNames(
@@ -167,6 +135,7 @@ export default function ProductFunds({
                                     <em className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
                                 </a>
                             )}
+
                             {fund.showRequestButton && (
                                 <StateNavLink
                                     name={WebshopRoutes.FUND_ACTIVATE}
@@ -177,16 +146,17 @@ export default function ProductFunds({
                                     <em className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
                                 </StateNavLink>
                             )}
+
                             {fund.showPendingButton && (
                                 <StateNavLink
                                     name={WebshopRoutes.FUND_REQUESTS}
-                                    params={{ id: fund.id }}
                                     className="button button-primary-outline button-sm"
                                     dataDusk="fundRequests">
                                     {translate('funds.buttons.is_pending')}
                                 </StateNavLink>
                             )}
-                            {fund.showActivateButton && (
+
+                            {fund.showActivateButton && !fund.showPendingButton && (
                                 <button
                                     type="button"
                                     className="button button-primary button-sm"
@@ -196,35 +166,17 @@ export default function ProductFunds({
                                     <em className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
                                 </button>
                             )}
-                            {fund.alreadyReceived && !fund.meta.isReservationAvailable && (
-                                <Fragment>
-                                    {fund.hasVouchers ? (
-                                        <StateNavLink
-                                            name={WebshopRoutes.VOUCHER}
-                                            params={{ number: fund.vouchers[0].number }}
-                                            dataDusk="voucherButton"
-                                            className="button button-primary button-sm">
-                                            {translate(
-                                                `funds.buttons.${fund.key}.already_received`,
-                                                {},
-                                                'funds.buttons.already_received',
-                                            )}
 
-                                            <em className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
-                                        </StateNavLink>
-                                    ) : (
-                                        <Fragment>
-                                            <div className="product-funds-item-details-prop-label">
-                                                {translate('product.funds.not_available_label')}
-                                            </div>
-                                            <div
-                                                className="product-funds-item-details-prop-value"
-                                                data-dusk="notAvailable">
-                                                {translate('product.funds.not_available_value')}
-                                            </div>
-                                        </Fragment>
-                                    )}
-                                </Fragment>
+                            {fund.alreadyReceived && (
+                                <StateNavLink
+                                    name={walletRoute}
+                                    dataDusk="walletButton"
+                                    className="button button-primary button-sm">
+                                    {walletRoute === WebshopRoutes.VOUCHER_PASSES
+                                        ? translate('voucher_passes.title')
+                                        : translate('vouchers.title')}
+                                    <em className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
+                                </StateNavLink>
                             )}
                         </div>
                     </div>

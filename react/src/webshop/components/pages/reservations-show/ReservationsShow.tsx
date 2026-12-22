@@ -2,7 +2,10 @@ import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'reac
 import BlockShowcaseProfile from '../../elements/block-showcase/BlockShowcaseProfile';
 import StateNavLink from '../../../modules/state_router/StateNavLink';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
-import useSetProgress from '../../../../dashboard/hooks/useSetProgress';
+import useLatestRequestWithProgress from '../../../../dashboard/hooks/useLatestRequestWithProgress';
+import usePushDanger from '../../../../dashboard/hooks/usePushDanger';
+import type { ResponseError } from '../../../../dashboard/props/ApiResponses';
+import useAuthIdentity from '../../../hooks/useAuthIdentity';
 import Reservation from '../../../../dashboard/props/models/Reservation';
 import { useProductReservationService } from '../../../services/ProductReservationService';
 import { useParams } from 'react-router';
@@ -23,9 +26,8 @@ export default function ReservationsShow() {
 
     const assetUrl = useAssetUrl();
     const translate = useTranslate();
-    const setProgress = useSetProgress();
-    const cancelReservation = useCancelReservation();
-    const payReservationExtra = usePayReservationExtra();
+    const identity = useAuthIdentity();
+    const pushDanger = usePushDanger();
     const composeStateAndExpires = useComposeStateAndExpires();
 
     const productReservationService = useProductReservationService();
@@ -35,10 +37,6 @@ export default function ReservationsShow() {
     const [showLoadingBtn, setShowLoadingBtn] = useState(false);
     const [showReservationRefunds, setShowReservationRefunds] = useState(true);
     const [showReservationExtraAmount, setShowReservationExtraAmount] = useState(true);
-
-    const isCheckout = useMemo(() => {
-        return checkout && reservation?.extra_payment?.is_pending;
-    }, [reservation?.extra_payment?.is_pending, checkout]);
 
     const stateData = useMemo(() => {
         return reservation ? composeStateAndExpires(reservation) : null;
@@ -52,30 +50,69 @@ export default function ReservationsShow() {
         return reservation?.custom_fields?.filter((field) => field.reservation_field.fillable_by === 'provider');
     }, [reservation?.custom_fields]);
 
-    const fetchReservation = useCallback(async () => {
-        setProgress(0);
+    const runLatestRequest = useLatestRequestWithProgress();
 
-        return productReservationService
-            .read(parseInt(id))
-            .then((res) => setReservation(res.data.data))
-            .finally(() => setProgress(100));
-    }, [id, productReservationService, setProgress]);
+    const fetchReservation = useCallback(
+        ({
+            initial = false,
+            onPollError,
+        }: { initial?: boolean; onPollError?: (error: ResponseError) => void } = {}) => {
+            runLatestRequest((config) => productReservationService.read(Number(id), config), {
+                onSuccess: ({ data }) => {
+                    setReservation(data.data);
 
-    useEffect(() => {
-        fetchReservation().then();
+                    setShowLoadingBtn(
+                        initial && checkout && data.data.state === 'waiting' && data.data.extra_payment?.is_pending,
+                    );
+                },
+                onError: (error: ResponseError) => {
+                    if (onPollError && (error.status === 0 || error.status === 408 || error.status >= 500)) {
+                        onPollError(error);
+                        return;
+                    }
+
+                    setReservation(null);
+                    setShowLoadingBtn(false);
+                    pushDanger(translate('push.error'), error.data?.message);
+                },
+            });
+        },
+        [checkout, id, productReservationService, pushDanger, runLatestRequest, translate],
+    );
+
+    const reloadReservation = useCallback(() => {
+        setReservation(null);
+        setShowLoadingBtn(false);
+        fetchReservation({ initial: true });
     }, [fetchReservation]);
 
+    const payReservationExtra = usePayReservationExtra(reloadReservation);
+    const cancelReservation = useCancelReservation(fetchReservation, reloadReservation);
+
+    useEffect(reloadReservation, [reloadReservation, identity]);
+
     useEffect(() => {
-        if (isCheckout) {
-            setShowLoadingBtn(true);
-
-            const timeout = window.setTimeout(() => {
-                fetchReservation().then(() => setShowLoadingBtn(false));
-            }, 5000);
-
-            return () => window.clearTimeout(timeout);
+        if (!checkout || reservation?.state !== 'waiting' || !reservation.extra_payment?.is_pending) {
+            return;
         }
-    }, [fetchReservation, isCheckout]);
+
+        let reported = false;
+
+        const onPollError = (error: ResponseError) => {
+            if (!reported) {
+                pushDanger(translate('push.error'), error.data?.message);
+                reported = true;
+            }
+
+            timeout = window.setTimeout(poll, 5000);
+        };
+
+        const poll = () => fetchReservation({ onPollError });
+
+        let timeout = window.setTimeout(poll, 5000);
+
+        return () => window.clearTimeout(timeout);
+    }, [checkout, fetchReservation, pushDanger, reservation, translate]);
 
     const hasExtraPayment = Number(reservation?.amount_extra) > 0;
 
@@ -111,7 +148,9 @@ export default function ReservationsShow() {
                                             <h1 className="reservation-title">
                                                 {translate('reservation.details.title')}
                                             </h1>
-                                            <Label type={stateData.stateClass}>{stateData.stateText}</Label>
+                                            <Label type={stateData.stateClass} dusk={stateData.stateDusk}>
+                                                {stateData.stateText}
+                                            </Label>
                                         </div>
                                         <div className="block block-key-value-list block-key-value-list-pane">
                                             <div className="block-key-value-list-item">
@@ -155,7 +194,7 @@ export default function ReservationsShow() {
                                                     </div>
                                                     <div
                                                         className="key-value-list-item-value"
-                                                        data-dusk="reservationOverviewCode">
+                                                        data-dusk="reservationOverviewVoucherAmount">
                                                         {reservation.amount_voucher_locale}
                                                     </div>
                                                 </div>
@@ -250,6 +289,7 @@ export default function ReservationsShow() {
                                                 !showLoadingBtn && (
                                                     <button
                                                         className="button button-light button-sm"
+                                                        data-dusk="btnCancelReservation"
                                                         onClick={(e) => cancelReservation(e, reservation)}>
                                                         <em className="mdi mdi-trash-can-outline icon-start" />
                                                         {translate('reservation.labels.cancel')}
@@ -266,7 +306,7 @@ export default function ReservationsShow() {
                                             )}
 
                                             {showLoadingBtn && (
-                                                <button className="button button-primary button-sm" disabled={true}>
+                                                <button className="button button-primary button-sm" disabled>
                                                     <em className="mdi mdi-loading mdi-spin icon-start" />
                                                     {translate('reservation.details.loading')}
                                                 </button>

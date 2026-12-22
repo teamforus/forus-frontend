@@ -32,7 +32,7 @@ export default function CmsBlocksItemLink({ block }: { block: ImplementationPage
                         {block.button_text}
                         <div className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
                     </span>
-                    <span className="button button-text button-text-primary fund-button-link">{block.button_text}</span>
+                    <span className="button button-text fund-button-link">{block.button_text}</span>
                 </div>
             </div>
         </a>

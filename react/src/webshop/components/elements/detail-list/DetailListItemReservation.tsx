@@ -31,13 +31,12 @@ export default function DetailListItemReservation({ reservation }: { reservation
 
             <div className="detail-list-item-details">
                 <div className="detail-list-item-title">
-                    {reservation.can_view_detail ? (
-                        <StateNavLink name={WebshopRoutes.RESERVATION} params={{ id: reservation.id }}>
-                            #{reservation.code}
-                        </StateNavLink>
-                    ) : (
-                        `#${reservation.code}`
-                    )}
+                    <StateNavLink
+                        name={WebshopRoutes.RESERVATION}
+                        params={{ id: reservation.id }}
+                        dataDusk={`passReservation${reservation.id}`}>
+                        #{reservation.code}
+                    </StateNavLink>
                     {' · '}
                     {product.name}
                 </div>

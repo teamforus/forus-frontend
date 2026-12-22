@@ -50,7 +50,7 @@ export default {
         status: 'Status',
         refunded: 'Terugbetaald',
         date: 'Datum',
-        amount: 'Zelf bijbetaal',
+        amount: 'Bijbetaling',
         method: 'Methode',
     },
     extra_amount_refund: {
