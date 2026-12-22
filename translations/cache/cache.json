@@ -436,16 +436,12 @@
         "In welke gemeente woon je?"
     ],
     [
-        "auth.header.digid.title",
-        "Inloggen met DigiD"
-    ],
-    [
         "auth.logout",
         "Uitloggen"
     ],
     [
         "auth.options.digid.description",
-        "Open DigiD inlogscherm"
+        "Inloggen"
     ],
     [
         "auth.options.digid.title",
@@ -1209,7 +1205,7 @@
     ],
     [
         "fund_activate.options.digid.description",
-        "Open het DigiD inlogscherm"
+        "Inloggen"
     ],
     [
         "fund_activate.options.digid.title",
@@ -5004,28 +5000,8 @@
         "Reservering annuleren"
     ],
     [
-        "modal_product_reserve_extra_payment.buttons.adjust",
-        "Terug"
-    ],
-    [
-        "modal_product_reserve_extra_payment.buttons.submit",
-        "Bevestigen"
-    ],
-    [
-        "modal_product_reserve_extra_payment.header.subtitle",
-        "Bijbetalingen worden gedaan via IDeal."
-    ],
-    [
-        "modal_product_reserve_extra_payment.header.title",
-        "Kies een bank"
-    ],
-    [
         "modal_reserve_product.add_email",
         "Toevoegen"
-    ],
-    [
-        "modal_reserve_product.buttons.adjust",
-        "Terug"
     ],
     [
         "modal_reserve_product.buttons.back",
@@ -5034,10 +5010,6 @@
     [
         "modal_reserve_product.buttons.cancel",
         "Annuleren"
-    ],
-    [
-        "modal_reserve_product.buttons.confirm",
-        "Bevestigen"
     ],
     [
         "modal_reserve_product.buttons.go_to_reservation",
@@ -5056,24 +5028,52 @@
         "Overslaan"
     ],
     [
-        "modal_reserve_product.buttons.submit",
-        "Indienen"
-    ],
-    [
         "modal_reserve_product.cancel",
         "Annuleren"
+    ],
+    [
+        "modal_reserve_product.change_pass",
+        "Andere pas kiezen"
     ],
     [
         "modal_reserve_product.choose_credit",
         "Kies het tegoed om mee te betalen"
     ],
     [
+        "modal_reserve_product.choose_linked_voucher",
+        "Kies een tegoed van deze pas"
+    ],
+    [
+        "modal_reserve_product.choose_pass",
+        "Kies een pas"
+    ],
+    [
+        "modal_reserve_product.choose_pass_description",
+        "Kies eerst een pas en daarna een bijbehorend tegoed."
+    ],
+    [
+        "modal_reserve_product.choose_pass_or_voucher",
+        "Kies eerst een pas en daarna een bijbehorend tegoed. Of kies direct een eigen tegoed."
+    ],
+    [
+        "modal_reserve_product.choose_voucher_description",
+        "Kies een tegoed voor deze reservering."
+    ],
+    [
+        "modal_reserve_product.choose_voucher_or_pass",
+        "Kies een eigen tegoed of gebruik een pas om de bijbehorende tegoeden te bekijken."
+    ],
+    [
+        "modal_reserve_product.clear_address",
+        "Velden leeg maken"
+    ],
+    [
         "modal_reserve_product.close",
         "Sluiten"
     ],
     [
-        "modal_reserve_product.confirm_notes.buttons.adjust",
-        "Terug"
+        "modal_reserve_product.confirm_and_pay",
+        "Bevestigen en betalen"
     ],
     [
         "modal_reserve_product.confirm_notes.buttons.submit",
@@ -5081,55 +5081,11 @@
     ],
     [
         "modal_reserve_product.confirm_notes.header.title",
-        "Bevestig uw reservering"
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.birth_date",
-        "Geboortedatum: "
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.city",
-        "Plaats:"
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.empty",
-        "Leeg"
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.first_name",
-        "Voornaam: "
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.house_number",
-        "Huisnummer:"
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.house_number_addition",
-        "Huisnummertoevoeging:"
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.last_name",
-        "Achternaam: "
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.notes",
-        "Opmerking: "
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.phone",
-        "Telefoonnummer: "
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.postal_code",
-        "Postcode:"
-    ],
-    [
-        "modal_reserve_product.confirm_notes.labels.street",
-        "Straat:"
+        "Bevestig de reservering"
     ],
     [
         "modal_reserve_product.confirm_notes.modal_section.title",
-        "Controleer uw gegevens:"
+        "Controleer de gegevens."
     ],
     [
         "modal_reserve_product.description_formal",
@@ -5149,67 +5105,35 @@
     ],
     [
         "modal_reserve_product.email_setup_description",
-        "Voeg uw e-mailadres toe om berichten te kunnen ontvangen."
+        "Voeg een e-mailadres toe om berichten te ontvangen."
     ],
     [
         "modal_reserve_product.email_setup_title",
         "E-mailadres toevoegen"
     ],
     [
-        "modal_reserve_product.error.close",
-        "Sluiten"
-    ],
-    [
         "modal_reserve_product.error.description",
         "Kon de reservering niet voltooien. Probeer het later opnieuw."
     ],
     [
-        "modal_reserve_product.error.title",
-        "Fout!"
-    ],
-    [
-        "modal_reserve_product.extra_payment_description",
-        "Bijbetalen"
+        "modal_reserve_product.error.form_changed",
+        "De aanbieder heeft het reserveringsformulier gewijzigd. Start de reservering opnieuw."
     ],
     [
         "modal_reserve_product.extra_payment.external_link",
         "De link leidt naar een externe website."
     ],
     [
-        "modal_reserve_product.extra_payment.extra_payment",
-        "Zelf bijbetalen"
-    ],
-    [
-        "modal_reserve_product.extra_payment.header.subtitle",
-        "U moet bijbetalen om uw reservering te voltooien."
-    ],
-    [
-        "modal_reserve_product.extra_payment.header.title",
-        "Bijbetalen"
-    ],
-    [
-        "modal_reserve_product.extra_payment.offer_cost",
-        "De kosten voor het aanbod"
-    ],
-    [
-        "modal_reserve_product.extra_payment.remaining_credit",
-        "Resterend op het tegoed"
-    ],
-    [
         "modal_reserve_product.fill_notes.header.subtitle",
-        "{{provider_name}} vul uw gegevens in voor het maken van een reservering."
+        "{{provider_name}} heeft deze gegevens nodig voor de reservering."
     ],
     [
         "modal_reserve_product.fill_notes.header.title",
-        "Vul uw gegevens in"
+        "Vul de gegevens in"
     ],
     [
         "modal_reserve_product.fill_notes.labels.address",
         "Adres"
-    ],
-    [
-        "modal_reserve_product.fill_notes.labels.address_optional",
-        "Adres (optioneel)"
     ],
     [
         "modal_reserve_product.fill_notes.labels.birth_date",
@@ -5268,56 +5192,184 @@
         "Max. 400 tekens"
     ],
     [
-        "modal_reserve_product.fill_notes.placeholders.address",
-        "Adres"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.birth_date",
-        "Geboortedatum"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.city",
-        "Plaats"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.first_name",
-        "Voornaam"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.last_name",
-        "Achternaam"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.notes",
-        "Opmerking"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.phone",
-        "Telefoonnummer"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.postal_code",
-        "Postcode"
-    ],
-    [
-        "modal_reserve_product.fill_notes.placeholders.street",
-        "Straat"
-    ],
-    [
         "modal_reserve_product.header.title",
         "Maak een reservering"
     ],
     [
-        "modal_reserve_product.multiple_vouchers_warning",
-        "Sommige van uw tegoeden hebben niet voldoende saldo. Door een van deze vouchers te gebruiken, moet u het ontbrekende bedrag aan het einde van de reservering bijbetalen."
+        "modal_reserve_product.holder_address",
+        "Adres van de pashouder"
     ],
     [
-        "modal_reserve_product.single_voucher_warning",
-        "Er is onvoldoende saldo op uw tegoed, u moet het ontbrekende bedrag aan het einde van de reservering bijbetalen via een van de beschikbare betaalmethoden."
+        "modal_reserve_product.holder_description",
+        "{{provider_name}} heeft de gegevens van de pashouder nodig voor deze reservering."
+    ],
+    [
+        "modal_reserve_product.holder_details",
+        "Vul de gegevens van de pashouder in"
+    ],
+    [
+        "modal_reserve_product.my_address",
+        "Mijn adresgegevens"
+    ],
+    [
+        "modal_reserve_product.no_holder_address",
+        "Voor deze pas is geen adres bekend. Sla deze stap over."
+    ],
+    [
+        "modal_reserve_product.not_shared",
+        "Niet gedeeld"
+    ],
+    [
+        "modal_reserve_product.optional_address_title",
+        "{{title}} (optioneel)"
+    ],
+    [
+        "modal_reserve_product.postal_address",
+        "Postadres"
+    ],
+    [
+        "modal_reserve_product.pricing.at_checkout",
+        "Wordt bij het afrekenen bepaald"
+    ],
+    [
+        "modal_reserve_product.pricing.balance",
+        "Beschikbaar op dit tegoed"
+    ],
+    [
+        "modal_reserve_product.pricing.checkout_explanation",
+        "De aanbieder bevestigt de definitieve prijs bij het afrekenen."
+    ],
+    [
+        "modal_reserve_product.pricing.covered",
+        "Van dit tegoed"
+    ],
+    [
+        "modal_reserve_product.pricing.covered_explanation",
+        "U betaalt het volledige bedrag met dit tegoed."
+    ],
+    [
+        "modal_reserve_product.pricing.covered_explanation_informal",
+        "Je betaalt het volledige bedrag met dit tegoed."
+    ],
+    [
+        "modal_reserve_product.pricing.discount",
+        "Korting"
+    ],
+    [
+        "modal_reserve_product.pricing.discount_explanation",
+        "Bij het afrekenen verrekent de aanbieder de korting van {{discount}} en bevestigt de definitieve prijs."
+    ],
+    [
+        "modal_reserve_product.pricing.free_explanation",
+        "Deze reservering is gratis."
+    ],
+    [
+        "modal_reserve_product.pricing.method",
+        "Betaalwijze"
+    ],
+    [
+        "modal_reserve_product.pricing.online_explanation",
+        "U betaalt het volledige bedrag van {{amount}} online."
+    ],
+    [
+        "modal_reserve_product.pricing.online_explanation_informal",
+        "Je betaalt het volledige bedrag van {{amount}} online."
+    ],
+    [
+        "modal_reserve_product.pricing.pay_online",
+        "Online te betalen"
+    ],
+    [
+        "modal_reserve_product.pricing.pay_provider",
+        "Te betalen aan de aanbieder"
+    ],
+    [
+        "modal_reserve_product.pricing.price",
+        "Prijs met dit tegoed"
+    ],
+    [
+        "modal_reserve_product.pricing.provider",
+        "Rechtstreeks aan de aanbieder"
+    ],
+    [
+        "modal_reserve_product.pricing.provider_explanation",
+        "U betaalt {{amount}} rechtstreeks aan de aanbieder wanneer u uw reservering gebruikt."
+    ],
+    [
+        "modal_reserve_product.pricing.provider_explanation_informal",
+        "Je betaalt {{amount}} rechtstreeks aan de aanbieder wanneer je je reservering gebruikt."
+    ],
+    [
+        "modal_reserve_product.pricing.split_explanation",
+        "U betaalt {{covered}} met dit tegoed. De resterende {{amount}} betaalt u online."
+    ],
+    [
+        "modal_reserve_product.pricing.split_explanation_informal",
+        "Je betaalt {{covered}} met dit tegoed. De resterende {{amount}} betaal je online."
+    ],
+    [
+        "modal_reserve_product.pricing.voucher",
+        "Met dit tegoed"
+    ],
+    [
+        "modal_reserve_product.privacy_notice",
+        "Als u reserveert, gaat u ermee akkoord dat wij uw gegevens delen met de aanbieder."
+    ],
+    [
+        "modal_reserve_product.privacy_notice_informal",
+        "Als je reserveert, ga je ermee akkoord dat wij je gegevens delen met de aanbieder."
+    ],
+    [
+        "modal_reserve_product.profile_incomplete",
+        "Sommige gegevens van de pashouder ontbreken of kloppen niet. Neem contact op met {{sponsor}}, de organisatie die deze pas heeft uitgegeven."
+    ],
+    [
+        "modal_reserve_product.registered_address",
+        "Woonadres"
+    ],
+    [
+        "modal_reserve_product.remaining_uses",
+        "Nog {{count}} keer te gebruiken"
+    ],
+    [
+        "modal_reserve_product.reservation_blocked",
+        "Reserveren met deze pas is niet mogelijk"
+    ],
+    [
+        "modal_reserve_product.save_address",
+        "Dit adres opslaan in mijn profiel"
+    ],
+    [
+        "modal_reserve_product.selected_pass",
+        "Geselecteerde pas"
+    ],
+    [
+        "modal_reserve_product.selection_description",
+        "Controleer het tegoed en de prijs."
+    ],
+    [
+        "modal_reserve_product.shared_confirmation",
+        "Bevestig de reservering voor de pashouder"
+    ],
+    [
+        "modal_reserve_product.shared_notice",
+        "De aanbieder ontvangt de gegevens die u namens de pashouder invult."
+    ],
+    [
+        "modal_reserve_product.shared_notice_informal",
+        "De aanbieder ontvangt de gegevens die je namens de pashouder invult."
+    ],
+    [
+        "modal_reserve_product.shared_with_me",
+        "Met mij gedeeld"
     ],
     [
         "modal_reserve_product.skip",
         "Overslaan"
+    ],
+    [
+        "modal_reserve_product.skip_birth_date",
+        "Geboortedatum niet delen"
     ],
     [
         "modal_reserve_product.success.close",
@@ -5325,15 +5377,47 @@
     ],
     [
         "modal_reserve_product.success.description",
-        "Uw reservering is gemaakt."
+        "De reservering is gemaakt."
     ],
     [
         "modal_reserve_product.success.title",
         "Het is gelukt!"
     ],
     [
-        "modal_reserve_product.voucher_image_alt",
-        "Tegoeden"
+        "modal_reserve_product.summary.offer",
+        "Aanbod"
+    ],
+    [
+        "modal_reserve_product.summary.payment",
+        "Betaling"
+    ],
+    [
+        "modal_reserve_product.summary.provider",
+        "Van: {{provider}}"
+    ],
+    [
+        "modal_reserve_product.summary.shared_details",
+        "Gegevens die de aanbieder ontvangt"
+    ],
+    [
+        "modal_reserve_product.summary.via",
+        "Via: {{pass}}"
+    ],
+    [
+        "modal_reserve_product.update_address",
+        "Dit adres ook in mijn profiel bijwerken"
+    ],
+    [
+        "modal_reserve_product.use_pass",
+        "Pas gebruiken"
+    ],
+    [
+        "modal_reserve_product.use_voucher",
+        "Mijn tegoed gebruiken"
+    ],
+    [
+        "modal_reserve_product.your_selection",
+        "Gekozen tegoed"
     ],
     [
         "modal.buttons.cancel",
@@ -5782,6 +5866,14 @@
     [
         "page_state_titles.voucher",
         "Uw tegoed - {{fund_name}}{{pageTitleSuffix}}"
+    ],
+    [
+        "page_state_titles.voucher-pass",
+        "Mijn pas{{pageTitleSuffix}}"
+    ],
+    [
+        "page_state_titles.voucher-passes",
+        "Mijn passen{{pageTitleSuffix}}"
     ],
     [
         "page_state_titles.vouchers",
@@ -6772,16 +6864,16 @@
         "Hebt u al aan de aanbieder betaald? Neem dan contact op met de aanbieder voor een terugbetaling. Bij annulering krijgt u dit bedrag niet automatisch terug."
     ],
     [
+        "product_payment.checkout_external",
+        "De aanbieder bepaalt de definitieve prijs bij het afrekenen. U betaalt rechtstreeks aan de aanbieder."
+    ],
+    [
+        "product_payment.checkout_voucher",
+        "De aanbieder bepaalt de definitieve prijs bij het afrekenen. U betaalt met uw tegoed. Als uw tegoed niet voldoende is, moet u mogelijk bijbetalen."
+    ],
+    [
         "product_payment.choose_voucher",
         "Kies het tegoed"
-    ],
-    [
-        "product_payment.confirm_amount",
-        "U betaalt <strong>{{amount}}</strong> rechtstreeks aan de aanbieder."
-    ],
-    [
-        "product_payment.description",
-        "Met uw tegoed reserveert u dit aanbod. U betaalt rechtstreeks aan de aanbieder."
     ],
     [
         "product_payment.external",
@@ -6798,6 +6890,10 @@
     [
         "product_payment.external_received",
         "Betaald aan de aanbieder"
+    ],
+    [
+        "product_payment.price_at_checkout",
+        "Prijs wordt bij het afrekenen bepaald"
     ],
     [
         "product_payment.source",
@@ -6828,10 +6924,6 @@
         "Reserveren"
     ],
     [
-        "product.buttons.buy_label",
-        "Open Reserveringsformulier"
-    ],
-    [
         "product.buttons.groningen.request",
         "Aanvragen"
     ],
@@ -6848,24 +6940,16 @@
         "Activeren"
     ],
     [
+        "product.buttons.see_all_fund_options",
+        "Bekijk alle tegoeden voor dit aanbod"
+    ],
+    [
+        "product.buttons.show_applicable_funds",
+        "Bekijk welke tegoeden u kunt gebruiken"
+    ],
+    [
         "product.discount",
         "{{value}} korting"
-    ],
-    [
-        "product.funds.fund",
-        "Tegoed:"
-    ],
-    [
-        "product.funds.not_available_label",
-        "Reservering"
-    ],
-    [
-        "product.funds.not_available_value",
-        "Niet beschikbaar"
-    ],
-    [
-        "product.funds.title",
-        "Tegoeden"
     ],
     [
         "product.labels.add_to_favorites",
@@ -6876,16 +6960,8 @@
         "Let op!"
     ],
     [
-        "product.labels.buy_now",
-        "Kies dit aanbod"
-    ],
-    [
         "product.labels.category",
         "Categorie:"
-    ],
-    [
-        "product.labels.choose_credit",
-        "Kies het tegoed"
     ],
     [
         "product.labels.collapse_section",
@@ -6946,6 +7022,10 @@
     [
         "product.labels.funds_card_title",
         "Informatie over tegoeden"
+    ],
+    [
+        "product.labels.gelrepas.dont_have_voucher",
+        "Nog geen Gelrepas?"
     ],
     [
         "product.labels.how_can_i_pay",
@@ -7074,6 +7154,10 @@
     [
         "product.price.payout",
         "Uitbetaling"
+    ],
+    [
+        "product.reservation_options_unavailable",
+        "We konden niet controleren of u dit aanbod kunt reserveren. Probeer het later opnieuw."
     ],
     [
         "product.tooltip",
@@ -7789,11 +7873,11 @@
     ],
     [
         "push_notification_group.hide_notifications",
-        "Hide +{{ count }} notifications"
+        "Verberg extra meldingen ({{ count }})"
     ],
     [
         "push_notification_group.show_notifications",
-        "Show +{{ count }} notifications"
+        "Toon extra meldingen ({{ count }})"
     ],
     [
         "push.deleted",
@@ -8296,6 +8380,10 @@
         "Bericht van de aanbieder:"
     ],
     [
+        "reservation.details.labels.extra_payment",
+        "Bijbetaling"
+    ],
+    [
         "reservation.details.labels.fund_name",
         "Fonds naam"
     ],
@@ -8317,7 +8405,7 @@
     ],
     [
         "reservation.details.loading",
-        "Loading"
+        "Laden"
     ],
     [
         "reservation.details.reservation_fields_for_provider_title",
@@ -8357,7 +8445,7 @@
     ],
     [
         "reservation.extra_amount.amount",
-        "Zelf bijbetaal"
+        "Bijbetaling"
     ],
     [
         "reservation.extra_amount.date",
@@ -9400,6 +9488,10 @@
         "Start aanvraag"
     ],
     [
+        "top_navbar.start_button.gelrepas",
+        "Pas aanvragen"
+    ],
+    [
         "top_navbar.start_button.hartvanwestbrabant",
         "Start aanvraag"
     ],
@@ -9486,6 +9578,90 @@
     [
         "top_navbar.user_menu.title",
         "Persoonlijk"
+    ],
+    [
+        "voucher_passes.active",
+        "Actief"
+    ],
+    [
+        "voucher_passes.birth_date",
+        "Geboortedatum"
+    ],
+    [
+        "voucher_passes.deactivated",
+        "Gedeactiveerd"
+    ],
+    [
+        "voucher_passes.details.confirm_deactivation",
+        "Wil je deze Gelrepas deactiveren?"
+    ],
+    [
+        "voucher_passes.details.confirm_reactivation",
+        "Wil je deze Gelrepas weer activeren?"
+    ],
+    [
+        "voucher_passes.details.deactivate",
+        "Gelrepas deactiveren"
+    ],
+    [
+        "voucher_passes.details.deactivation_description",
+        "De fysieke pas en de digitale QR-code werken dan niet meer. Dit geldt ook voor mensen met wie je de pas deelt. Als je de pas terugvindt, kun je deze hier weer activeren."
+    ],
+    [
+        "voucher_passes.details.description",
+        "Bekijk de tegoeden en transacties op deze pas."
+    ],
+    [
+        "voucher_passes.details.found_pass",
+        "Gelrepas teruggevonden"
+    ],
+    [
+        "voucher_passes.details.lost_pass",
+        "Gelrepas kwijt of verloren"
+    ],
+    [
+        "voucher_passes.details.name",
+        "Naam"
+    ],
+    [
+        "voucher_passes.details.qr_label",
+        "QR-code voor pas {{code}}"
+    ],
+    [
+        "voucher_passes.details.reactivate",
+        "Gelrepas activeren"
+    ],
+    [
+        "voucher_passes.details.reactivation_description",
+        "De fysieke pas en de digitale QR-code werken dan weer. Ook mensen met wie je de pas deelt, kunnen deze weer gebruiken."
+    ],
+    [
+        "voucher_passes.details.title",
+        "Mijn pas"
+    ],
+    [
+        "voucher_passes.empty_active",
+        "Geen actieve passen"
+    ],
+    [
+        "voucher_passes.empty_deactivated",
+        "Geen gedeactiveerde passen"
+    ],
+    [
+        "voucher_passes.municipality",
+        "Gemeentecode"
+    ],
+    [
+        "voucher_passes.number",
+        "Pasnummer"
+    ],
+    [
+        "voucher_passes.pass",
+        "Pas #{{id}}"
+    ],
+    [
+        "voucher_passes.title",
+        "Mijn passen"
     ],
     [
         "voucher_printable.budget_voucher.labels.contact_us",

@@ -138,8 +138,8 @@
         "logout": "Abmeldung",
         "options": {
             "digid": {
-                "description": "DigiD-Anmeldebildschirm öffnen",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Anmelden"
             },
             "email": {
                 "description": "Sie erhalten einen Anmeldelink per E-Mail",
@@ -174,8 +174,7 @@
         "title": "Anmeldung",
         "header": {
             "digid": {
-                "description": "In welcher Gemeinde wohnst du?",
-                "title": "Mit DigiD anmelden"
+                "description": "In welcher Gemeinde wohnst du?"
             }
         }
     },
@@ -424,8 +423,8 @@
                 "title": "Ich habe einen Aktivierungscode"
             },
             "digid": {
-                "description": "Öffnen Sie den DigiD-Anmeldebildschirm",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Anmelden"
             },
             "request": {
                 "description": "Gehen Sie durch das Antragsformular, um einen Kredit zu beantragen",
@@ -1721,27 +1720,14 @@
         },
         "title": "Reservierung stornieren"
     },
-    "modal_product_reserve_extra_payment": {
-        "buttons": {
-            "adjust": "Zurück",
-            "submit": "Bestätigen Sie"
-        },
-        "header": {
-            "subtitle": "Zusätzliche Zahlungen werden über IDeal getätigt.",
-            "title": "Wählen Sie eine Bank"
-        }
-    },
     "modal_reserve_product": {
         "add_email": "hinzufügen",
         "buttons": {
-            "adjust": "Zurück",
             "back": "Zurück",
             "cancel": "Abbrechen",
-            "confirm": "Bestätigen Sie",
             "go_to_reservation": "Zur Buchung gehen",
             "next": "Weiter",
             "processing": "Prozess",
-            "submit": "Einreichen",
             "skip": "Überspringen"
         },
         "cancel": "Abbrechen",
@@ -1749,58 +1735,29 @@
         "close": "Schließen Sie",
         "confirm_notes": {
             "buttons": {
-                "adjust": "Zurück",
                 "submit": "Bestätigen Sie"
             },
             "header": {
-                "title": "Bestätigen Sie Ihre Reservierung"
-            },
-            "labels": {
-                "birth_date": "Geburtsdatum: ",
-                "city": "Ort:",
-                "empty": "Leere",
-                "first_name": "Vornamen: ",
-                "house_number": "Hausnummer:",
-                "house_number_addition": "Ergänzung der Hausnummer:",
-                "last_name": "Nachname: ",
-                "notes": "Bemerkung: ",
-                "phone": "Rufnummer: ",
-                "postal_code": "Postleitzahl:",
-                "street": "Straße:"
+                "title": "Bestätigen Sie die Reservierung"
             },
             "modal_section": {
-                "title": "Überprüfen Sie Ihre Angaben:"
+                "title": "Überprüfen Sie die Angaben."
             }
         },
-        "description_formal": "Sie verwenden Ihr <strong>{{fund}}</strong><br/>Guthaben für diese Reservierung verwenden. Buchen Sie eine Reservierung? Dann stimmen Sie zu, dass wir Ihre persönlichen Daten mit dem Anbieter teilen.",
+        "description_formal": "Sie verwenden für diese Reservierung Ihr Guthaben von <strong>{{fund}}</strong>.<br/>Mit Ihrer Buchung erklären Sie sich damit einverstanden, dass wir Ihre Daten an den Anbieter weitergeben.",
         "description_formal_time": "{{ days_to_cancel }} Sie können die Reservierung noch innerhalb weniger Tage nach der Bestätigung stornieren.",
         "description_informal_time": "{{ days_to_cancel }} Sie können die Reservierung noch innerhalb weniger Tage nach der Bestätigung stornieren.",
-        "email_setup_description": "Fügen Sie Ihre E-Mail-Adresse hinzu, um Nachrichten zu erhalten.",
         "email_setup_title": "E-Mail Adresse hinzufügen",
         "error": {
-            "close": "Schließen Sie",
             "description": "Die Reservierung konnte nicht abgeschlossen werden. Bitte versuchen Sie es später noch einmal.",
-            "title": "Falsch!"
+            "form_changed": "Der Anbieter hat das Reservierungsformular geändert. Starten Sie die Reservierung erneut."
         },
-        "extra_payment_description": "Zusätzliche Zahlung",
         "extra_payment": {
-            "external_link": "Der Link führt zu einer externen Website.",
-            "extra_payment": "Selbst mehr bezahlen",
-            "header": {
-                "subtitle": "Um Ihre Reservierung abzuschließen, müssen Sie eine zusätzliche Gebühr entrichten.",
-                "title": "Zusätzliche Zahlung"
-            },
-            "offer_cost": "Die Kosten des Angebots",
-            "remaining_credit": "Verbleibender Kredit"
+            "external_link": "Der Link führt zu einer externen Website."
         },
         "fill_notes": {
-            "header": {
-                "subtitle": "{{provider_name}} Geben Sie Ihre Daten ein, um eine Reservierung vorzunehmen.",
-                "title": "Geben Sie Ihre Daten ein"
-            },
             "labels": {
                 "address": "Adresse",
-                "address_optional": "Anschrift (fakultativ)",
                 "birth_date": "Datum der Geburt",
                 "birth_date_optional": "Geburtsdatum (fakultativ)",
                 "city": "Standort",
@@ -1816,31 +1773,87 @@
                 "notes_optional": "Anmerkung (fakultativ)"
             },
             "max_characters": "Max. 400 Zeichen",
-            "placeholders": {
-                "address": "Adresse",
-                "birth_date": "Datum der Geburt",
-                "city": "Standort",
-                "first_name": "Vornamen",
-                "last_name": "Nachname",
-                "notes": "Kommentar",
-                "phone": "Rufnummer",
-                "postal_code": "Postleitzahl",
-                "street": "Straße"
+            "header": {
+                "subtitle": "{{provider_name}} benötigt diese Angaben für die Reservierung.",
+                "title": "Geben Sie die Daten ein"
             }
         },
         "header": {
             "title": "Eine Reservierung vornehmen"
         },
-        "multiple_vouchers_warning": "Einige Ihrer Gutscheine haben kein ausreichendes Guthaben. Wenn Sie einen dieser Gutscheine verwenden, müssen Sie den fehlenden Betrag am Ende der Reservierung nachzahlen.",
-        "single_voucher_warning": "Wenn Ihr Guthaben nicht ausreicht, müssen Sie den fehlenden Betrag am Ende der Reservierung über eine der verfügbaren Zahlungsarten begleichen.",
         "skip": "Überspringen",
         "success": {
             "close": "Schließen Sie",
-            "description": "Ihre Reservierung wurde vorgenommen.",
-            "title": "Es hat geklappt!"
+            "title": "Es hat geklappt!",
+            "description": "Die Reservierung wurde vorgenommen."
         },
-        "voucher_image_alt": "Kredit",
-        "description_informal": "Sie verwenden Ihr <strong>{{fund}}</strong> Guthaben für diese Reservierung.<br/>Sie nehmen eine Reservierung vor? Dann sind Sie damit einverstanden, dass wir Ihre persönlichen Daten mit dem Anbieter teilen."
+        "description_informal": "Du verwendest für diese Reservierung dein Guthaben von <strong>{{fund}}</strong>.<br/>Mit deiner Reservierung stimmst du zu, dass wir deine Daten an den Anbieter weitergeben.",
+        "change_pass": "Andere Karte auswählen",
+        "choose_linked_voucher": "Wählen Sie ein Guthaben für diese Karte aus",
+        "choose_pass": "Wählen Sie eine Karte",
+        "choose_pass_description": "Wählen Sie zuerst eine Karte und dann ein Guthaben auf dieser Karte.",
+        "choose_pass_or_voucher": "Wählen Sie zuerst eine Karte und dann ein Guthaben auf dieser Karte. Alternativ können Sie direkt ein eigenes Guthaben auswählen.",
+        "choose_voucher_description": "Wählen Sie ein Guthaben für diese Reservierung aus.",
+        "choose_voucher_or_pass": "Wählen Sie ein eigenes Guthaben aus oder verwenden Sie eine Karte, um die zugehörigen Guthaben anzuzeigen.",
+        "clear_address": "Felder leeren",
+        "confirm_and_pay": "Bestätigen und bezahlen",
+        "holder_address": "Adresse des Karteninhabers",
+        "holder_description": "{{provider_name}} benötigt für diese Reservierung die Daten des Karteninhabers.",
+        "holder_details": "Geben Sie die Daten des Karteninhabers ein",
+        "my_address": "Meine Adressdaten",
+        "no_holder_address": "Für diese Karte ist keine Adresse hinterlegt. Überspringen Sie diesen Schritt.",
+        "not_shared": "Nicht geteilt",
+        "optional_address_title": "{{title}} (optional)",
+        "postal_address": "Postanschrift",
+        "pricing": {
+            "at_checkout": "Wird beim Bezahlen festgelegt",
+            "balance": "Verfügbares Guthaben",
+            "checkout_explanation": "Der Anbieter bestätigt den endgültigen Preis beim Bezahlvorgang.",
+            "covered": "Von diesem Guthaben",
+            "covered_explanation": "Sie bezahlen den gesamten Betrag mit diesem Guthaben.",
+            "covered_explanation_informal": "Mit diesem Guthaben bezahlst du den gesamten Betrag.",
+            "discount": "Rabatt",
+            "discount_explanation": "Beim Bezahlen verrechnet der Anbieter den Rabatt von {{discount}} und bestätigt den endgültigen Preis.",
+            "free_explanation": "Diese Reservierung ist kostenlos.",
+            "method": "Zahlungsart",
+            "online_explanation": "Sie bezahlen den Gesamtbetrag von {{amount}} online.",
+            "online_explanation_informal": "Du bezahlst den Gesamtbetrag von {{amount}} online.",
+            "pay_online": "Online bezahlen",
+            "pay_provider": "Zahlbar an den Anbieter",
+            "price": "Preis mit diesem Guthaben",
+            "provider": "Direkt beim Anbieter",
+            "provider_explanation": "Sie bezahlen {{amount}} direkt beim Anbieter, wenn Sie Ihre Reservierung einlösen.",
+            "provider_explanation_informal": "Du bezahlst {{amount}} direkt beim Anbieter, wenn du deine Reservierung einlöst.",
+            "split_explanation": "Mit diesem Guthaben bezahlen Sie {{covered}}. Die restlichen {{amount}} bezahlen Sie online.",
+            "split_explanation_informal": "Mit diesem Guthaben bezahlst du {{covered}}. Die restlichen {{amount}} bezahlst du online.",
+            "voucher": "Mit diesem Guthaben"
+        },
+        "privacy_notice": "Mit Ihrer Buchung erklären Sie sich damit einverstanden, dass wir Ihre Daten an den Anbieter weitergeben.",
+        "privacy_notice_informal": "Mit deiner Reservierung stimmst du zu, dass wir deine Daten an den Anbieter weitergeben.",
+        "profile_incomplete": "Einige Angaben zum Karteninhaber fehlen oder sind falsch. Wenden Sie sich bitte an {{sponsor}}, die Organisation, die diese Karte ausgestellt hat.",
+        "registered_address": "Wohnadresse",
+        "remaining_uses": "Noch {{count}} Mal verwendbar",
+        "reservation_blocked": "Eine Reservierung mit dieser Karte ist nicht möglich",
+        "save_address": "Diese Adresse in meinem Profil speichern",
+        "selected_pass": "Ausgewählte Karte",
+        "selection_description": "Überprüfen Sie das Guthaben und den Preis.",
+        "shared_confirmation": "Bestätigen Sie die Reservierung für den Karteninhaber",
+        "shared_notice": "Der Anbieter erhält die Daten, die Sie im Namen des Karteninhabers eingeben.",
+        "shared_notice_informal": "Der Anbieter erhält die Daten, die du im Namen des Karteninhabers eingibst.",
+        "shared_with_me": "Mit mir geteilt",
+        "skip_birth_date": "Geburtsdatum nicht teilen",
+        "summary": {
+            "offer": "Angebot",
+            "payment": "Zahlung",
+            "provider": "Von: {{provider}}",
+            "shared_details": "Daten, die der Anbieter erhält",
+            "via": "Karte: {{pass}}"
+        },
+        "update_address": "Diese Adresse auch in meinem Profil aktualisieren",
+        "use_pass": "Karte verwenden",
+        "use_voucher": "Mein Guthaben verwenden",
+        "your_selection": "Ausgewähltes Guthaben",
+        "email_setup_description": "Fügen Sie eine E-Mail-Adresse hinzu, um Benachrichtigungen zu erhalten."
     },
     "modal": {
         "buttons": {
@@ -1991,7 +2004,9 @@
         "terms_and_conditions": "Allgemeine Bedingungen und Konditionen{{pageTitleSuffix}}",
         "voucher": "Ihr Kredit - {{fund_name}}{{pageTitleSuffix}}",
         "vouchers": "Mein Kredit{{pageTitleSuffix}}",
-        "products": "Angebot{{pageTitleSuffix}}"
+        "products": "Angebot{{pageTitleSuffix}}",
+        "voucher-pass": "Meine Karte{{pageTitleSuffix}}",
+        "voucher-passes": "Meine Karten{{pageTitleSuffix}}"
     },
     "page_title": "Forus-Plattform",
     "paginator": {
@@ -2364,7 +2379,6 @@
         },
         "buttons": {
             "buy": "Buchung",
-            "buy_label": "Reservierungsformular öffnen",
             "groningen": {
                 "request": "Anfrage"
             },
@@ -2373,13 +2387,9 @@
                 "request": "Anfrage"
             },
             "request": "Aktivieren Sie",
-            "bookmark": "Zur Wunschliste hinzufügen"
-        },
-        "funds": {
-            "fund": "Kredit:",
-            "not_available_label": "Buchung",
-            "not_available_value": "Nicht verfügbar",
-            "title": "Kredit"
+            "bookmark": "Zur Wunschliste hinzufügen",
+            "see_all_fund_options": "Alle Guthaben für dieses Angebot anzeigen",
+            "show_applicable_funds": "Sehen Sie nach, welche Guthaben Sie nutzen können"
         },
         "labels": {
             "category": "Kategorie:",
@@ -2400,7 +2410,6 @@
             "payment_options": "Zahlungsmöglichkeiten",
             "payment_option_link": "Lesen Sie mehr über Zahlungsmöglichkeiten",
             "attention": "Achtung!",
-            "choose_credit": "Wählen Sie den Kredit",
             "collapse_section": "Abschnitt Falten",
             "description_card": "Beschreibung",
             "dont_have_voucher": "Noch kein Kredit?",
@@ -2425,8 +2434,10 @@
             "request_one_now": "Eine Anfrage stellen",
             "ideal_logo_alt": "iDEAL | Wero-Logo",
             "payment_option_ideal": "Online bezahlen (iDEAL | Wero)",
-            "buy_now": "Wählen Sie dieses Angebot",
-            "login_to_order": "Anmelden und mein Guthaben einsehen"
+            "login_to_order": "Anmelden und mein Guthaben einsehen",
+            "gelrepas": {
+                "dont_have_voucher": "Noch keine Gelrepas-Karte?"
+            }
         },
         "low_amount": "Sie haben keinen Kredit mit ausreichendem Guthaben.",
         "map": {
@@ -2440,7 +2451,8 @@
             "payout": "Auszahlung"
         },
         "other_products": "Das könnte Sie auch interessieren?",
-        "discount": "{{value}} Rabatt"
+        "discount": "{{value}} Rabatt",
+        "reservation_options_unavailable": "Wir konnten nicht überprüfen, ob Sie dieses Angebot buchen können. Versuchen Sie es bitte später erneut."
     },
     "products": {
         "breadcrumbs": {
@@ -2708,8 +2720,8 @@
         "adjust": "Anpassen",
         "auto_close_after": "{{ dismissTime }} Automatisches Schließen nach Sekunden",
         "auto_close_disabled": "Automatisches Schließen ist deaktiviert",
-        "hide_notifications": "{{ count }} Ausblenden + Benachrichtigungen",
-        "show_notifications": "{{ count }} Anzeigen + Benachrichtigungen"
+        "hide_notifications": "Zusätzliche Benachrichtigungen ausblenden ({{ count }})",
+        "show_notifications": "Zusätzliche Benachrichtigungen anzeigen ({{ count }})"
     },
     "records_create": {
         "buttons": {
@@ -2892,12 +2904,13 @@
                 "price": "Betrag",
                 "title": "Titel",
                 "cancellation_note": "Nachricht des Anbieters:",
-                "rejection_note": "Nachricht des Anbieters:"
+                "rejection_note": "Nachricht des Anbieters:",
+                "extra_payment": "Zuzahlung"
             },
-            "loading": "Laden",
             "title": "Details zur Buchung",
             "reservation_fields_title": "Daten",
-            "reservation_fields_for_provider_title": "Hinzugefügt von Anbieter"
+            "reservation_fields_for_provider_title": "Hinzugefügt von Anbieter",
+            "loading": "Laden"
         },
         "expired": "Ihre Reservierung wurde leider während des Bestellvorgangs storniert, da das ausgewählte Produkt ausverkauft ist.",
         "extra_amount_refund": {
@@ -2911,7 +2924,7 @@
             "method": "Methode",
             "refunded": "Erstattet",
             "status": "Status",
-            "amount": "Selbstzahler"
+            "amount": "Zuzahlung"
         },
         "labels": {
             "cancel": "Abbrechen",
@@ -3387,7 +3400,8 @@
             "geertruidenberg": "Anwendung starten",
             "hartvanwestbrabant": "Anwendung starten",
             "midden_drenthe": "Kredit aktivieren",
-            "potjeswijzer": "Anwendung starten"
+            "potjeswijzer": "Anwendung starten",
+            "gelrepas": "Karte beantragen"
         },
         "language": {
             "prefix": "Ihre Sprache:"
@@ -3909,13 +3923,39 @@
     "product_payment": {
         "cancellation": "Haben Sie bereits an den Anbieter gezahlt? Dann wenden Sie sich bitte an den Anbieter, um eine Rückerstattung zu erhalten. Bei einer Stornierung wird Ihnen dieser Betrag nicht automatisch zurückerstattet.",
         "choose_voucher": "Guthaben auswählen",
-        "confirm_amount": "Sie bezahlen <strong>{{amount}}</strong> direkt an den Anbieter.",
-        "description": "Mit Ihrem Guthaben können Sie dieses Angebot reservieren. Sie zahlen direkt beim Anbieter.",
         "external": "Direkt beim Anbieter",
         "external_amount": "Betrag für den Anbieter",
         "external_due": "Zahlbar an den Anbieter",
         "external_received": "An den Anbieter gezahlt",
         "source": "Zahlungsart",
-        "voucher": "Guthaben"
+        "voucher": "Guthaben",
+        "checkout_external": "Der Anbieter legt den endgültigen Preis an der Kasse fest. Sie bezahlen direkt an den Anbieter.",
+        "checkout_voucher": "Der Anbieter legt den endgültigen Preis an der Kasse fest. Sie bezahlen mit Ihrem Guthaben. Sollte Ihr Guthaben nicht ausreichen, müssen Sie möglicherweise den Restbetrag nachzahlen.",
+        "price_at_checkout": "Der Preis wird beim Bezahlen festgelegt"
+    },
+    "voucher_passes": {
+        "active": "Aktiv",
+        "birth_date": "Geburtsdatum",
+        "deactivated": "Deaktiviert",
+        "details": {
+            "confirm_deactivation": "Möchtest du diese Gelrepas-Karte deaktivieren?",
+            "confirm_reactivation": "Möchtest du diese Gelrepas-Karte wieder aktivieren?",
+            "deactivate": "Gelrepas deaktivieren",
+            "deactivation_description": "Die physische Karte und der digitale QR-Code funktionieren dann nicht mehr. Das gilt auch für alle, mit denen du die Karte teilst. Wenn du sie wiederfindest, kannst du sie hier erneut aktivieren.",
+            "description": "Sehen Sie sich die Guthaben und Transaktionen auf dieser Karte an.",
+            "found_pass": "Gelrepas wiedergefunden",
+            "lost_pass": "Gelrepas verlegt oder verloren",
+            "name": "Name",
+            "qr_label": "QR-Code für Karte {{code}}",
+            "reactivate": "Gelrepas aktivieren",
+            "reactivation_description": "Die physische Karte und der digitale QR-Code funktionieren dann wieder. Auch Personen, mit denen du die Karte teilst, können sie wieder nutzen.",
+            "title": "Meine Karte"
+        },
+        "empty_active": "Keine aktiven Karten",
+        "empty_deactivated": "Keine deaktivierten Karten",
+        "municipality": "Gemeindecode",
+        "number": "Kartennummer",
+        "pass": "Karte Nr. {{id}}",
+        "title": "Meine Karten"
     }
 }
