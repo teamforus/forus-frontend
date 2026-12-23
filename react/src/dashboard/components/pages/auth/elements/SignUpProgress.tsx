@@ -5,10 +5,12 @@ export default function SignUpProgress({
     step,
     infoSteps,
     shownSteps,
+    finishOnLastStep = true,
 }: {
     step: number;
     infoSteps: number;
     shownSteps?: Array<number>;
+    finishOnLastStep?: boolean;
 }) {
     return (
         <div className={classNames('sign_up-progress', shownSteps.length >= 5 && 'sign_up-progress-compact')}>
@@ -27,7 +29,8 @@ export default function SignUpProgress({
                     className={classNames(
                         'sign_up-step',
                         step == stepItem + infoSteps && 'sign_up-step-active',
-                        (step > stepItem + infoSteps || step == shownSteps.length + infoSteps) && 'sign_up-step-done',
+                        (step > stepItem + infoSteps || (finishOnLastStep && step == shownSteps.length + infoSteps)) &&
+                            'sign_up-step-done',
                     )}>
                     <div className="sign_up-step-border"></div>
                     <div className="sign-up-step-block">Stap {index + 1}</div>

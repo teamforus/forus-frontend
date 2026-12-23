@@ -10,7 +10,6 @@ import { useOrganizationService } from '../../../services/OrganizationService';
 import Organization from '../../../props/models/Organization';
 import useAssetUrl from '../../../hooks/useAssetUrl';
 import FormError from '../../elements/forms/errors/FormError';
-import QrCode from '../../elements/qr-code/QrCode';
 import UIControlText from '../../elements/forms/ui-controls/UIControlText';
 import UIControlCheckbox from '../../elements/forms/ui-controls/UIControlCheckbox';
 import SelectControl from '../../elements/select-control/SelectControl';
@@ -24,140 +23,87 @@ import { authContext } from '../../../contexts/AuthContext';
 import SignUpProgress from './elements/SignUpProgress';
 import StateNavLink from '../../../modules/state_router/StateNavLink';
 import TranslateHtml from '../../elements/translate-html/TranslateHtml';
-import useEnvData from '../../../hooks/useEnvData';
-import PhoneControl from '../../elements/forms/controls/PhoneControl';
-import useShareService from '../../../services/ShareService';
-import useSetProgress from '../../../hooks/useSetProgress';
-import { phoneNumberFormat, strLimit } from '../../../helpers/string';
-import { NumberParam, StringParam, useQueryParams } from 'use-query-params';
-import useOfficeService from '../../../services/OfficeService';
-import Office from '../../../props/models/Office';
-import ModalDangerZone from '../../modals/ModalDangerZone';
+import { strLimit } from '../../../helpers/string';
 import useOpenModal from '../../../hooks/useOpenModal';
 import Employee from '../../../props/models/Employee';
 import { useEmployeeService } from '../../../services/EmployeeService';
 import ModalNotification from '../../modals/ModalNotification';
 import useAuthIdentity from '../../../hooks/useAuthIdentity';
-import { GoogleMap } from '../../elements/google-map/GoogleMap';
-import SignUpOfficeEdit from './elements/SignUpOfficeEdit';
-import SignUpAvailableFunds from './elements/SignUpAvailableFunds';
-import useDemoTransactionService from '../../../services/DemoTransactionService';
 import { uniq } from 'lodash';
-import useAppConfigs from '../../../hooks/useAppConfigs';
+import useEnvData from '../../../hooks/useEnvData';
 import useTranslate from '../../../hooks/useTranslate';
 import SignUpFooter from '../../../../webshop/components/elements/sign-up/SignUpFooter';
-import usePushApiError from '../../../hooks/usePushApiError';
-import { makeQrCodeContent } from '../../../helpers/utils';
 import { DashboardRoutes } from '../../../modules/state_router/RouterBuilder';
-import useFilterNext from '../../../modules/filter_next/useFilterNext';
 import FormGroupInfo from '../../elements/forms/elements/FormGroupInfo';
 import FormGroup from '../../elements/forms/elements/FormGroup';
 
-type OfficeLocal = Office & { edit?: boolean };
+enum Steps {
+    INFO_GENERAL = 'STEP_INFO_GENERAL',
+    INFO_REQUIREMENTS = 'STEP_INFO_REQUIREMENTS',
+    CREATE_PROFILE = 'STEP_CREATE_PROFILE',
+    SELECT_ORGANIZATION = 'STEP_SELECT_ORGANIZATION',
+    ORGANIZATION_ADD = 'STEP_ORGANIZATION_ADD',
+    EMPLOYEES = 'STEP_EMPLOYEES',
+}
+
+const INFO_STEPS = 2;
 
 export default function SignUpProvider() {
     const envData = useEnvData();
-    const isMobile = window.innerWidth < 1000;
-    const appConfigs = useAppConfigs();
-
     const translate = useTranslate();
-    const pushApiError = usePushApiError();
-
-    const [printDebug] = useState(false);
-
-    const [{ organization_id, fund_id, tag }] = useQueryParams({
-        organization_id: NumberParam,
-        fund_id: NumberParam,
-        tag: StringParam,
-    });
-
     const assetUrl = useAssetUrl();
     const openModal = useOpenModal();
-    const setProgress = useSetProgress();
     const authIdentity = useAuthIdentity();
 
-    const { setToken, token: authToken } = useContext(authContext);
-
-    const [showAddOfficeBtn, setShowAddOfficeBtn] = useState(true);
-    const [isAddingNewOffice, setIsAddingNewOffice] = useState(false);
-    const [skipFundApplications, setSkipFundApplications] = useState(false);
-    const [hasFundApplications, setHasFundApplications] = useState(false);
-
-    const [demoToken, setDemoToken] = useState(null);
+    const { token: authToken } = useContext(authContext);
 
     const navigate = useNavigate();
     const organizations = useOrganization();
     const mediaService = useMediaService();
-    const officeService = useOfficeService();
     const employeesService = useEmployeeService();
     const identityService = useIdentityService();
     const organizationService = useOrganizationService();
     const businessTypeService = useBusinessTypeService();
-    const demoTransactionService = useDemoTransactionService();
 
     const [businessTypes, setBusinessTypes] = useState<Array<BusinessType>>(null);
     const [orgMediaFile, setOrgMediaFile] = useState(null);
     const [progressStorage] = useState(new ProgressStorage('validator-sign_up'));
 
-    const [offices, setOffices] = useState<Array<OfficeLocal>>(null);
     const [employees, setEmployees] = useState<Array<Employee>>(null);
     const [organization, setOrganization] = useState(null);
-    const [hasApp, setHasApp] = useState(true);
     const [authEmailSent, setAuthEmailSent] = useState(null);
-    const [tmpAuthToken, setTmpAuthToken] = useState(null);
-    const [tmpAccessToken, setTmpAccessToken] = useState(null);
-
-    const [shareSmsSent, setShareSmsSent] = useState(false);
-    const [shareEmailSent, setShareEmailSent] = useState(false);
-    const [appDownloadSkip, setAppDownloadSkip] = useState(false);
-
-    const [selectedOption, setSelectedOption] = useState(undefined);
-
     const [organizationsList, setOrganizationsList] = useState<Array<Organization>>(null);
-    const [loggedWithApp, setLoggedWithApp] = useState(false);
 
-    const [INFO_STEPS] = useState(2);
-
-    const STEPS = useMemo(() => {
+    const STEPS = useMemo<Array<Steps>>(() => {
         return [
-            'STEP_INFO_GENERAL',
-            'STEP_INFO_ME_APP',
-            authToken ? null : 'STEP_CREATE_PROFILE',
-            organizations?.length > 0 ? 'STEP_SELECT_ORGANIZATION' : 'STEP_ORGANIZATION_ADD',
-            'STEP_OFFICES',
-            'STEP_EMPLOYEES',
-            'STEP_FUND_APPLY',
-            'STEP_PROCESS_NOTICE',
-            loggedWithApp && !isMobile ? 'STEP_DEMO_TRANSACTION' : null,
-            loggedWithApp && !isMobile ? 'STEP_SIGNUP_FINISHED' : null,
+            Steps.INFO_GENERAL,
+            Steps.INFO_REQUIREMENTS,
+            authToken ? null : Steps.CREATE_PROFILE,
+            organizations?.length > 0 ? Steps.SELECT_ORGANIZATION : Steps.ORGANIZATION_ADD,
+            Steps.EMPLOYEES,
         ].filter((step) => step);
-    }, [authToken, isMobile, loggedWithApp, organizations?.length]);
+    }, [authToken, organizations?.length]);
 
-    const STEPS_AVAILABLE = useMemo(() => {
-        return uniq([...STEPS, 'STEP_SELECT_ORGANIZATION', 'STEP_ORGANIZATION_ADD']);
+    const STEPS_AVAILABLE = useMemo<Array<Steps>>(() => {
+        return uniq([...STEPS, Steps.SELECT_ORGANIZATION, Steps.ORGANIZATION_ADD]);
     }, [STEPS]);
 
-    const [step, setStep] = useState(STEPS[0]);
+    const [step, setStep] = useState<Steps>(STEPS[0]);
 
-    const [fundUrlFilters] = useQueryParams({
-        tag: StringParam,
-        fund_id: NumberParam,
-        organization_id: NumberParam,
-    });
+    const stepNumber = useMemo(() => {
+        const index = STEPS.indexOf(step);
 
-    const [fundFilterValues] = useFilterNext<{
-        q?: string;
-        per_page?: number;
-    }>({
-        q: '',
-        per_page: 10,
-        ...fundUrlFilters,
-    });
+        return (index === -1 ? STEPS.indexOf(Steps.EMPLOYEES) - 1 : index) + 1;
+    }, [STEPS, step]);
+
+    const shownSteps = useMemo(() => {
+        return STEPS.slice(INFO_STEPS).map((_, index) => index + 1);
+    }, [STEPS]);
 
     const signUpForm = useFormBuilder(
         {
             email: '',
-            target: ['newSignup', organization_id, fund_id, tag].join('-'),
+            target: 'newSignup',
             confirm: true,
         },
         (values) => {
@@ -207,7 +153,7 @@ export default function SignUpProvider() {
                     .store(data)
                     .then((res) => {
                         setOrganizationValue(res.data.data);
-                        goToStep(STEPS[STEPS.indexOf(step) + 1]);
+                        goToStep(Steps.EMPLOYEES);
                     })
                     .catch((err: ResponseError) => {
                         formOrganization.setErrors(err.data.errors);
@@ -300,10 +246,6 @@ export default function SignUpProvider() {
         [employeeForm, openModal],
     );
 
-    const applyFund = useCallback(() => {
-        setHasFundApplications(true);
-    }, []);
-
     const deleteEmployee = useCallback(
         function (employee: Employee) {
             employeesService.delete(organization.id, employee.id).then(() => {
@@ -317,51 +259,6 @@ export default function SignUpProvider() {
         [employeesService, organization?.id],
     );
 
-    const cancelOfficeAdd = useCallback(() => {
-        setIsAddingNewOffice(false);
-        setShowAddOfficeBtn(true);
-    }, []);
-
-    const deleteOffice = useCallback(
-        (office: OfficeLocal) => {
-            openModal((modal) => (
-                <ModalDangerZone
-                    modal={modal}
-                    title={'Kantoor verwijderen'}
-                    description={'Weet u zeker dat u dit kantoor wilt verwijderen?'}
-                    buttonCancel={{
-                        text: 'Annuleren',
-                        onClick: () => modal.close(),
-                    }}
-                    buttonSubmit={{
-                        text: 'Verwijderen',
-                        onClick: () => {
-                            modal.close();
-                            officeService
-                                .destroy(office.organization_id, office.id)
-                                .then(() => {
-                                    setOffices((offices) => {
-                                        return offices.filter((_office) => {
-                                            return typeof _office.id == 'undefined' || _office.id != office.id;
-                                        });
-                                    });
-
-                                    cancelOfficeAdd();
-                                })
-                                .catch(pushApiError);
-                        },
-                    }}
-                />
-            ));
-        },
-        [cancelOfficeAdd, officeService, openModal, pushApiError],
-    );
-
-    const addOffice = useCallback(() => {
-        setIsAddingNewOffice(true);
-        setShowAddOfficeBtn(false);
-    }, []);
-
     const loadOrganizations = useCallback(() => {
         return new Promise<Array<Organization>>((resolve, reject) =>
             organizationService.list({ per_page: 500 }).then((res) => {
@@ -371,18 +268,6 @@ export default function SignUpProvider() {
         );
     }, [organizationService]);
 
-    const loadOrganizationOffices = useCallback(
-        (organization: Organization) => {
-            officeService.list(organization.id, { per_page: 100 }).then((res) => {
-                if (!res.data.data.length) {
-                    return addOffice();
-                }
-
-                setOffices(res.data.data);
-            });
-        },
-        [addOffice, officeService],
-    );
     const loadOrganizationEmployees = useCallback(
         (organization: Organization) => {
             employeesService.list(organization.id, { per_page: 100 }).then((res) => {
@@ -392,76 +277,14 @@ export default function SignUpProvider() {
         [authIdentity?.address, employeesService],
     );
 
-    const editOffice = useCallback((office: OfficeLocal) => {
-        setIsAddingNewOffice(false);
-        setShowAddOfficeBtn(false);
-
-        setOffices((offices) => {
-            return offices.map((_office) => {
-                if (_office.id == office.id) {
-                    _office.edit = true;
-                }
-
-                return _office;
-            });
-        });
-    }, []);
-
-    const officeUpdated = useCallback(
-        (office: Office) => {
-            setOffices((offices) => {
-                return offices.map((_office) => {
-                    if (_office.id == office.id) {
-                        _office.edit = false;
-                    }
-
-                    return _office;
-                });
-            });
-
-            loadOrganizationOffices(organization);
-            cancelOfficeAdd();
-        },
-        [cancelOfficeAdd, loadOrganizationOffices, organization],
-    );
-
-    const officeCreated = useCallback(() => {
-        loadOrganizationOffices(organization);
-        cancelOfficeAdd();
-    }, [cancelOfficeAdd, loadOrganizationOffices, organization]);
-
-    const cancelOfficeEdit = useCallback(
-        (office: OfficeLocal) => {
-            setOffices((offices) => {
-                return offices.map((_office) => {
-                    if (_office.id == office.id) {
-                        _office.edit = false;
-                    }
-
-                    return _office;
-                });
-            });
-
-            cancelOfficeAdd();
-        },
-        [cancelOfficeAdd],
-    );
-
     const goToStep = useCallback(
-        (targetStep: string): void => {
-            const movingForward = STEPS.indexOf(targetStep) >= STEPS.indexOf(step);
-            const targetStepIndex = STEPS.indexOf(targetStep);
-
-            if (isMobile && targetStep == 'STEP_INFO_ME_APP') {
-                return movingForward ? goToStep(STEPS[targetStepIndex + 1]) : goToStep(STEPS[targetStepIndex - 1]);
-            }
-
+        (targetStep: Steps): void => {
             if (STEPS_AVAILABLE.includes(targetStep)) {
                 setStep(targetStep);
                 progressStorage.set('step', targetStep);
             }
         },
-        [isMobile, progressStorage, STEPS, STEPS_AVAILABLE, step],
+        [progressStorage, STEPS_AVAILABLE],
     );
 
     const fetchBusinessTypes = useCallback(() => {
@@ -481,7 +304,7 @@ export default function SignUpProvider() {
     const selectOrganization = useCallback(
         (organization: Organization) => {
             setOrganizationValue(organization);
-            goToStep('STEP_OFFICES');
+            goToStep(Steps.EMPLOYEES);
         },
         [goToStep, setOrganizationValue],
     );
@@ -489,12 +312,12 @@ export default function SignUpProvider() {
     const addOrganization = useCallback(() => {
         formOrganization.reset();
         progressStorage.delete('organizationForm');
-        goToStep('STEP_ORGANIZATION_ADD');
+        goToStep(Steps.ORGANIZATION_ADD);
     }, [formOrganization, goToStep, progressStorage]);
 
     const next = useCallback(
         function () {
-            if (step == 'STEP_ORGANIZATION_ADD') {
+            if (step == Steps.ORGANIZATION_ADD) {
                 formOrganization.submit();
             } else {
                 goToStep(STEPS[STEPS.indexOf(step) + 1]);
@@ -504,8 +327,8 @@ export default function SignUpProvider() {
     );
 
     const back = useCallback(() => {
-        if (step == 'STEP_OFFICES' || (step == 'STEP_ORGANIZATION_ADD' && organizationsList?.length > 0)) {
-            return goToStep('STEP_SELECT_ORGANIZATION');
+        if (step == Steps.EMPLOYEES || (step == Steps.ORGANIZATION_ADD && organizationsList?.length > 0)) {
+            return goToStep(Steps.SELECT_ORGANIZATION);
         }
 
         goToStep(STEPS[STEPS.indexOf(step) - 1]);
@@ -516,206 +339,39 @@ export default function SignUpProvider() {
     }, [navigate, organization?.id]);
 
     const cancelAddOrganization = useCallback(() => {
-        if (STEPS.includes('STEP_ORGANIZATION_ADD')) {
+        if (STEPS.includes(Steps.ORGANIZATION_ADD)) {
             return back();
         }
 
-        return goToStep('STEP_SELECT_ORGANIZATION');
+        return goToStep(Steps.SELECT_ORGANIZATION);
     }, [back, STEPS, goToStep]);
 
     const selectPhoto = useCallback((file: File | Blob) => {
         setOrgMediaFile(file);
     }, []);
 
-    const shareService = useShareService();
-
-    const phoneForm = useFormBuilder({ phone: '+31' }, (values) => {
-        setProgress(0);
-
-        shareService
-            .sendSms({
-                phone: parseInt(values.phone.toString().replace(/\D/g, '') || '0'),
-                type: 'me_app_download_link',
-            })
-            .then(() => setShareSmsSent(true))
-            .catch((err: ResponseError) => {
-                phoneForm.setErrors(err.data.errors);
-
-                if (err.status == 429) {
-                    phoneForm.errors = { phone: [err.data.message] };
-                }
-            })
-            .finally(() => {
-                phoneForm.setIsLocked(false);
-                setProgress(100);
-            });
-    });
-
-    const { update: phoneFormUpdate } = phoneForm;
-
-    const emailForm = useFormBuilder({ email: '' }, (values) => {
-        setProgress(0);
-
-        shareService
-            .sendEmail({ email: values.email })
-            .then(() => setShareEmailSent(true))
-            .catch((err: ResponseError) => {
-                emailForm.setErrors(err.data.errors);
-
-                if (err.status == 429) {
-                    emailForm.errors = { email: [err.data.message] };
-                }
-            })
-            .finally(() => {
-                emailForm.setIsLocked(false);
-                setProgress(100);
-            });
-    });
-
-    const resetShareForms = useCallback(() => {
-        phoneForm.reset();
-        emailForm.reset();
-        setShareSmsSent(false);
-        setShareEmailSent(false);
-        setAppDownloadSkip(false);
-    }, [emailForm, phoneForm]);
-
-    const onPhoneChange = useCallback(
-        (phone?: string) => {
-            phoneFormUpdate({ phone });
-        },
-        [phoneFormUpdate],
-    );
-
-    const makeDemoToken = useCallback(() => {
-        demoTransactionService.store().then((res) => {
-            setDemoToken(res.data.data.token);
-        });
-    }, [demoTransactionService]);
-
-    const requestAuthQrToken = useCallback(() => {
-        identityService.makeAuthToken().then((res) => {
-            setTmpAuthToken(res.data.auth_token);
-            setTmpAccessToken(res.data.access_token);
-        }, console.error);
-    }, [identityService]);
-
-    useEffect(() => {
-        if (printDebug) {
-            console.info(STEPS, step, `step ${STEPS.indexOf(step) + 1} of ${STEPS.length}`);
-        }
-    }, [STEPS, step, printDebug]);
-
-    useEffect(() => {
-        if (step !== 'STEP_CREATE_PROFILE' && tmpAuthToken) {
-            setTmpAuthToken(null);
-        }
-    }, [step, tmpAuthToken]);
-
-    useEffect(() => {
-        if (step === 'STEP_CREATE_PROFILE') {
-            if ((!tmpAuthToken || !tmpAccessToken) && hasApp && (appDownloadSkip || shareEmailSent || shareSmsSent)) {
-                requestAuthQrToken();
-            }
-        } else {
-            if (tmpAuthToken || tmpAccessToken) {
-                setTmpAuthToken(null);
-                setTmpAccessToken(null);
-            }
-        }
-    }, [hasApp, appDownloadSkip, requestAuthQrToken, tmpAccessToken, tmpAuthToken, step, shareEmailSent, shareSmsSent]);
-
-    useEffect(() => {
-        if (!demoToken) {
-            return;
-        }
-
-        const callback = () => {
-            demoTransactionService.read(demoToken).then((res) => {
-                if (res.data.data.state != 'pending') {
-                    setDemoToken(null);
-                    goToStep('STEP_SIGNUP_FINISHED');
-                }
-            });
-        };
-
-        const id = setInterval(callback, 2000);
-
-        return () => clearInterval(id);
-    }, [demoToken, demoTransactionService, goToStep]);
-
-    useEffect(() => {
-        if (!tmpAccessToken) {
-            return;
-        }
-
-        const callback = () => {
-            identityService.checkAccessToken(tmpAccessToken).then((res) => {
-                if (res.data.message == 'active') {
-                    setToken(tmpAccessToken);
-                    setHasApp(false);
-                    setLoggedWithApp(true);
-                } else if (res.data.message == 'pending') {
-                    // pending
-                } else {
-                    document.location.reload();
-                }
-            });
-        };
-
-        const id = window.setInterval(callback, 2500);
-
-        return () => clearTimeout(id);
-    }, [identityService, progressStorage, setToken, tmpAccessToken]);
-
     useEffect(() => {
         if (organization) {
-            loadOrganizationOffices(organization);
             loadOrganizationEmployees(organization);
         }
-    }, [organization, loadOrganizationOffices, loadOrganizationEmployees]);
+    }, [organization, loadOrganizationEmployees]);
 
     useEffect(() => {
-        const stepsTotal = STEPS?.length + INFO_STEPS;
-
-        if (step == 'STEP_CREATE_PROFILE') {
-            setHasApp(JSON.parse(progressStorage.get('hasApp', 'true')));
-        }
-
-        if (STEPS.indexOf(step) >= STEPS.indexOf('STEP_ORGANIZATION_ADD') && progressStorage.has('organizationForm')) {
+        if (STEPS.indexOf(step) >= STEPS.indexOf(Steps.ORGANIZATION_ADD) && progressStorage.has('organizationForm')) {
             const storedOrganization = JSON.parse(progressStorage.get('organizationForm'));
 
             formOrganizationUpdate(storedOrganization);
             setOrganizationValue(storedOrganization);
         }
 
-        if (step == 'STEP_SELECT_ORGANIZATION') {
+        if (step == Steps.SELECT_ORGANIZATION) {
             loadOrganizations().then((organizations) => {
                 if (organizations.length == 0) {
-                    goToStep('STEP_ORGANIZATION_ADD');
+                    goToStep(Steps.ORGANIZATION_ADD);
                 }
             });
         }
-
-        if (step == 'STEP_DEMO_TRANSACTION') {
-            makeDemoToken();
-        }
-
-        // last step, time for progress cleanup
-        if (STEPS.indexOf(step) >= stepsTotal) {
-            progressStorage.clear();
-        }
-    }, [
-        INFO_STEPS,
-        STEPS,
-        formOrganizationUpdate,
-        goToStep,
-        loadOrganizations,
-        makeDemoToken,
-        progressStorage,
-        setOrganizationValue,
-        step,
-    ]);
+    }, [STEPS, formOrganizationUpdate, goToStep, loadOrganizations, progressStorage, setOrganizationValue, step]);
 
     useEffect(() => {
         fetchBusinessTypes();
@@ -728,12 +384,12 @@ export default function SignUpProvider() {
 
         const step = progressStorage.get('step');
 
-        if (authToken && step == 'STEP_CREATE_PROFILE') {
-            return goToStep(organizations?.length > 0 ? 'STEP_SELECT_ORGANIZATION' : 'STEP_ORGANIZATION_ADD');
+        if (authToken && step == Steps.CREATE_PROFILE) {
+            return goToStep(organizations?.length > 0 ? Steps.SELECT_ORGANIZATION : Steps.ORGANIZATION_ADD);
         }
 
         if (!STEPS_AVAILABLE.includes(step)) {
-            return goToStep('STEP_INFO_GENERAL');
+            return goToStep(Steps.INFO_GENERAL);
         }
 
         goToStep(step);
@@ -770,13 +426,9 @@ export default function SignUpProvider() {
 
                 <h2 className="block-title">{translate('sign_up_provider.header.main_header')}</h2>
 
-                {step == 'STEP_INFO_GENERAL' && (
+                {step == Steps.INFO_GENERAL && (
                     <Fragment>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
+                        <SignUpProgress infoSteps={INFO_STEPS} step={stepNumber} shownSteps={shownSteps} />
 
                         <div className="sign_up-pane" data-dusk="stepGeneral">
                             <div className="sign_up-pane-header">
@@ -784,43 +436,81 @@ export default function SignUpProvider() {
                             </div>
                             <div className="sign_up-pane-body">
                                 <div className="sign_up-pane-text">
-                                    {translate('sign_up_provider.header.subtitle_step_1')}
+                                    {translate('sign_up_provider.general.description')}
                                 </div>
                                 <div className="sign_up-pane-text">
                                     <h5 className="sign_up-pane-heading">
-                                        {translate('sign_up_provider.header.title_step_1_paragrah_1')}
+                                        {translate('sign_up_provider.general.options_title')}
                                     </h5>
                                     <ul className="list-normal">
                                         <li className="sign_up-pane-text list-item-normal">
-                                            {translate('sign_up_provider.header.subtitle_step_1_point_1')}
+                                            {translate('sign_up_provider.general.options_1')}
                                         </li>
                                         <li className="sign_up-pane-text list-item-normal">
-                                            {translate('sign_up_provider.header.subtitle_step_1_point_2')}
+                                            {translate('sign_up_provider.general.options_2')}
                                         </li>
                                         <li className="sign_up-pane-text list-item-normal">
-                                            {translate('sign_up_provider.header.subtitle_step_1_point_3')}
+                                            {translate('sign_up_provider.general.options_3')}
+                                        </li>
+                                        <li className="sign_up-pane-text list-item-normal">
+                                            {translate('sign_up_provider.general.options_4')}
                                         </li>
                                     </ul>
+                                </div>
+                                <div className="sign_up-pane-text">
+                                    <h5 className="sign_up-pane-heading">
+                                        {translate('sign_up_provider.general.how_title')}
+                                    </h5>
+                                    {translate('sign_up_provider.general.how_description')}
                                 </div>
                                 {!authToken && (
                                     <div className="sign_up-pane-text">
                                         <h5 className="sign_up-pane-heading">
-                                            {translate('sign_up_provider.header.title_step_1_paragrah_2')}
+                                            {translate('sign_up_provider.general.account_title')}
                                         </h5>
-                                        <StateNavLink name={DashboardRoutes.SIGN_IN} className="sign_up-pane-link">
-                                            Klik hier&nbsp;
-                                        </StateNavLink>
-                                        {translate('sign_up_provider.header.subtitle_step_1_paragrah_2')}
+                                        <StateNavLink
+                                            name={DashboardRoutes.SIGN_IN}
+                                            className="sign_up-pane-link sign_up-pane-link-inline">
+                                            {translate('sign_up_provider.general.account_link')}
+                                        </StateNavLink>{' '}
+                                        {translate('sign_up_provider.general.account_description')}
                                     </div>
                                 )}
                                 <div className="sign_up-pane-text">
                                     <h5 className="sign_up-pane-heading">
-                                        {translate('sign_up_provider.header.title_step_1_paragrah_3')}
+                                        {translate('sign_up_provider.general.help_title')}
                                     </h5>
-                                    {translate('sign_up_provider.header.subtitle_step_1_paragrah_3')}
-                                </div>
-                                <div className="sign_up-pane-media">
-                                    <img src={assetUrl('/assets/img/sign_up_first_step.png')} alt={''} />
+                                    <div>
+                                        {translate('sign_up_provider.general.help_before')}{' '}
+                                        {envData?.config?.help_link ? (
+                                            <a
+                                                href={envData.config.help_link}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="sign_up-pane-link sign_up-pane-link-inline">
+                                                {translate('sign_up_provider.general.help_link')}
+                                            </a>
+                                        ) : (
+                                            translate('sign_up_provider.general.help_link')
+                                        )}{' '}
+                                        {translate('sign_up_provider.general.help_after')}
+                                    </div>
+                                    <div>
+                                        <strong>{translate('sign_up_provider.general.phone_label')}</strong>&nbsp;{' '}
+                                        <a
+                                            href="tel:+31850043387"
+                                            className="sign_up-pane-link sign_up-pane-link-inline">
+                                            +31 (0) 85 004 33 87
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <strong>{translate('sign_up_provider.general.email_label')}</strong>&nbsp;{' '}
+                                        <a
+                                            href="mailto:support@forus.io"
+                                            className="sign_up-pane-link sign_up-pane-link-inline">
+                                            support@forus.io
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
 
@@ -841,31 +531,39 @@ export default function SignUpProvider() {
                     </Fragment>
                 )}
 
-                {step == 'STEP_INFO_ME_APP' && (
+                {step == Steps.INFO_REQUIREMENTS && (
                     <Fragment>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
+                        <SignUpProgress infoSteps={INFO_STEPS} step={stepNumber} shownSteps={shownSteps} />
 
-                        <div className="sign_up-pane" data-dusk="stepInfoMeApp">
+                        <div className="sign_up-pane" data-dusk="stepInfoRequirements">
                             <div className="sign_up-pane-header">
                                 {translate('sign_up_provider.header.title_step_2')}
                             </div>
                             <div className="sign_up-pane-body">
-                                <div className="sign_up-pane-media">
-                                    <img
-                                        className={'pull-right'}
-                                        src={assetUrl('/assets/img/sign_up_second_step.png')}
-                                        alt={''}
-                                    />
+                                <div className="sign_up-pane-text">
+                                    {translate('sign_up_provider.requirements.description')}
                                 </div>
-                                <TranslateHtml
-                                    component={<div className={'sign_up-pane-text'} />}
-                                    i18n={'sign_up_provider.header.subtitle_step_2'}
-                                />
+                                <div className="sign_up-pane-text">
+                                    <ul className="list-normal">
+                                        <li className="sign_up-pane-text list-item-normal">
+                                            {translate('sign_up_provider.requirements.options_1')}
+                                        </li>
+                                        <li className="sign_up-pane-text list-item-normal">
+                                            {translate('sign_up_provider.requirements.options_2')}
+                                        </li>
+                                        <li className="sign_up-pane-text list-item-normal">
+                                            {translate('sign_up_provider.requirements.options_3')}
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div className="sign_up-pane-text">
+                                    <h5 className="sign_up-pane-heading">
+                                        {translate('sign_up_provider.requirements.scan_title')}
+                                    </h5>
+                                    {translate('sign_up_provider.requirements.scan_description')}
+                                </div>
                             </div>
+
                             <SignUpFooter
                                 startActions={
                                     <div className="button button-text button-text-padless" onClick={back} tabIndex={0}>
@@ -888,406 +586,21 @@ export default function SignUpProvider() {
                     </Fragment>
                 )}
 
-                {step == 'STEP_CREATE_PROFILE' && (
+                {step == Steps.CREATE_PROFILE && (
                     <Fragment>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
+                        <SignUpProgress infoSteps={INFO_STEPS} step={stepNumber} shownSteps={shownSteps} />
 
                         <div className="sign_up-pane" data-dusk="stepCreateProfile">
-                            {hasApp && (
-                                <div className="sign_up-pane-header">
-                                    {translate('sign_up_provider.header.title_step_3')}
-                                </div>
-                            )}
+                            <div className="sign_up-pane-header">
+                                {translate('sign_up_provider.header.title_step_3')}
+                            </div>
 
-                            {!hasApp && (
-                                <div className="sign_up-pane-header visible-md visible-lg">
-                                    {translate('sign_up_provider.header.title_step_3_mail')}
-                                </div>
-                            )}
-
-                            {!hasApp && (
-                                <div className="sign_up-pane-header visible-sm visible-xs">
-                                    {translate('sign_up_provider.header.title_step_3_mail_mobile')}
-                                </div>
-                            )}
-
-                            {!authEmailSent && hasApp && !shareSmsSent && !shareEmailSent && !appDownloadSkip && (
-                                <div className="sign_up-pane-body">
-                                    <div className="block block-app_download form">
-                                        <div className="app_download-row">
-                                            <div className="app_download-media">
-                                                <img src={assetUrl('/assets/img/sign_up_me.svg')} alt={''} />
-                                            </div>
-                                            <div className="app_download-content form">
-                                                <h4 className="app_download-heading">Selecteer uw apparaat</h4>
-                                                <select
-                                                    className="form-control"
-                                                    value={selectedOption}
-                                                    data-dusk="deviceOptionSelect"
-                                                    onChange={(e) => setSelectedOption(e.target.value)}>
-                                                    <option value="null">Selecteer uw apparaat</option>
-                                                    <option value="iphone">iPhone</option>
-                                                    <option value="android-phone">Android smartphone</option>
-                                                    <option value="android-tablet">Android tablet</option>
-                                                    <option value="ipad">iPad</option>
-                                                </select>
-                                            </div>
-                                        </div>
-                                        {!selectedOption && (
-                                            <Fragment>
-                                                <div className="app_download-row">
-                                                    <h4 className="app_download-heading">Of:</h4>
-                                                </div>
-                                                <div className="app_download-row">
-                                                    <div className="app_download-media">
-                                                        <img src={assetUrl('/assets/img/forus-dl-link.jpg')} alt={''} />
-                                                    </div>
-                                                    <div className="app_download-content">
-                                                        <p className="app_download-text">
-                                                            Typ <b>forus.io/dl</b> in uw mobiele browser (safari,
-                                                            chrome, etc) en{' '}
-                                                            <a
-                                                                className="app_download-link"
-                                                                onClick={(e) => {
-                                                                    e?.preventDefault();
-                                                                    setAppDownloadSkip(true);
-                                                                }}>
-                                                                ga verder &gt;
-                                                            </a>
-                                                        </p>
-                                                    </div>
-                                                </div>
-                                            </Fragment>
-                                        )}
-
-                                        {(selectedOption == 'iphone' || selectedOption == 'android-phone') && (
-                                            <div className="app_download-row">
-                                                <div className="app_download-col">
-                                                    {selectedOption == 'iphone' && (
-                                                        <div className="app_download-row">
-                                                            <h4 className="app_download-heading">
-                                                                Download uit app store
-                                                            </h4>
-                                                        </div>
-                                                    )}
-                                                    {selectedOption == 'android-phone' && (
-                                                        <div className="app_download-row">
-                                                            <h4 className="app_download-heading">
-                                                                Download uit play store
-                                                            </h4>
-                                                        </div>
-                                                    )}
-                                                    <div className="app_download-row">
-                                                        {selectedOption == 'android-phone' && (
-                                                            <a
-                                                                className="app_download-store_icon"
-                                                                href={envData.config.android_link}
-                                                                target="_blank"
-                                                                rel="noreferrer">
-                                                                <img
-                                                                    alt={'Download uit play store'}
-                                                                    src={assetUrl(
-                                                                        '/assets/img/icon-app/app-store-android.svg',
-                                                                    )}
-                                                                />
-                                                            </a>
-                                                        )}
-                                                        {selectedOption == 'iphone' && (
-                                                            <a
-                                                                className="app_download-store_icon"
-                                                                href={envData.config.ios_iphone_link}
-                                                                target="_blank"
-                                                                rel="noreferrer">
-                                                                <img
-                                                                    alt={'Download uit app store'}
-                                                                    src={assetUrl(
-                                                                        '/assets/img/icon-app/app-store-ios.svg',
-                                                                    )}
-                                                                />
-                                                            </a>
-                                                        )}
-
-                                                        <div className="app_download-col flex-center">
-                                                            <a
-                                                                className="app_download-link text-muted"
-                                                                onClick={(e) => {
-                                                                    e?.preventDefault();
-                                                                    setAppDownloadSkip(true);
-                                                                }}>
-                                                                Ga verder &gt;
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                    <div className="app_download-row">
-                                                        <h4 className="app_download-heading">
-                                                            Of stuur een downloadlink direct naar uw telefoon
-                                                        </h4>
-                                                    </div>
-                                                    <div className="app_download-row">
-                                                        <div className="app_download-col">
-                                                            <label className="form-label">Mobiele telefoonnummer</label>
-                                                            <PhoneControl
-                                                                className="visible-md visible-lg"
-                                                                onChange={onPhoneChange}
-                                                                dusk="phoneInput"
-                                                            />
-                                                            <div className="pincode-errors">
-                                                                <FormError error={phoneForm.errors.phone} />
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div className="app_download-row">
-                                                        <button
-                                                            className="button button-primary-outline"
-                                                            type="button"
-                                                            data-dusk="phoneFormSubmitBtn"
-                                                            onClick={() => phoneForm.submit()}>
-                                                            {translate('sign_up_provider.download.download_link')}
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        )}
-                                        {(selectedOption == 'ipad' || selectedOption == 'android-tablet') && (
-                                            <div className="app_download-row">
-                                                <div className="app_download-col">
-                                                    {selectedOption == 'ipad' && (
-                                                        <div className="app_download-row">
-                                                            <h4 className="app_download-heading">
-                                                                Download uit app store
-                                                            </h4>
-                                                        </div>
-                                                    )}
-                                                    {selectedOption == 'android-tablet' && (
-                                                        <div className="app_download-row">
-                                                            <h4 className="app_download-heading">
-                                                                Download uit play store
-                                                            </h4>
-                                                        </div>
-                                                    )}
-                                                    <div className="app_download-row">
-                                                        {selectedOption == 'android-tablet' && (
-                                                            <a
-                                                                className="app_download-store_icon"
-                                                                href={envData.config.android_link}
-                                                                target="_blank"
-                                                                rel="noreferrer">
-                                                                <img
-                                                                    alt={''}
-                                                                    src={assetUrl(
-                                                                        '/assets/img/icon-app/app-store-android.svg',
-                                                                    )}
-                                                                />
-                                                            </a>
-                                                        )}
-                                                        {selectedOption == 'ipad' && (
-                                                            <a
-                                                                className="app_download-store_icon"
-                                                                href={envData.config.ios_ipad_link}
-                                                                target="_blank"
-                                                                rel="noreferrer">
-                                                                <img
-                                                                    alt={''}
-                                                                    src={assetUrl(
-                                                                        '/assets/img/icon-app/app-store-ios.svg',
-                                                                    )}
-                                                                />
-                                                            </a>
-                                                        )}
-                                                        <div className="app_download-col flex-center">
-                                                            <a
-                                                                className="app_download-link text-muted"
-                                                                onClick={(e) => {
-                                                                    e?.preventDefault();
-                                                                    setAppDownloadSkip(true);
-                                                                }}>
-                                                                Ga verder &gt;
-                                                            </a>
-                                                        </div>
-                                                    </div>
-                                                    <div className="app_download-row">
-                                                        <h4 className="app_download-heading">
-                                                            Of stuur een link naar een e-mailadres
-                                                        </h4>
-                                                    </div>
-                                                    <div className="app_download-row">
-                                                        <div className="app_download-col">
-                                                            <form
-                                                                className="app_download-form_group"
-                                                                onSubmit={emailForm.submit}>
-                                                                <div className="app_download-form_group-input">
-                                                                    <label
-                                                                        className="form-label hide-xs"
-                                                                        htmlFor="email_input">
-                                                                        E-mailadres
-                                                                    </label>
-                                                                    <input
-                                                                        className="large form-control"
-                                                                        type="email"
-                                                                        id="email_input"
-                                                                        name="email"
-                                                                        value={emailForm.values.email}
-                                                                        onChange={(e) =>
-                                                                            emailForm.update({
-                                                                                email: e.target.value,
-                                                                            })
-                                                                        }
-                                                                        placeholder="EMAILADRES"
-                                                                        autoComplete="email"
-                                                                    />
-                                                                </div>
-                                                                <div className="app_download-form_group-button">
-                                                                    <label className="form-label">&nbsp;</label>
-                                                                    <button
-                                                                        className="button button-primary-outline"
-                                                                        disabled={!emailForm.values.email}
-                                                                        type="submit">
-                                                                        verstuur e-mail
-                                                                    </button>
-                                                                </div>
-                                                            </form>
-                                                            <div className="app_download-form_group">
-                                                                <FormError error={emailForm.errors.email} />
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        )}
-                                        <div className="app_download-row" />
-                                        <div className="app_download-row">
-                                            <div className="app_download-text app_download-text-xs">
-                                                {translate('sign_up_provider.download.cannot_install_app')}
-                                                <span>&nbsp;</span>
-                                                <a
-                                                    className="app_download-link text-muted"
-                                                    data-dusk="signupByEmail"
-                                                    onClick={(e) => {
-                                                        e?.preventDefault();
-                                                        setHasApp(false);
-                                                    }}>
-                                                    Ga verder met uw e-mailadres &gt;
-                                                </a>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Sms sent message */}
-                            {!authEmailSent && shareSmsSent && (
-                                <div className="sign_up-pane-body" data-dusk="smsSent">
-                                    <div className="sign_up-pane-heading">
-                                        {`U heeft een SMS ontvangen op ${phoneNumberFormat(phoneForm.values.phone)}`}
-                                    </div>
-                                    <div className="sign_up-pane-auth">
-                                        <div className="sign_up-pane-auth-content">
-                                            <div className="sign_up-pane-text">
-                                                <TranslateHtml i18n={'sign_up_provider.qr_code.description'} />
-                                            </div>
-                                            <br />
-                                            <div className="sign_up-pane-text">
-                                                <small>
-                                                    {translate('sign_up_provider.download.no_link_received_sms')}{' '}
-                                                    <a href="https://www.forus.io/DL" target="_blank" rel="noreferrer">
-                                                        www.forus.io/DL
-                                                    </a>
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div className="sign_up-pane-auth-qr_code visible-md visible-lg">
-                                            {tmpAuthToken && (
-                                                <QrCode
-                                                    logo={assetUrl('/assets/img/me-logo-react.png')}
-                                                    value={makeQrCodeContent('auth_token', tmpAuthToken)}
-                                                />
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Email sent message */}
-                            {!authEmailSent && shareEmailSent && (
-                                <div className="sign_up-pane-body">
-                                    <div className="sign_up-pane-heading">
-                                        Er is een e-mail verstuurd naar {emailForm.values.email}
-                                    </div>
-                                    <div className="sign_up-pane-auth">
-                                        <div className="sign_up-pane-auth-content">
-                                            <div className="sign_up-pane-text">
-                                                <TranslateHtml i18n={'sign_up_provider.qr_code.description'} />
-                                            </div>
-                                            <br />
-                                            <div className="sign_up-pane-text">
-                                                <small>
-                                                    {translate('sign_up_provider.download.no_link_received_email')}{' '}
-                                                    <a href="https://www.forus.io/DL" target="_blank" rel="noreferrer">
-                                                        www.forus.io/DL
-                                                    </a>
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div className="sign_up-pane-auth-qr_code visible-md visible-lg">
-                                            {tmpAuthToken && (
-                                                <QrCode
-                                                    logo={assetUrl('/assets/img/me-logo-react.png')}
-                                                    value={makeQrCodeContent('auth_token', tmpAuthToken)}
-                                                />
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {/* Skipped */}
-                            {!authEmailSent && appDownloadSkip && (
-                                <div className="sign_up-pane-body">
-                                    <div className="sign_up-pane-heading">
-                                        Maak een profiel en scan QR-code om verder te gaan
-                                    </div>
-                                    <div className="sign_up-pane-auth">
-                                        <div className="sign_up-pane-auth-content">
-                                            <div className="sign_up-pane-text">
-                                                1. Installeer de Me-app <br />
-                                                2. Open de Me app en meld u aan <br />
-                                                3. Scan de QR-code aan de rechterkant met de QR scanner in de Me app{' '}
-                                                <br />
-                                            </div>
-                                            <br />
-                                            <div className="sign_up-pane-text">
-                                                <small>
-                                                    App nog niet gedownload?{' '}
-                                                    <div
-                                                        className="sign_up-pane-link text-muted"
-                                                        onClick={() => setAppDownloadSkip(false)}>
-                                                        Ga naar de vorige stap
-                                                    </div>
-                                                </small>
-                                            </div>
-                                        </div>
-                                        <div className="sign_up-pane-auth-qr_code visible-md visible-lg">
-                                            {tmpAuthToken && (
-                                                <QrCode
-                                                    logo={assetUrl('/assets/img/me-logo-react.png')}
-                                                    value={makeQrCodeContent('auth_token', tmpAuthToken)}
-                                                />
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            )}
-
-                            {!authEmailSent && !hasApp && (
+                            {!authEmailSent && (
                                 <div className="sign_up-pane-body" data-dusk="emailForm">
-                                    <div className="sign_up-pane-heading visible-md visible-lg">
+                                    <div className="sign_up-pane-heading">
                                         {translate('sign_up_provider.no_app.enter_email')}
                                     </div>
-                                    <div className="sign_up-pane-text visible-md visible-lg">
+                                    <div className="sign_up-pane-text">
                                         {translate('sign_up_provider.no_app.instructions')}
                                     </div>
                                     <form className="sign-up-form form" onSubmit={signUpForm.submit}>
@@ -1321,11 +634,6 @@ export default function SignUpProvider() {
                                             </div>
                                         </div>
                                     </form>
-                                    <div
-                                        className="sign_up-pane-link visible-md visible-lg"
-                                        onClick={() => setHasApp(true)}>
-                                        {translate('sign_up_provider.no_app.continue_app')}
-                                    </div>
                                 </div>
                             )}
 
@@ -1350,44 +658,21 @@ export default function SignUpProvider() {
                                 </div>
                             )}
 
-                            {(shareSmsSent || shareEmailSent || appDownloadSkip) && (
-                                <SignUpFooter
-                                    startActions={
-                                        <div
-                                            className="button button-text button-text-padless"
-                                            onClick={resetShareForms}
-                                            tabIndex={0}>
-                                            <em className="mdi mdi-chevron-left icon-lefts" />
-                                            {translate('sign_up_provider.buttons.back')}
-                                        </div>
-                                    }
-                                />
-                            )}
-
-                            {!shareSmsSent && !shareEmailSent && !appDownloadSkip && (
-                                <SignUpFooter
-                                    startActions={
-                                        <div
-                                            className="button button-text button-text-padless"
-                                            onClick={back}
-                                            tabIndex={0}>
-                                            <em className="mdi mdi-chevron-left icon-lefts" />
-                                            {translate('sign_up_provider.buttons.back')}
-                                        </div>
-                                    }
-                                />
-                            )}
+                            <SignUpFooter
+                                startActions={
+                                    <div className="button button-text button-text-padless" onClick={back} tabIndex={0}>
+                                        <em className="mdi mdi-chevron-left icon-lefts" />
+                                        {translate('sign_up_provider.buttons.back')}
+                                    </div>
+                                }
+                            />
                         </div>
                     </Fragment>
                 )}
 
-                {step == 'STEP_SELECT_ORGANIZATION' && (
+                {step == Steps.SELECT_ORGANIZATION && (
                     <Fragment>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
+                        <SignUpProgress infoSteps={INFO_STEPS} step={stepNumber} shownSteps={shownSteps} />
 
                         <div className="sign_up-pane" data-dusk="stepSelectOrganization">
                             <div className="sign_up-pane-header">
@@ -1452,13 +737,9 @@ export default function SignUpProvider() {
                     </Fragment>
                 )}
 
-                {step == 'STEP_ORGANIZATION_ADD' && (
+                {step == Steps.ORGANIZATION_ADD && (
                     <Fragment>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
+                        <SignUpProgress infoSteps={INFO_STEPS} step={stepNumber} shownSteps={shownSteps} />
 
                         <div className="sign_up-pane" data-dusk="stepOrganizationAdd">
                             <form
@@ -1779,161 +1060,13 @@ export default function SignUpProvider() {
                     </Fragment>
                 )}
 
-                {step == 'STEP_OFFICES' && (
+                {step == Steps.EMPLOYEES && (
                     <Fragment>
                         <SignUpProgress
                             infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
-
-                        <div className="sign_up-pane" data-dusk="stepOffices">
-                            <div className="sign_up-pane-header">
-                                {translate('sign_up_provider.header.title_step_6')}
-                            </div>
-                            <div className="sign_up-pane-body">
-                                <div className="sign_up-pane-text">
-                                    {translate('sign_up_provider.header.subtitle_step_6')}
-                                </div>
-                            </div>
-                            <div className="sign_up-pane-body sign_up-pane-body-padless">
-                                {offices?.map((office, index) => (
-                                    <div className="sign_up-offices" key={index} data-dusk={`office${index}`}>
-                                        {!office.edit ? (
-                                            <div className="sign_up-office">
-                                                <div
-                                                    className={classNames(
-                                                        'office-media',
-                                                        !office.photo?.sizes?.thumbnail && 'office-media-placeholder',
-                                                    )}>
-                                                    <img
-                                                        alt={''}
-                                                        src={
-                                                            office.photo?.sizes?.thumbnail ||
-                                                            assetUrl('/assets/img/organization-no-logo.svg')
-                                                        }
-                                                    />
-                                                </div>
-                                                <div className="office-contacts">
-                                                    <div className="office-contact">
-                                                        <em className="mdi mdi-map-marker" />
-                                                        {office.address}
-                                                    </div>
-                                                    <div className="office-contact">
-                                                        <em className="mdi mdi-phone" />
-                                                        {office.phone ||
-                                                            translate('organization_edit.labels.not_specified')}
-                                                    </div>
-                                                </div>
-                                                <div className="office-map">
-                                                    <div className="office-map-content">
-                                                        <GoogleMap
-                                                            mapPointers={[office]}
-                                                            appConfigs={appConfigs}
-                                                            mapTypeControlOptions={{ mapTypeIds: ['map_style'] }}
-                                                        />
-                                                    </div>
-                                                    <div className="office-actions">
-                                                        <a
-                                                            className="office-action"
-                                                            data-dusk="editOffice"
-                                                            onClick={(e) => {
-                                                                e.preventDefault();
-                                                                editOffice(office);
-                                                            }}>
-                                                            <em className="edit mdi mdi-pencil-outline" />
-                                                            {translate('organization_edit.buttons.edit_location')}
-                                                        </a>
-
-                                                        {offices.length > 1 && (
-                                                            <a
-                                                                className="office-action"
-                                                                data-dusk="deleteOffice"
-                                                                onClick={(e) => {
-                                                                    e.preventDefault();
-                                                                    deleteOffice(office);
-                                                                }}>
-                                                                <em className="delete mdi mdi-trash-can-outline" />
-                                                                {translate('organization_edit.buttons.delete_location')}
-                                                            </a>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        ) : (
-                                            <SignUpOfficeEdit
-                                                office={office}
-                                                organization={organization}
-                                                cancel={() => cancelOfficeEdit(office)}
-                                                updated={(office) => officeUpdated(office)}
-                                            />
-                                        )}
-                                    </div>
-                                ))}
-                            </div>
-
-                            {isAddingNewOffice && (
-                                <div className="sign_up-pane-body sign_up-pane-body-padless">
-                                    <div className="sign_up-offices">
-                                        <SignUpOfficeEdit
-                                            organization={organization}
-                                            cancel={cancelOfficeAdd}
-                                            created={officeCreated}
-                                        />
-                                    </div>
-                                </div>
-                            )}
-
-                            <div className="sign_up-pane-body">
-                                <div className="flex-row">
-                                    {showAddOfficeBtn && (
-                                        <div className="flex-col">
-                                            <button
-                                                className="button button-primary-outline button-fill button-sm"
-                                                data-dusk="addOfficeBtn"
-                                                onClick={addOffice}>
-                                                <em className="mdi mdi-plus-circle-outline icon-start" />
-                                                {translate('organization_edit.buttons.add_location')}
-                                            </button>
-                                        </div>
-                                    )}
-                                </div>
-                            </div>
-
-                            <SignUpFooter
-                                startActions={
-                                    <div
-                                        className="button button-text button-text-padless"
-                                        onClick={() => back()}
-                                        data-dusk="previousBtn"
-                                        tabIndex={0}>
-                                        <em className="mdi mdi-chevron-left icon-lefts" />
-                                        {translate('sign_up_provider.buttons.back')}
-                                    </div>
-                                }
-                                endActions={
-                                    <button
-                                        type={'button'}
-                                        className="button button-text button-text-padless"
-                                        disabled={!offices || offices?.length == 0}
-                                        onClick={() => next()}
-                                        data-dusk="nextBtn"
-                                        tabIndex={0}>
-                                        {translate('sign_up_provider.buttons.next')}
-                                        <em className="mdi mdi-chevron-right icon-right" />
-                                    </button>
-                                }
-                            />
-                        </div>
-                    </Fragment>
-                )}
-
-                {step == 'STEP_EMPLOYEES' && (
-                    <Fragment>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
+                            step={stepNumber}
+                            shownSteps={shownSteps}
+                            finishOnLastStep={false}
                         />
 
                         <div className="sign_up-pane" data-dusk="stepEmployees">
@@ -2012,303 +1145,16 @@ export default function SignUpProvider() {
                                 endActions={
                                     <div
                                         className="button button-text button-text-padless"
-                                        data-dusk="nextBtn"
-                                        onClick={next}
+                                        data-dusk="finishBtn"
+                                        onClick={finish}
                                         tabIndex={0}>
-                                        {translate('sign_up_provider.buttons.next')}
+                                        {translate('sign_up_provider.buttons.go_to_dashboard')}
                                         <em className="mdi mdi-chevron-right icon-right" />
                                     </div>
                                 }
                             />
                         </div>
                     </Fragment>
-                )}
-
-                {step == 'STEP_FUND_APPLY' && (
-                    <div className={'step-item fund-apply'}>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
-
-                        <div className="sign_up-pane" data-dusk="stepFundApply">
-                            <div className="sign_up-pane-header">
-                                {translate('sign_up_provider.header.title_step_8')}
-                            </div>
-                            <div className="sign_up-pane-body">
-                                <div className="sign_up-pane-text">
-                                    {translate('sign_up_provider.header.subtitle_step_8')}
-                                </div>
-                            </div>
-                            <div className="sign_up-pane-body">
-                                <SignUpAvailableFunds
-                                    organization={organization}
-                                    onApply={applyFund}
-                                    externalFilters={fundFilterValues}
-                                />
-                                {!hasFundApplications && (
-                                    <UIControlCheckbox
-                                        label={translate(
-                                            'Ik wil me nu niet aanmelden voor een regeling en doe dit later.',
-                                        )}
-                                        checked={skipFundApplications}
-                                        onChange={(e) => setSkipFundApplications(e.target.checked)}
-                                        dataDusk="skipFundApplicationsCheckbox"
-                                    />
-                                )}
-                            </div>
-                            <SignUpFooter
-                                startActions={
-                                    <div
-                                        className="button button-text button-text-padless"
-                                        data-dusk="previousBtn"
-                                        onClick={back}
-                                        tabIndex={0}>
-                                        <em className="mdi mdi-chevron-left icon-lefts" />
-                                        {translate('sign_up_provider.buttons.back')}
-                                    </div>
-                                }
-                                endActions={
-                                    (skipFundApplications || hasFundApplications) && (
-                                        <div
-                                            className="button button-text button-text-padless"
-                                            onClick={next}
-                                            data-dusk="nextBtn"
-                                            tabIndex={0}>
-                                            {translate('sign_up_provider.buttons.next')}
-                                            <em className="mdi mdi-chevron-right icon-right" />
-                                        </div>
-                                    )
-                                }
-                            />
-                        </div>
-                    </div>
-                )}
-
-                {step == 'STEP_PROCESS_NOTICE' && (
-                    <div className={'finish-screen visible-md visible-lg'}>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
-
-                        <div className="sign_up-pane" data-dusk="stepProcessNotice">
-                            <div className="sign_up-pane-header">
-                                {translate('sign_up_provider.header.title_step_9')}
-                            </div>
-                            <div className="sign_up-pane-body">
-                                <div className="form row">
-                                    <div className="form-group col col-lg-12">
-                                        <div className="block-icon">
-                                            <img alt={''} src={assetUrl('/assets/img/icon-sign_up-success.svg')} />
-                                        </div>
-                                        <div className="sign_up-pane-heading text-center">
-                                            {translate('sign_up_provider.header.top_title_step_9')}
-                                        </div>
-                                        <p className="sign_up-pane-text text-center">
-                                            {translate('sign_up_provider.header.subtitle_step_9')}
-                                        </p>
-                                        <div className="text-center">
-                                            {loggedWithApp && (
-                                                <div
-                                                    className="button button-primary-variant"
-                                                    data-dusk="nextBtn"
-                                                    onClick={() => next()}>
-                                                    {translate('sign_up_provider.buttons.go_test_screen')}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <SignUpFooter
-                                startActions={
-                                    <div
-                                        className="button button-text button-text-padless"
-                                        data-dusk="previousBtn"
-                                        onClick={back}
-                                        tabIndex={0}>
-                                        <em className="mdi mdi-chevron-left icon-lefts" />
-                                        {translate('sign_up_provider.buttons.back')}
-                                    </div>
-                                }
-                                endActions={
-                                    !loggedWithApp && (
-                                        <div
-                                            className="button button-text button-text-padless"
-                                            onClick={finish}
-                                            data-dusk="finishBtn"
-                                            tabIndex={0}>
-                                            {translate('sign_up_provider.buttons.go_to_dashboard')}
-                                            <em className="mdi mdi-chevron-right icon-right" />
-                                        </div>
-                                    )
-                                }
-                            />
-                        </div>
-                    </div>
-                )}
-
-                {step == 'STEP_PROCESS_NOTICE' && (
-                    <div className={'finish-screen visible-sm visible-xs'}>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
-
-                        <div className="sign_up-pane">
-                            <div className="sign_up-pane-header">
-                                {translate('sign_up_provider.header.title_step_9_mobile')}
-                            </div>
-                            <div className="sign_up-pane-body">
-                                <div className="form row">
-                                    <div className="form-group col col-lg-12">
-                                        <div className="block-icon">
-                                            <img alt={''} src={assetUrl('/assets/img/icon-sign_up-success.svg')} />
-                                        </div>
-                                        <div className="sign_up-pane-heading text-center">
-                                            {translate('sign_up_provider.header.top_title_step_9_mobile')}
-                                        </div>
-                                        <p className="sign_up-pane-text text-left">
-                                            {translate('sign_up_provider.header.subtitle_step_9_mobile')}
-                                        </p>
-                                        <div className="text-center">
-                                            {loggedWithApp && (
-                                                <div className="button button-primary-variant" onClick={() => next()}>
-                                                    {translate('sign_up_provider.buttons.go_test_screen')}
-                                                </div>
-                                            )}
-                                        </div>
-                                    </div>
-
-                                    <div className="row">
-                                        <div className="col-lg-12 col-md-12 col-sm-12">
-                                            <a
-                                                href="https://www.forus.io/DL"
-                                                className="button button-primary-outline col-xs-12">
-                                                {translate('sign_up_provider.header.download_step_9_mobile')}
-                                            </a>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                )}
-
-                {step == 'STEP_DEMO_TRANSACTION' && (
-                    <Fragment>
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
-
-                        <div className="sign_up-pane" data-dusk="stepDemoTransaction">
-                            <div className="sign_up-pane-header">
-                                {translate('sign_up_provider.header.title_step_10')}
-                            </div>
-                            <div className="sign_up-pane-body">
-                                <div className="sign_up-pane-text header">
-                                    {translate('sign_up_provider.header.subtitle_step_10')}
-                                </div>
-                                <div className="sign_up-pane-auth test-qr">
-                                    <div className="sign_up-pane-auth-qr_code">
-                                        {demoToken && (
-                                            <QrCode
-                                                logo={assetUrl('/assets/img/me-logo-react.png')}
-                                                value={makeQrCodeContent('demo_voucher', demoToken)}
-                                            />
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-
-                            {demoToken && (
-                                <SignUpFooter
-                                    startActions={
-                                        <div
-                                            className="button button-text button-text-padless"
-                                            onClick={() => {
-                                                setDemoToken(null);
-                                                back();
-                                            }}
-                                            tabIndex={0}>
-                                            <em className="mdi mdi-chevron-left icon-lefts" />
-                                            {translate('sign_up_provider.buttons.back')}
-                                        </div>
-                                    }
-                                    endActions={
-                                        <div
-                                            className="button button-text button-text-padless"
-                                            onClick={finish}
-                                            data-dusk="finishBtn"
-                                            tabIndex={0}>
-                                            Doorgaan naar de beheeromgeving
-                                            <em className="mdi mdi-chevron-right icon-right" />
-                                        </div>
-                                    }
-                                />
-                            )}
-
-                            {!loggedWithApp && (
-                                <SignUpFooter
-                                    endActions={
-                                        <div
-                                            className="button button-text button-text-padless"
-                                            onClick={next}
-                                            tabIndex={0}>
-                                            {translate('sign_up_provider.buttons.go_to_dashboard')}
-                                            <em className="mdi mdi-chevron-right icon-right" />
-                                        </div>
-                                    }
-                                />
-                            )}
-                        </div>
-                    </Fragment>
-                )}
-
-                {step == 'STEP_SIGNUP_FINISHED' && (
-                    <div className="finish-screen">
-                        <SignUpProgress
-                            infoSteps={INFO_STEPS}
-                            step={STEPS.indexOf(step) + 1}
-                            shownSteps={STEPS.slice(INFO_STEPS).map((_, index) => index + 1)}
-                        />
-
-                        <div className="sign_up-pane" data-dusk="stepFinished">
-                            <div className="sign_up-pane-header">
-                                {translate('sign_up_provider.header.title_step_11')}
-                            </div>
-                            <div className="sign_up-pane-body">
-                                <div className="form row">
-                                    <div className="form-group col col-lg-12">
-                                        <div className="block-icon">
-                                            <img alt={''} src={assetUrl('/assets/img/icon-smartphone-sign_up.svg')} />
-                                        </div>
-                                        <div className="sign_up-pane-heading text-center">
-                                            {translate('sign_up_provider.header.top_title_step_11')}
-                                        </div>
-                                        <p className="sign_up-pane-text text-center">
-                                            {translate('sign_up_provider.header.subtitle_step_11')}
-                                        </p>
-                                        <div className="text-center">
-                                            <div
-                                                className="button button-primary-variant"
-                                                data-dusk="finishBtn"
-                                                onClick={() => finish()}>
-                                                {translate('sign_up_provider.buttons.go_to_dashboard')}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 )}
             </div>
         </div>

@@ -40,10 +40,6 @@ export default interface EnvDataWebshopProp {
         ios_iphone_link?: string;
         android_link?: string;
 
-        provider_sign_up_filters: {
-            [key: string]: string;
-        };
-
         aws_rum?: AwsRumProps;
         allow_test_errors?: boolean;
 

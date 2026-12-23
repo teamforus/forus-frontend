@@ -3,77 +3,6 @@
 .block.block-sign_up {
     --paginator-button-active-background: #305dfb;
 
-    .card-header {
-        padding-top: 0;
-        margin: 10px 0 15px;
-        position: relative;
-
-        &:not(.card-header-no-line) {
-            padding-top: 30px;
-
-            &:before {
-                content: '';
-                position: absolute;
-                top: 0;
-                border-top: 1px solid #dbdcdb;
-                width: calc(100% + 80px);
-                left: -40px;
-            }
-        }
-
-        & > .flex {
-            align-items: center;
-            gap: 10px;
-        }
-
-        .card-title {
-            display: flex;
-            align-items: center;
-
-            span {
-                &:first-child {
-                    font-style: normal;
-                    font-weight: 700;
-                    font-size: 18px;
-                    line-height: 27px;
-                    margin-right: 10px;
-                }
-
-                &.total-count {
-                    padding: 8px 10px;
-                    height: 32px;
-                    border: 1px solid #315efd;
-                    border-radius: 7px;
-                    color: #315efd;
-                    font-style: normal;
-                    font-weight: 500;
-                    font-size: 16px;
-                    line-height: 16px;
-                }
-            }
-        }
-
-        .block.block-inline-filters .button {
-            height: 36px;
-            font-weight: 700;
-            font-size: 13px;
-            line-height: 18px;
-            display: flex;
-            flex-direction: row;
-            justify-content: center;
-            align-items: center;
-            padding: 9px 12px;
-
-            &.button-secondary {
-                border: 1px solid #dbdcdb;
-
-                &:hover {
-                    border-color: var(--color-primary);
-                }
-            }
-        }
-    }
-
     .sign_up-pane {
         .block-photo-selector {
             max-width: 200px;
@@ -111,6 +40,15 @@
                 margin-top: 25px;
             }
 
+            .sign_up-pane-text .sign_up-pane-link.sign_up-pane-link-inline {
+                font: inherit;
+                text-decoration: none;
+
+                &:hover {
+                    text-decoration: underline;
+                }
+            }
+
             & + .sign_up-pane-body {
                 border-top: 1px solid #edeef0;
             }
@@ -146,11 +84,6 @@
         }
 
         .sign_up-pane-auth {
-            &.test-qr {
-                margin-top: 30px;
-                justify-content: space-around;
-            }
-
             .sign_up-pane-auth-content {
                 .block-app_links {
                     margin-top: 26px;
@@ -180,259 +113,6 @@
                 padding-left: 50px;
                 font-weight: 400;
             }
-        }
-    }
-
-    .sign_up-offices {
-        display: flex;
-        flex-direction: column;
-        border-bottom: 1px solid #edeef0;
-
-        .sign_up-office {
-            display: flex;
-            flex-direction: row;
-            padding: 30px 0 30px 30px;
-            border-bottom: 1px solid var(--border-color);
-
-            .office-media {
-                padding-left: 10px;
-
-                img {
-                    width: 80px;
-                    display: block;
-                    border-radius: var(--border-radius);
-                }
-
-                &.office-media-placeholder {
-                    img {
-                        border: 1px solid var(--border-color);
-                    }
-                }
-            }
-
-            .office-contacts {
-                padding-left: 40px;
-                display: flex;
-                flex-direction: column;
-                flex-grow: 1;
-
-                .office-contact {
-                    font: 400 16px/20px var(--base-font);
-                    margin: 0 0 15px;
-                    color: #222530;
-
-                    span {
-                        font: inherit;
-                        color: inherit;
-                    }
-
-                    .mdi {
-                        color: #9ea7b6;
-                        float: left;
-                        width: 20px;
-                        font-size: 18px;
-                        margin-right: 3px;
-                        margin-left: -25px;
-                        padding-right: 3px;
-                        text-align: right;
-                    }
-
-                    &:last-child {
-                        margin-bottom: 0;
-                    }
-                }
-            }
-
-            .office-map {
-                display: flex;
-                flex-direction: column;
-                margin: -30px 0;
-
-                .office-map-content {
-                    border: 1px solid var(--border-color);
-                    border-top: none;
-                    border-right: none;
-                    margin: 0 0 10px;
-                    width: 270px;
-                    height: 180px;
-                    position: relative;
-
-                    .map {
-                        @include helpers.fill_parent();
-
-                        .map-canvas {
-                            @include helpers.fill_parent();
-                        }
-                    }
-                }
-
-                .office-actions {
-                    display: flex;
-                    flex-direction: row;
-                    margin: 0 0 10px;
-
-                    .office-action {
-                        display: flex;
-                        flex-direction: row;
-                        flex-grow: 1;
-                        color: #9ea7b6;
-                        font: 400 13px var(--base-font);
-
-                        .mdi {
-                            margin-right: 3px;
-                            float: left;
-                        }
-                    }
-                }
-            }
-
-            &:last-child {
-                border-bottom: none;
-            }
-        }
-
-        .block-schedule-editor {
-            .schedule-editor-heading {
-                font: 500 21px/27px var(--base-font);
-                margin: 0 0 15px;
-
-                &.schedule-editor-heading-lg {
-                    font: 500 28px/36px var(--base-font);
-                }
-            }
-        }
-
-        .form {
-            .form-group {
-                &.col {
-                    padding-right: 0;
-                }
-            }
-
-            .office-block {
-                margin-left: 0;
-                margin-right: 0;
-                padding-left: 20px;
-                padding-right: 20px;
-                border-bottom: 1px solid #eff2f4;
-            }
-
-            .schedule-settings-block,
-            .schedule-block {
-                margin-left: 0;
-                margin-right: 0;
-                padding-left: 35px;
-                padding-right: 35px;
-                border-bottom: 1px solid #eff2f4;
-            }
-
-            .description {
-                margin-left: 0;
-                margin-right: 0;
-                padding-left: 40px;
-                padding-right: 40px;
-                font: 400 16px/24px var(--base-font);
-                color: #222530;
-                border-bottom: 1px solid #eff2f4;
-            }
-
-            .schedule {
-                th {
-                    font: 600 13px/16px var(--base-font);
-                    letter-spacing: 0.08px;
-                    text-transform: uppercase;
-                    color: #222530;
-                    text-align: left;
-                }
-
-                td {
-                    padding-right: 22px;
-                    height: 30px;
-                    font: 400 16px/20px var(--base-font);
-                    color: #222530;
-
-                    &.weekend {
-                        color: #f15642;
-                    }
-
-                    span {
-                        font: 400 16px/20px var(--base-font);
-                    }
-                }
-
-                th,
-                td {
-                    &.breaks {
-                        text-align: center;
-                    }
-                }
-
-                td {
-                    &.breaks {
-                        padding-left: 40px;
-                    }
-                }
-
-                .ui-control {
-                    &.ui-control-text {
-                        width: 80px;
-                        height: 30px;
-
-                        input {
-                            height: 30px;
-                            border-radius: 6px;
-                        }
-                    }
-
-                    &.breaks {
-                        display: table-cell;
-
-                        &.end {
-                            input {
-                                margin-right: 0;
-                            }
-                        }
-
-                        input {
-                            width: 80px;
-                            margin-right: 22px;
-                        }
-                    }
-
-                    .ui-control-clear {
-                        display: none;
-                    }
-                }
-            }
-
-            .opening {
-                .ui-control.ui-control-checkbox {
-                    .ui-checkbox-label {
-                        padding-bottom: 0;
-                        font-size: 16px;
-                    }
-                }
-
-                .sign_up-pane-text {
-                    font-weight: 500;
-                    font-size: 21px;
-                    line-height: 26px;
-                }
-
-                .form-group {
-                    &.col {
-                        margin-bottom: 5px;
-                    }
-                }
-
-                .sync {
-                    padding-bottom: 0;
-                }
-            }
-        }
-
-        &:last-child {
-            border-bottom: none;
         }
     }
 
@@ -477,117 +157,6 @@
         .sign_up-pane-text {
             padding-left: 50px;
             padding-right: 50px;
-        }
-    }
-
-    .fund-apply {
-        .header {
-            margin-bottom: 30px !important;
-        }
-
-        .card {
-            box-shadow: none;
-            margin-bottom: 15px;
-            border: 1px solid #e5e6ec;
-            border-radius: var(--border-radius);
-
-            .card-section {
-                background: #fff;
-                padding: 16px 18px;
-
-                .card-block {
-                    &.card-block-fund {
-                        padding-top: 0;
-                        display: flex;
-
-                        .fund-img {
-                            margin: 0 10px auto 0;
-                            padding: 0;
-                            width: 50px;
-                            height: 50px;
-                            min-width: 50px;
-                        }
-
-                        .fund-details {
-                            padding-right: 140px;
-
-                            .fund-title {
-                                display: block;
-                                font: 500 18px/24px var(--base-font);
-                                margin: 0 0 5px;
-                                color: #191a1c;
-                            }
-
-                            .fund-organization {
-                                display: block;
-                                font: 400 14px/18px var(--base-font);
-                                color: #222530;
-                                margin: 0 0;
-                            }
-                        }
-                    }
-                }
-
-                &.card-section-fund {
-                    display: flex;
-                    flex-direction: row;
-                    align-items: center;
-
-                    .card-section-actions {
-                        right: 16px;
-                        top: 16px;
-
-                        .button {
-                            white-space: nowrap;
-                            font: 700 12px/12px var(--base-font);
-                            padding: 12px;
-
-                            &:focus {
-                                outline: none;
-                                box-shadow: none;
-                            }
-                        }
-                    }
-
-                    &.applied {
-                        background-color: #f8f4e7;
-                        cursor: default;
-                        pointer-events: none;
-
-                        .card-section-actions {
-                            button {
-                                background-color: rgba(255, 255, 255, 0.5);
-                                color: #0f0f0f;
-                                border-color: #c2c2c2;
-                            }
-                        }
-
-                        .card-block {
-                            &.card-block-fund {
-                                .fund-organization {
-                                    color: #4b4b4b;
-                                }
-
-                                .fund-title {
-                                    color: #4b4b4b;
-                                }
-                            }
-                        }
-                    }
-
-                    &.selected {
-                        background: #f8fbf7;
-                    }
-                }
-
-                &.card-section-primary {
-                    padding: 0;
-                }
-            }
-
-            &:last-child {
-                margin-bottom: 0;
-            }
         }
     }
 
@@ -839,24 +408,7 @@
         }
     }
 
-    @media (max-width: 1199px) {
-        .card-header {
-            margin: 25px 0 15px;
-        }
-    }
-
     @media (max-width: 991px) {
-        .card-header {
-            &:before {
-                width: calc(100% + 40px);
-                left: -20px;
-            }
-
-            & > .flex {
-                flex-direction: column;
-            }
-        }
-
         .block-title {
             margin: 0 0 20px;
             font: 500 28px/34px var(--base-font);
@@ -872,26 +424,6 @@
                 width: 38px !important;
                 margin-right: 3px !important;
                 font: 400 22px/31px var(--base-font) !important;
-            }
-        }
-
-        .fund-apply {
-            .card {
-                .card-section.card-section-fund {
-                    .card-block.card-block-fund {
-                        .fund-details {
-                            padding-right: 0;
-
-                            .fund-title {
-                                font: 500 15px/24px var(--base-font);
-                            }
-                        }
-                    }
-
-                    .card-section-actions {
-                        padding-top: 15px;
-                    }
-                }
             }
         }
 
@@ -919,162 +451,11 @@
                 font: 500 18px/26px var(--base-font);
             }
 
-            .sign_up-offices {
-                .sign_up-office {
-                    flex-wrap: wrap;
-                    padding: 20px 0 30px;
-
-                    .office-media {
-                        order: 1;
-                        padding-right: 15px;
-
-                        &.office-media-placeholder {
-                            img {
-                                height: 70px;
-                                width: 70px;
-                            }
-                        }
-                    }
-
-                    .office-contacts {
-                        width: 60%;
-
-                        .office-contact {
-                            margin: 0 0 5px;
-                            font: 400 15px/20px var(--base-font);
-                        }
-                    }
-
-                    .office-map {
-                        order: 2;
-                        margin-top: 20px;
-                        width: 100%;
-
-                        .office-map-content {
-                            width: 100%;
-                        }
-
-                        .office-actions {
-                            padding-left: 50px;
-                        }
-                    }
-                }
-
-                &:last-child {
-                    border-bottom: 1px solid #edeef0;
-                }
-            }
-
             .sign_up-pane-body {
                 padding: 20px;
 
                 .sign_up-pane-subtitle {
                     font: 400 24px/30px var(--base-font);
-                }
-
-                .sign_up-office-edit {
-                    border-bottom: none;
-
-                    .sign_up-pane-section {
-                        border-bottom: none;
-                    }
-
-                    .schedule {
-                        border-collapse: collapse;
-
-                        td {
-                            display: inline-block;
-                            padding-right: 10px;
-
-                            &.breaks {
-                                padding-left: 0;
-                            }
-                        }
-
-                        tr {
-                            margin-bottom: 10px;
-
-                            &:first-child {
-                                border-top: none;
-                            }
-                        }
-
-                        .schedule-day-name {
-                            width: 100px;
-                            margin-top: 10px;
-                            padding-top: 5px;
-                        }
-
-                        .schedule-day-available {
-                            width: 60%;
-                        }
-
-                        .time {
-                            input {
-                                font: 400 14px/20px var(--base-font);
-                            }
-                        }
-
-                        .ui-control {
-                            &.ui-control-checkbox {
-                                padding-right: 5px;
-                            }
-
-                            &.ui-control-text {
-                                width: 62px !important;
-                                height: 30px !important;
-
-                                input {
-                                    padding: 4px 10px;
-                                }
-                            }
-
-                            &.breaks {
-                                input {
-                                    margin-right: 10px;
-                                    width: 60px;
-                                }
-                            }
-                        }
-                    }
-
-                    .office-edit-actions {
-                        .sign_up-pane-col {
-                            border-top: none;
-                        }
-
-                        .flex-row {
-                            flex-direction: column;
-
-                            .flex-col {
-                                margin-top: 12px;
-
-                                &:first-child {
-                                    margin-top: 0;
-                                }
-                            }
-                        }
-                    }
-                }
-
-                .card-section-fund {
-                    padding: 20px 20px 30px;
-
-                    .card-block {
-                        &.card-block-fund {
-                            padding-bottom: 20px;
-
-                            .fund-title {
-                                font: 500 16px/26px var(--base-font);
-                                margin: 0 0 0;
-                            }
-
-                            .fund-organization {
-                                font: 400 13px/16px var(--base-font);
-                                margin: 0 0 10px;
-                            }
-                        }
-                    }
                 }
             }
 

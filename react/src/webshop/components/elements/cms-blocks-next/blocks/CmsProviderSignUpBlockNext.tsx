@@ -3,7 +3,6 @@ import Markdown from '../../markdown/Markdown';
 import Section from '../../sections/Section';
 import useAppConfigs from '../../../../hooks/useAppConfigs';
 import useAssetUrl from '../../../../hooks/useAssetUrl';
-import useEnvData from '../../../../hooks/useEnvData';
 import ImplementationCmsBlock from '../../../../props/models/ImplementationCmsBlock';
 import { stringValue, valueIsTrue } from '../helpers/values';
 import { cmsSectionClassName, cmsSectionStyle } from '../helpers/section';
@@ -12,7 +11,6 @@ export default function CmsProviderSignUpBlockNext({ block }: { block: Implement
     const values = block.values || {};
     const appConfigs = useAppConfigs();
     const assetUrl = useAssetUrl();
-    const envData = useEnvData();
 
     const title = stringValue(values.section_title);
     const descriptionHtml = block.values_html?.section_description || '';
@@ -35,16 +33,6 @@ export default function CmsProviderSignUpBlockNext({ block }: { block: Implement
         return appConfigs?.fronts.url_provider_sign_up || '';
     }, [appConfigs?.fronts.url_provider_sign_up]);
 
-    const signUpUrlParams = useMemo(() => {
-        const params = envData.config?.provider_sign_up_filters || {};
-        const paramKeys = Object.keys(params);
-
-        return [
-            paramKeys.length > 0 ? '?' : '',
-            paramKeys.map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(params[key])).join('&'),
-        ].join('');
-    }, [envData.config?.provider_sign_up_filters]);
-
     if (!title && !descriptionHtml && !imageUrl && !buttonText) {
         return null;
     }
@@ -60,10 +48,7 @@ export default function CmsProviderSignUpBlockNext({ block }: { block: Implement
                         )}
                         {buttonText && (
                             <p className="cms-provider-sign-up-actions">
-                                <a
-                                    className="button button-primary-outline"
-                                    href={providerSignUpUrl + signUpUrlParams}
-                                    target="_self">
+                                <a className="button button-primary-outline" href={providerSignUpUrl} target="_self">
                                     {buttonText}
                                     <em className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
                                 </a>
