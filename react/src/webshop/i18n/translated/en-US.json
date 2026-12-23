@@ -127,7 +127,9 @@
         "terms_and_conditions": "General conditions{{pageTitleSuffix}}",
         "voucher": "Your credit - {{fund_name}}{{pageTitleSuffix}}",
         "vouchers": "My credit{{pageTitleSuffix}}",
-        "products": "Offer{{pageTitleSuffix}}"
+        "products": "Offer{{pageTitleSuffix}}",
+        "voucher-pass": "My pass{{pageTitleSuffix}}",
+        "voucher-passes": "My passes{{pageTitleSuffix}}"
     },
     "page_title": "Forus platform",
     "test": "{{name}} {{foo}}",
@@ -344,7 +346,8 @@
             "geertruidenberg": "Start application",
             "hartvanwestbrabant": "Start application",
             "midden_drenthe": "Activate credit",
-            "potjeswijzer": "Start application"
+            "potjeswijzer": "Start application",
+            "gelrepas": "Apply for a pass"
         },
         "language": {
             "prefix": "Your language:"
@@ -363,8 +366,8 @@
         "logout": "Logout",
         "options": {
             "digid": {
-                "description": "Open DigiD login screen",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Log in"
             },
             "email": {
                 "description": "Receive a login link by email",
@@ -399,8 +402,7 @@
         "title": "Login",
         "header": {
             "digid": {
-                "description": "In which municipality do you live?",
-                "title": "Log in with DigiD"
+                "description": "In which municipality do you live?"
             }
         }
     },
@@ -635,8 +637,8 @@
                 "title": "I have an activation code"
             },
             "digid": {
-                "description": "Open the DigiD login screen",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Log in"
             },
             "request": {
                 "description": "Go through the application form to request a credit",
@@ -1618,7 +1620,6 @@
         },
         "buttons": {
             "buy": "Booking",
-            "buy_label": "Open Reservation Form",
             "groningen": {
                 "request": "Request"
             },
@@ -1627,13 +1628,9 @@
                 "request": "Request"
             },
             "request": "Activate",
-            "bookmark": "Add to wish list"
-        },
-        "funds": {
-            "fund": "Credit:",
-            "not_available_label": "Reservation",
-            "not_available_value": "Not available",
-            "title": "Credit"
+            "bookmark": "Add to wish list",
+            "see_all_fund_options": "View all vouchers for this offer",
+            "show_applicable_funds": "See which vouchers you can use"
         },
         "labels": {
             "category": "Category:",
@@ -1654,7 +1651,6 @@
             "payment_options": "Payment options",
             "payment_option_link": "Read more about payment options",
             "attention": "Note!",
-            "choose_credit": "Choose the credit",
             "collapse_section": "Section Collapse",
             "description_card": "Description",
             "dont_have_voucher": "No credit yet?",
@@ -1676,11 +1672,13 @@
             "add_to_favorites": "Add to Favorites",
             "remove_from_favorites": "Remove from favorites",
             "duration_of_promotion": "Duration",
-            "request_one_now": "Make an inquiry",
+            "request_one_now": "Apply now",
             "ideal_logo_alt": "iDEAL | Wero logo",
             "payment_option_ideal": "Online additional payment (iDEAL | Wero)",
-            "buy_now": "Select this offer",
-            "login_to_order": "Log in and check my balance"
+            "login_to_order": "Log in and check my balance",
+            "gelrepas": {
+                "dont_have_voucher": "Don't have a Gelrepas yet?"
+            }
         },
         "low_amount": "You do not have a credit with sufficient balance.",
         "map": {
@@ -1694,7 +1692,8 @@
             "payout": "Disbursement"
         },
         "other_products": "You might also like this?",
-        "discount": "{{value}} discount"
+        "discount": "{{value}} discount",
+        "reservation_options_unavailable": "We were unable to verify whether you can make a reservation for this offer. Please try again later."
     },
     "records_create": {
         "buttons": {
@@ -2622,16 +2621,6 @@
         "contact_provider": "Contact the ",
         "title": "Cancel reservation"
     },
-    "modal_product_reserve_extra_payment": {
-        "buttons": {
-            "adjust": "Back",
-            "submit": "Confirm"
-        },
-        "header": {
-            "subtitle": "Additional payments are made via IDeal.",
-            "title": "Choose a bank"
-        }
-    },
     "modal": {
         "buttons": {
             "cancel": "Cancel",
@@ -2968,12 +2957,13 @@
                 "price": "Amount",
                 "title": "Title",
                 "cancellation_note": "Provider message:",
-                "rejection_note": "Provider Notice:"
+                "rejection_note": "Provider Notice:",
+                "extra_payment": "Additional payment"
             },
-            "loading": "Loading",
             "title": "Reservation details",
             "reservation_fields_title": "Data",
-            "reservation_fields_for_provider_title": "Added by provider"
+            "reservation_fields_for_provider_title": "Added by provider",
+            "loading": "Loading"
         },
         "expired": "Sorry, your reservation was canceled during the checkout process because the selected product is sold out.",
         "extra_amount_refund": {
@@ -2987,7 +2977,7 @@
             "method": "Method",
             "refunded": "Refunded",
             "status": "Status",
-            "amount": "Self additional payment"
+            "amount": "Additional payment"
         },
         "title": "Top-up data",
         "expiring": "Please note that there are <strong>{{expiresIn}} minutes</strong> left to make the additional payment. Otherwise, the reservation will be automatically canceled."
@@ -3493,8 +3483,8 @@
         "adjust": "Adjust",
         "auto_close_after": "Automatically close after {{ dismissTime }} seconds",
         "auto_close_disabled": "Automatic closing is disabled",
-        "hide_notifications": "Hide +{{ count }} notifications",
-        "show_notifications": "Show +{{ count }} notifications"
+        "hide_notifications": "Hide additional notifications ({{ count }})",
+        "show_notifications": "Show additional notifications ({{ count }})"
     },
     "confirm_reimbursement_destroy": {
         "confirm_btn": "Confirm",
@@ -3531,79 +3521,47 @@
     "modal_reserve_product": {
         "add_email": "Add",
         "buttons": {
-            "adjust": "Back",
             "back": "Back",
             "cancel": "Cancel",
-            "confirm": "Confirm",
             "go_to_reservation": "Go to reservation",
             "processing": "Process",
-            "submit": "Submit",
             "next": "Next",
             "skip": "Skip"
         },
         "cancel": "Cancel",
-        "choose_credit": "Choose the credit to pay with",
+        "choose_credit": "Choose a voucher to pay with",
         "close": "Close",
         "confirm_notes": {
             "buttons": {
-                "adjust": "Back",
                 "submit": "Attach"
             },
             "header": {
-                "title": "Confirm your reservation"
-            },
-            "labels": {
-                "birth_date": "Date of birth: ",
-                "city": "Location:",
-                "empty": "Empty",
-                "first_name": "First name: ",
-                "house_nr": "House number:",
-                "house_nr_addition": "House number addition:",
-                "last_name": "Last name: ",
-                "notes": "Remark: ",
-                "phone": "Phone number: ",
-                "postal_code": "Zip code:",
-                "street": "Street:"
+                "title": "Confirm the reservation"
             },
             "modal_section": {
-                "title": "Check your information:"
+                "title": "Check the details."
             }
         },
-        "description_formal": "You use your <strong>{{fund}}</strong> credit for this reservation.<br/>Are you placing a reservation? Then you agree that we share your personal information with the provider.",
+        "description_formal": "You’ll use your <strong>{{fund}}</strong> voucher for this reservation.<br/>By making a reservation, you agree that we may share your information with the provider.",
         "description_formal_time": "You can still cancel the reservation within {{ days_to_cancel }} days after confirmation. ",
         "description_informal_time": "You can still cancel the reservation within {{ days_to_cancel }} days after confirmation.",
-        "email_setup_description": "Add your email address to receive messages.",
         "email_setup_title": "Add email address",
         "error": {
-            "close": "Close",
             "description": "Could not complete the reservation. Please try again later.",
-            "title": "Wrong!"
+            "form_changed": "The provider has changed the reservation form. Please start your reservation again."
         },
-        "extra_payment_description": "Additional payment",
         "extra_payment": {
-            "external_link": "The link leads to an external website.",
-            "extra_payment": "Paying extra yourself",
-            "header": {
-                "subtitle": "You must pay an additional fee to complete your reservation.",
-                "title": "Additional payment"
-            },
-            "offer_cost": "The cost of the offer",
-            "remaining_credit": "Remaining on credit"
+            "external_link": "The link leads to an external website."
         },
         "fill_notes": {
-            "header": {
-                "subtitle": "{{provider_name}} enter your information to make a reservation.",
-                "title": "Enter your information"
-            },
             "labels": {
                 "address": "Address",
-                "address_optional": "Address (optional)",
                 "birth_date": "Date of birth",
                 "birth_date_optional": "Date of birth (optional)",
                 "city": "Location",
                 "first_name": "First name",
-                "house_nr": "House number",
-                "house_nr_addition": "House number addition",
+                "house_number": "House number",
+                "house_number_addition": "House number addition",
                 "last_name": "Surname",
                 "phone": "Phone number",
                 "phone_optional": "Phone number (optional)",
@@ -3613,31 +3571,87 @@
                 "notes_optional": "Note (optional)"
             },
             "max_characters": "Max. 400 characters",
-            "placeholders": {
-                "address": "Address",
-                "birth_date": "Date of birth",
-                "city": "Location",
-                "first_name": "First name",
-                "last_name": "Surname",
-                "notes": "Note",
-                "phone": "Phone number",
-                "postal_code": "Postal code",
-                "street": "Street"
+            "header": {
+                "subtitle": "{{provider_name}} needs this information to make the reservation.",
+                "title": "Enter the details"
             }
         },
         "header": {
             "title": "Make a reservation"
         },
-        "multiple_vouchers_warning": "Some of your credits do not have a sufficient balance. By using one of these vouchers, you will have to pay the missing amount at the end of the reservation.",
-        "single_voucher_warning": "There is insufficient balance on your credit, you must pay the missing amount at the end of the reservation via one of the available payment methods.",
         "skip": "Skip",
         "success": {
             "close": "Close",
-            "description": "Your reservation has been made.",
-            "title": "It worked!"
+            "title": "It worked!",
+            "description": "The reservation has been made."
         },
-        "voucher_image_alt": "Credit",
-        "description_informal": "You use your <strong>{{fund}}</strong> credit for this reservation.<br/>Are you making a reservation? Then you agree that we share your personal data with the provider."
+        "description_informal": "You’ll use your <strong>{{fund}}</strong> voucher for this reservation.<br/>By making a reservation, you agree that we may share your information with the provider.",
+        "change_pass": "Choose another pass",
+        "choose_linked_voucher": "Choose a voucher linked to this pass",
+        "choose_pass": "Choose a pass",
+        "choose_pass_description": "Choose a pass, then select one of its vouchers.",
+        "choose_pass_or_voucher": "Choose a pass, then select one of its vouchers. You can also choose one of your own vouchers directly.",
+        "choose_voucher_description": "Choose a voucher for this reservation.",
+        "choose_voucher_or_pass": "Choose one of your own vouchers or use a pass to see its vouchers.",
+        "clear_address": "Clear fields",
+        "confirm_and_pay": "Confirm and pay",
+        "holder_address": "Pass holder’s address",
+        "holder_description": "{{provider_name}} needs the pass holder’s details for this reservation.",
+        "holder_details": "Enter the pass holder’s details",
+        "my_address": "My address",
+        "no_holder_address": "There’s no address on file for this pass. Skip this step.",
+        "not_shared": "Not shared",
+        "optional_address_title": "{{title}} (optional)",
+        "postal_address": "Mailing address",
+        "pricing": {
+            "at_checkout": "Determined at checkout",
+            "balance": "Available on this voucher",
+            "checkout_explanation": "The provider will confirm the final price at checkout.",
+            "covered": "From this voucher",
+            "covered_explanation": "You’ll pay the full amount with this voucher.",
+            "covered_explanation_informal": "You’ll pay the full amount with this voucher.",
+            "discount": "Discount",
+            "discount_explanation": "At checkout, the provider will apply the {{discount}} discount and confirm the final price.",
+            "free_explanation": "This reservation is free.",
+            "method": "Payment method",
+            "online_explanation": "You’ll pay the full amount of {{amount}} online.",
+            "online_explanation_informal": "You’ll pay the full amount of {{amount}} online.",
+            "pay_online": "Pay online",
+            "pay_provider": "Due to the provider",
+            "price": "Price with this voucher",
+            "provider": "Directly to the provider",
+            "provider_explanation": "You’ll pay {{amount}} directly to the provider when you use your reservation.",
+            "provider_explanation_informal": "You’ll pay {{amount}} directly to the provider when you use your reservation.",
+            "split_explanation": "You’ll pay {{covered}} with this voucher and the remaining {{amount}} online.",
+            "split_explanation_informal": "You’ll pay {{covered}} with this voucher and the remaining {{amount}} online.",
+            "voucher": "With this voucher"
+        },
+        "privacy_notice": "By making a reservation, you agree that we may share your information with the provider.",
+        "privacy_notice_informal": "By making a reservation, you agree that we may share your information with the provider.",
+        "profile_incomplete": "Some of the pass holder’s details are missing or incorrect. Contact {{sponsor}}, the organization that issued the pass.",
+        "registered_address": "Home address",
+        "remaining_uses": "Remaining uses: {{count}}",
+        "reservation_blocked": "You can’t reserve with this pass",
+        "save_address": "Save this address to my profile",
+        "selected_pass": "Selected pass",
+        "selection_description": "Check the voucher and price.",
+        "shared_confirmation": "Confirm the reservation for the pass holder",
+        "shared_notice": "The provider will receive the details you enter on behalf of the pass holder.",
+        "shared_notice_informal": "The provider will receive the details you enter on behalf of the pass holder.",
+        "shared_with_me": "Shared with me",
+        "skip_birth_date": "Do not share the date of birth",
+        "summary": {
+            "offer": "Offer",
+            "payment": "Payment",
+            "provider": "From: {{provider}}",
+            "shared_details": "Details the provider will receive",
+            "via": "Via: {{pass}}"
+        },
+        "update_address": "Update this address in my profile as well",
+        "use_pass": "Use a pass",
+        "use_voucher": "Use my voucher",
+        "your_selection": "Selected voucher",
+        "email_setup_description": "Add an email address to receive messages."
     },
     "modal_logout": {
         "description_formal": "Are you sure you want to log out?",
@@ -3909,13 +3923,39 @@
     "product_payment": {
         "cancellation": "Canceling does not refund payments made directly to the provider. Contact the provider about any refund.",
         "choose_voucher": "Choose the voucher",
-        "confirm_amount": "You pay <strong>{{amount}}</strong> directly to the provider.",
-        "description": "Your voucher lets you reserve this offer, but you have to pay the provider separately.",
         "external": "Direct payment to the provider",
         "external_amount": "External payment amount",
         "external_due": "To pay directly to the provider",
         "external_received": "Paid directly to the provider",
         "source": "Payment method",
-        "voucher": "Voucher balance"
+        "voucher": "Voucher balance",
+        "checkout_external": "The provider determines the final price at checkout. You pay the provider directly.",
+        "checkout_voucher": "The provider sets the final price at checkout. You pay with your voucher. If the balance is too low, you may need to pay the difference.",
+        "price_at_checkout": "Price is determined at checkout"
+    },
+    "voucher_passes": {
+        "active": "Active",
+        "birth_date": "Date of birth",
+        "deactivated": "Deactivated",
+        "details": {
+            "confirm_deactivation": "Would you like to deactivate this Gelrepas?",
+            "confirm_reactivation": "Would you like to reactivate this Gelrepas?",
+            "deactivate": "Deactivate Gelrepas",
+            "deactivation_description": "The physical pass and the digital QR code will no longer work. This also applies to anyone with whom you share the pass. If you find the pass, you can reactivate it here.",
+            "description": "View the vouchers and transactions on this pass.",
+            "found_pass": "I found my Gelrepas",
+            "lost_pass": "I lost my Gelrepas",
+            "name": "Name",
+            "qr_label": "QR code for pass {{code}}",
+            "reactivate": "Activate Gelrepas",
+            "reactivation_description": "The physical pass and the digital QR code will work again. People with whom you share the pass will also be able to use it again.",
+            "title": "My pass"
+        },
+        "empty_active": "No active passes",
+        "empty_deactivated": "No deactivated passes",
+        "municipality": "Municipality code",
+        "number": "Pass number",
+        "pass": "Pass #{{id}}",
+        "title": "My passes"
     }
 }

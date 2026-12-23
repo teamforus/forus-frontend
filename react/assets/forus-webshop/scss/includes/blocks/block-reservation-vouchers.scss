@@ -1,0 +1,133 @@
+.block.block-reservation-vouchers {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    .reservation-voucher-heading {
+        margin: 0;
+        font: 600 14px/20px var(--base-font);
+    }
+
+    .reservation-voucher-item {
+        display: grid;
+        grid-template-columns: 80px minmax(0, 1fr);
+        width: 100%;
+        min-height: 100px;
+        padding: 0;
+        overflow: hidden;
+        cursor: pointer;
+        background: var(--showcase-item-background);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        box-shadow: var(--showcase-item-shadow);
+        transition:
+            background-color 0.4s,
+            box-shadow 0.4s;
+
+        & + .reservation-voucher-item {
+            margin-top: 4px;
+        }
+
+        &:hover {
+            background: var(--showcase-item-hover-background, var(--showcase-item-background));
+            box-shadow: var(--showcase-item-hover-shadow);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--tc-link);
+            outline-offset: 2px;
+        }
+    }
+
+    .reservation-voucher-image {
+        padding: 15px 0 15px 15px;
+
+        img {
+            display: block;
+            width: 100%;
+            border-radius: var(--border-radius);
+        }
+    }
+
+    .reservation-voucher-details {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        column-gap: 12px;
+        padding: 15px;
+    }
+
+    .reservation-voucher-info {
+        display: flex;
+        flex-direction: column;
+        align-self: start;
+        gap: 2px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .reservation-voucher-name {
+        color: #00122a;
+        font: 700 16px/20px var(--heading-font-family);
+    }
+
+    .reservation-voucher-balance {
+        color: #00122a;
+        font: 700 16px/20px var(--base-font);
+    }
+
+    .reservation-voucher-meta {
+        color: #595959;
+        font: 400 13px/20px var(--base-font);
+
+        &.reservation-voucher-validity {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+
+            .reservation-voucher-issuer {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+            }
+
+            .reservation-voucher-expiry {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                white-space: nowrap;
+
+                &::before {
+                    content: '';
+                    width: 5px;
+                    height: 5px;
+                    border-radius: 50%;
+                    background: #ccc;
+                }
+            }
+        }
+    }
+
+    @media screen and (max-width: 1000px) {
+        .reservation-voucher-item {
+            grid-template-columns: 60px minmax(0, 1fr);
+            gap: 12px;
+            min-height: auto;
+            padding: 12px;
+        }
+
+        .reservation-voucher-image {
+            padding: 0;
+        }
+
+        .reservation-voucher-details {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            padding: 0;
+        }
+
+        .reservation-voucher-name {
+            font: 600 14px/20px var(--base-font);
+        }
+    }
+}

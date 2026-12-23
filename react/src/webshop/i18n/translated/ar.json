@@ -8,8 +8,8 @@
         "logout": "تسجيل الخروج",
         "options": {
             "digid": {
-                "description": "افتح شاشة تسجيل الدخول إلى DigiD",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "تسجيل الدخول"
             },
             "email": {
                 "description": "تلقي رابط تسجيل الدخول عبر البريد الإلكتروني",
@@ -44,8 +44,7 @@
         "title": "تسجيل الدخول",
         "header": {
             "digid": {
-                "description": "في أي بلدية تسكن؟",
-                "title": "تسجيل الدخول باستخدام DigiD"
+                "description": "في أي بلدية تسكن؟"
             }
         }
     },
@@ -369,7 +368,9 @@
         "terms_and_conditions": "الشروط والأحكام العامة{{pageTitleSuffix}}",
         "voucher": "ائتمانك - {{fund_name}}{{pageTitleSuffix}}",
         "vouchers": "رصيدي{{pageTitleSuffix}}",
-        "products": "العرض{{pageTitleSuffix}}"
+        "products": "العرض{{pageTitleSuffix}}",
+        "voucher-pass": "بطاقتي{{pageTitleSuffix}}",
+        "voucher-passes": "بطاقاتي{{pageTitleSuffix}}"
     },
     "page_title": "منصة فورس",
     "product_bookmark_push": {
@@ -511,8 +512,8 @@
         "adjust": "ضبط",
         "auto_close_after": "{{ dismissTime }} إغلاق تلقائي بعد ثوانٍ",
         "auto_close_disabled": "تم تعطيل الإغلاق التلقائي",
-        "hide_notifications": "{{ count }} إخفاء + إشعارات",
-        "show_notifications": "{{ count }} عرض + إشعارات"
+        "hide_notifications": "إخفاء الإشعارات الإضافية ({{ count }})",
+        "show_notifications": "عرض إشعارات إضافية ({{ count }})"
     },
     "security_2fa": {
         "breadcrumbs": {
@@ -799,7 +800,8 @@
             "geertruidenberg": "بدء التطبيق",
             "hartvanwestbrabant": "بدء التطبيق",
             "midden_drenthe": "تفعيل الائتمان",
-            "potjeswijzer": "بدء التطبيق"
+            "potjeswijzer": "بدء التطبيق",
+            "gelrepas": "تقديم طلب للحصول على بطاقة"
         },
         "language": {
             "prefix": "لغتك"
@@ -881,8 +883,8 @@
                 "title": "لدي رمز التفعيل"
             },
             "digid": {
-                "description": "افتح شاشة تسجيل الدخول إلى DigiD",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "تسجيل الدخول"
             },
             "request": {
                 "description": "تصفح نموذج الطلب لطلب الحصول على ائتمان",
@@ -1918,7 +1920,6 @@
         },
         "buttons": {
             "buy": "الحجز",
-            "buy_label": "فتح استمارة الحجز",
             "groningen": {
                 "request": "الطلب"
             },
@@ -1927,13 +1928,9 @@
                 "request": "الطلب"
             },
             "request": "تفعيل",
-            "bookmark": "إضافة إلى قائمة الرغبات"
-        },
-        "funds": {
-            "fund": "ائتمان:",
-            "not_available_label": "الحجز",
-            "not_available_value": "غير متوفر",
-            "title": "الائتمان"
+            "bookmark": "إضافة إلى قائمة الرغبات",
+            "see_all_fund_options": "عرض جميع الأرصدة المتاحة لهذا العرض",
+            "show_applicable_funds": "عرض الأرصدة التي يمكنك استخدامها"
         },
         "labels": {
             "category": "الفئة:",
@@ -1954,7 +1951,6 @@
             "payment_options": "خيارات الدفع",
             "payment_option_link": "اقرأ المزيد عن خيارات الدفع",
             "attention": "ملاحظة!",
-            "choose_credit": "اختر الرصيد",
             "collapse_section": "قسم الطي",
             "description_card": "الوصف",
             "dont_have_voucher": "لا يوجد رصيد بعد؟",
@@ -1976,11 +1972,13 @@
             "add_to_favorites": "إضافة إلى المفضلة",
             "remove_from_favorites": "إزالة من المفضلة",
             "duration_of_promotion": "المدة",
-            "request_one_now": "قم بإجراء استفسار",
+            "request_one_now": "قدّم طلبًا الآن",
             "ideal_logo_alt": "iDEAL | شعار ويرو",
             "payment_option_ideal": "الدفع عبر الإنترنت (iDEAL | Wero)",
-            "buy_now": "اختر هذا العرض",
-            "login_to_order": "تسجيل الدخول والاطلاع على رصيدي"
+            "login_to_order": "تسجيل الدخول والاطلاع على رصيدي",
+            "gelrepas": {
+                "dont_have_voucher": "ألا تملك بطاقة Gelrepas بعد؟"
+            }
         },
         "low_amount": "ليس لديك رصيد ائتماني كافٍ.",
         "map": {
@@ -1994,7 +1992,8 @@
             "payout": "الصرف"
         },
         "other_products": "قد يعجبك هذا أيضاً؟",
-        "discount": "خصم بقيمة {{value}}"
+        "discount": "خصم بقيمة {{value}}",
+        "reservation_options_unavailable": "لم نتمكن من التحقق مما إذا كان بإمكانك حجز هذا العرض. يرجى إعادة المحاولة لاحقًا."
     },
     "records_create": {
         "buttons": {
@@ -2841,12 +2840,13 @@
                 "price": "المبلغ",
                 "title": "العنوان",
                 "cancellation_note": "رسالة الموفر:",
-                "rejection_note": "رسالة الموفر:"
+                "rejection_note": "رسالة الموفر:",
+                "extra_payment": "المبلغ الإضافي"
             },
-            "loading": "التحميل",
             "title": "تفاصيل الحجز",
             "reservation_fields_title": "البيانات",
-            "reservation_fields_for_provider_title": "تمت الإضافة من قبل المزود"
+            "reservation_fields_for_provider_title": "تمت الإضافة من قبل المزود",
+            "loading": "التحميل"
         },
         "expired": "عذرًا، تم إلغاء حجزك أثناء عملية الدفع لأن المنتج المحدد تم بيعه بالكامل.",
         "extra_amount_refund": {
@@ -2860,7 +2860,7 @@
             "method": "الطريقة",
             "refunded": "مستردة",
             "status": "الحالة",
-            "amount": "الدفع الذاتي"
+            "amount": "المبلغ الإضافي"
         },
         "labels": {
             "cancel": "إلغاء",
@@ -3194,27 +3194,14 @@
         },
         "title": "إلغاء الحجز"
     },
-    "modal_product_reserve_extra_payment": {
-        "buttons": {
-            "adjust": "رجوع",
-            "submit": "تأكيد"
-        },
-        "header": {
-            "subtitle": "يتم سداد المدفوعات الإضافية عبر IDeal.",
-            "title": "اختر بنكاً"
-        }
-    },
     "modal_reserve_product": {
         "add_email": "إضافة",
         "buttons": {
-            "adjust": "رجوع",
             "back": "رجوع",
             "cancel": "إلغاء",
-            "confirm": "تأكيد",
             "go_to_reservation": "الانتقال إلى الحجز",
             "next": "التالي",
             "processing": "العملية",
-            "submit": "إرسال",
             "skip": "تخطي"
         },
         "cancel": "إلغاء",
@@ -3222,64 +3209,35 @@
         "close": "إغلاق",
         "confirm_notes": {
             "buttons": {
-                "adjust": "رجوع",
                 "submit": "تأكيد"
             },
             "header": {
                 "title": "تأكيد الحجز"
             },
-            "labels": {
-                "birth_date": "تاريخ الميلاد ",
-                "city": "المكان:",
-                "empty": "فارغة",
-                "first_name": "الاسم الأول ",
-                "house_nr": "رقم المنزل",
-                "house_nr_addition": "إضافة رقم المنزل:",
-                "last_name": "اللقب ",
-                "notes": "ملاحظة: ",
-                "phone": "رقم الهاتف ",
-                "postal_code": "الرمز البريدي",
-                "street": "الشارع:"
-            },
             "modal_section": {
-                "title": "تحقق من التفاصيل الخاصة بك:"
+                "title": "تحقق من البيانات."
             }
         },
-        "description_formal": "سوف تستخدم رصيدك <strong>{{fund}}</strong><br/>رصيدك لهذا الحجز هل تقوم بالحجز؟ إذن أنت توافق على مشاركة بياناتك الشخصية مع مقدم الخدمة.",
+        "description_formal": "ستستخدم رصيدك في <strong>{{fund}}</strong> لهذا الحجز.<br/>عند إجراء الحجز، فإنك توافق على أن نشارك بياناتك مع المزود.",
         "description_formal_time": "{{ days_to_cancel }} لا يزال بإمكانك إلغاء الحجز في غضون أيام بعد تأكيد الحجز.",
         "description_informal_time": "{{ days_to_cancel }} لا يزال بإمكانك إلغاء الحجز في غضون أيام بعد تأكيد الحجز.",
-        "email_setup_description": "أضف عنوان بريدك الإلكتروني لتلقي الرسائل.",
         "email_setup_title": "إضافة عنوان البريد الإلكتروني",
         "error": {
-            "close": "إغلاق",
             "description": "تعذر إكمال الحجز. يرجى المحاولة مرة أخرى لاحقاً.",
-            "title": "خطأ!"
+            "form_changed": "قام المزود بتعديل نموذج الحجز. يرجى إعادة عملية الحجز من جديد."
         },
-        "extra_payment_description": "المدفوعات الإضافية",
         "extra_payment": {
-            "external_link": "يؤدي الرابط إلى موقع إلكتروني خارجي.",
-            "extra_payment": "دفع مبلغ إضافي بنفسك",
-            "header": {
-                "subtitle": "سيتعين عليك دفع رسوم إضافية لإتمام الحجز.",
-                "title": "المدفوعات الإضافية"
-            },
-            "offer_cost": "تكلفة العرض",
-            "remaining_credit": "المتبقي على الائتمان"
+            "external_link": "يؤدي الرابط إلى موقع إلكتروني خارجي."
         },
         "fill_notes": {
-            "header": {
-                "subtitle": "{{provider_name}} املأ بياناتك لإجراء الحجز.",
-                "title": "أدخل بياناتك"
-            },
             "labels": {
                 "address": "العنوان",
-                "address_optional": "العنوان (اختياري)",
                 "birth_date": "تاريخ الميلاد",
                 "birth_date_optional": "تاريخ الميلاد (اختياري)",
                 "city": "الموقع",
                 "first_name": "الاسم الأول",
-                "house_nr": "رقم المنزل",
-                "house_nr_addition": "إضافة رقم المنزل",
+                "house_number": "رقم المنزل",
+                "house_number_addition": "إضافة رقم المنزل",
                 "last_name": "اللقب",
                 "phone": "رقم الهاتف",
                 "phone_optional": "رقم الهاتف (اختياري)",
@@ -3289,31 +3247,87 @@
                 "notes_optional": "ملاحظة (اختياري)"
             },
             "max_characters": "كحد أقصى. 400 حرف",
-            "placeholders": {
-                "address": "العنوان",
-                "birth_date": "تاريخ الميلاد",
-                "city": "الموقع",
-                "first_name": "الاسم الأول",
-                "last_name": "اللقب",
-                "notes": "تعليق",
-                "phone": "رقم الهاتف",
-                "postal_code": "الرمز البريدي",
-                "street": "الشارع"
+            "header": {
+                "subtitle": "{{provider_name}} يحتاج إلى هذه البيانات لإجراء الحجز.",
+                "title": "أدخل البيانات"
             }
         },
         "header": {
             "title": "قم بالحجز"
         },
-        "multiple_vouchers_warning": "لا يوجد رصيد كافٍ في بعض قسائمك. باستخدام إحدى هذه القسائم، سيتعين عليك دفع المبلغ الناقص في نهاية الحجز.",
-        "single_voucher_warning": "لا يوجد رصيد غير كافٍ في رصيدك، يجب عليك دفع المبلغ الناقص في نهاية الحجز عبر إحدى طرق الدفع المتاحة.",
         "skip": "تخطي",
         "success": {
             "close": "إغلاق",
-            "description": "تم إجراء الحجز الخاص بك.",
-            "title": "لقد نجح الأمر!"
+            "title": "لقد نجح الأمر!",
+            "description": "تم إجراء الحجز."
         },
-        "voucher_image_alt": "الائتمان",
-        "description_informal": "يمكنك استخدام <strong>{{fund}}</strong> رصيدك لهذا الحجز.<br/>هل تقوم بالحجز؟ إذن أنت توافق على مشاركة بياناتك الشخصية مع مقدم الخدمة."
+        "description_informal": "ستستخدم رصيدك في <strong>{{fund}}</strong> لهذا الحجز.<br/>عند إجراء الحجز، فإنك توافق على أن نشارك بياناتك مع المزود.",
+        "change_pass": "اختيار بطاقة أخرى",
+        "choose_linked_voucher": "اختر رصيدًا من هذه البطاقة",
+        "choose_pass": "اختر بطاقة",
+        "choose_pass_description": "اختر بطاقة أولاً، ثم اختر أحد الأرصدة المرتبطة بها.",
+        "choose_pass_or_voucher": "اختر بطاقة أولاً، ثم اختر أحد الأرصدة المرتبطة بها. يمكنك أيضًا اختيار أحد أرصدتك مباشرةً.",
+        "choose_voucher_description": "اختر رصيدًا لهذا الحجز.",
+        "choose_voucher_or_pass": "اختر رصيدًا خاصًا بك أو استخدم بطاقةً للاطلاع على الأرصدة المرتبطة بها.",
+        "clear_address": "مسح الحقول",
+        "confirm_and_pay": "التأكيد والدفع",
+        "holder_address": "عنوان حامل البطاقة",
+        "holder_description": "{{provider_name}} يحتاج إلى بيانات حامل البطاقة لإجراء هذا الحجز.",
+        "holder_details": "أدخل بيانات حامل البطاقة",
+        "my_address": "بيانات عنواني",
+        "no_holder_address": "لا يوجد عنوان معروف لهذه البطاقة. تخطَّ هذه الخطوة.",
+        "not_shared": "لن تتم مشاركة تاريخ الميلاد",
+        "optional_address_title": "{{title}} (اختياري)",
+        "postal_address": "العنوان البريدي",
+        "pricing": {
+            "at_checkout": "يتم تحديده عند الدفع",
+            "balance": "الرصيد المتاح",
+            "checkout_explanation": "يؤكد المزود السعر النهائي عند الدفع.",
+            "covered": "من هذا الرصيد",
+            "covered_explanation": "ستقوم بدفع المبلغ بالكامل باستخدام هذا الرصيد.",
+            "covered_explanation_informal": "ستدفع المبلغ بالكامل باستخدام هذا الرصيد.",
+            "discount": "خصم",
+            "discount_explanation": "عند الدفع، يطبّق المزود خصمًا بقيمة {{discount}} ويؤكد السعر النهائي.",
+            "free_explanation": "هذا الحجز مجاني.",
+            "method": "طريقة الدفع",
+            "online_explanation": "ستدفع المبلغ بالكامل ({{amount}}) عبر الإنترنت.",
+            "online_explanation_informal": "ستدفع المبلغ بالكامل ({{amount}}) عبر الإنترنت.",
+            "pay_online": "الدفع عبر الإنترنت",
+            "pay_provider": "المبلغ المستحق للمزود",
+            "price": "السعر باستخدام هذا الرصيد",
+            "provider": "مباشرةً للمزود",
+            "provider_explanation": "ستدفع {{amount}} مباشرةً للمزود عند استخدام حجزك.",
+            "provider_explanation_informal": "ستدفع {{amount}} مباشرةً للمزود عند استخدام حجزك.",
+            "split_explanation": "ستقوم بدفع مبلغ {{covered}} باستخدام هذا الرصيد. أما المبلغ المتبقي {{amount}} فستقوم بدفعه عبر الإنترنت.",
+            "split_explanation_informal": "ستدفع مبلغ {{covered}} باستخدام هذا الرصيد. أما المبلغ المتبقي {{amount}} فستدفعه عبر الإنترنت.",
+            "voucher": "باستخدام هذا الرصيد"
+        },
+        "privacy_notice": "عند إجراء الحجز، فإنك توافق على أن نشارك بياناتك مع المزود.",
+        "privacy_notice_informal": "عند إجراء الحجز، فإنك توافق على أن نشارك بياناتك مع المزود.",
+        "profile_incomplete": "بعض بيانات حامل البطاقة مفقودة أو غير صحيحة. يُرجى التواصل مع الجهة التي أصدرت البطاقة ({{sponsor}}).",
+        "registered_address": "عنوان السكن",
+        "remaining_uses": "عدد الاستخدامات المتبقية: {{count}}",
+        "reservation_blocked": "لا يمكن إجراء الحجز باستخدام هذه البطاقة",
+        "save_address": "حفظ هذا العنوان في ملف التعريف الخاص بي",
+        "selected_pass": "البطاقة المختارة",
+        "selection_description": "تحقق من الرصيد والسعر.",
+        "shared_confirmation": "تأكيد الحجز لحامل البطاقة",
+        "shared_notice": "يتلقى المزود البيانات التي تقوم بإدخالها نيابة عن حامل البطاقة.",
+        "shared_notice_informal": "يتلقى المزود البيانات التي تقوم بإدخالها نيابة عن حامل البطاقة.",
+        "shared_with_me": "بطاقات تمت مشاركتها معي",
+        "skip_birth_date": "عدم الإفصاح عن تاريخ الميلاد",
+        "summary": {
+            "offer": "العرض",
+            "payment": "الدفع",
+            "provider": "المزود: {{provider}}",
+            "shared_details": "البيانات التي يتلقاها المزود",
+            "via": "البطاقة: {{pass}}"
+        },
+        "update_address": "تحديث هذا العنوان في ملف التعريف الخاص بي أيضًا",
+        "use_pass": "استخدم البطاقة",
+        "use_voucher": "استخدام رصيدي",
+        "your_selection": "الرصيد المختار",
+        "email_setup_description": "أضف عنوان بريد إلكتروني لتلقي الرسائل."
     },
     "modal": {
         "buttons": {
@@ -3908,14 +3922,40 @@
     },
     "product_payment": {
         "cancellation": "إذا كنت قد دفعت لمقدم الخدمة، فتواصل معه لطلب استرداد المبلغ. لن تسترد المبلغ تلقائيًا عند إلغاء الحجز.",
-        "choose_voucher": "اختر القسيمة",
-        "confirm_amount": "تدفع <strong>{{amount}}</strong> مباشرةً لمقدم الخدمة.",
-        "description": "تتيح لك القسيمة حجز هذا العرض. وتدفع مباشرةً لمقدم الخدمة.",
+        "choose_voucher": "اختر الرصيد الذي تريد استخدامه",
         "external": "الدفع مباشرةً لمقدم الخدمة",
         "external_amount": "مبلغ الدفع المباشر",
         "external_due": "المبلغ المستحق لمقدم الخدمة",
         "external_received": "المبلغ المدفوع لمقدم الخدمة",
         "source": "طريقة الدفع",
-        "voucher": "رصيد القسيمة"
+        "voucher": "رصيد القسيمة",
+        "checkout_external": "يحدّد المزود السعر النهائي عند الدفع. ستدفع له مباشرةً.",
+        "checkout_voucher": "يحدّد المزود السعر النهائي عند الدفع. ستدفع من رصيدك. إذا لم يكفِ رصيدك، فقد تحتاج إلى دفع الفرق.",
+        "price_at_checkout": "يتم تحديد السعر عند الدفع"
+    },
+    "voucher_passes": {
+        "active": "نشطة",
+        "birth_date": "تاريخ الميلاد",
+        "deactivated": "معطّلة",
+        "details": {
+            "confirm_deactivation": "هل تريد إلغاء تفعيل بطاقة Gelrepas هذه؟",
+            "confirm_reactivation": "هل ترغب في إعادة تفعيل بطاقة Gelrepas هذه؟",
+            "deactivate": "إلغاء تفعيل بطاقة Gelrepas",
+            "deactivation_description": "عندئذٍ لن تعمل البطاقة المادية ورمز الاستجابة السريعة الرقمي. وينطبق هذا أيضًا على الأشخاص الذين تشاركهم البطاقة. إذا عثرت على البطاقة، يمكنك إعادة تفعيلها من هنا.",
+            "description": "اطّلع على الأرصدة والمعاملات على هذه البطاقة.",
+            "found_pass": "عثرت على بطاقة Gelrepas",
+            "lost_pass": "فقدت بطاقة Gelrepas",
+            "name": "الاسم",
+            "qr_label": "رمز الاستجابة السريعة للبطاقة {{code}}",
+            "reactivate": "تفعيل بطاقة Gelrepas",
+            "reactivation_description": "ستعود البطاقة المادية ورمز الاستجابة السريعة الرقمي إلى العمل. كما سيتمكن الأشخاص الذين تشاركهم البطاقة من استخدامها مرة أخرى.",
+            "title": "بطاقتي"
+        },
+        "empty_active": "لا توجد بطاقات نشطة",
+        "empty_deactivated": "لا توجد بطاقات معطلة",
+        "municipality": "رمز البلدية",
+        "number": "رقم البطاقة",
+        "pass": "البطاقة رقم {{id}}",
+        "title": "بطاقاتي"
     }
 }

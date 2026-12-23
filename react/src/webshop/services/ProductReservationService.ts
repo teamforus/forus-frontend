@@ -3,6 +3,8 @@ import { useState } from 'react';
 import ApiRequestService from '../../dashboard/services/ApiRequestService';
 import Reservation from '../../dashboard/props/models/Reservation';
 
+type ReservationResult<T> = { data: T; id?: never; checkout_url?: never } | { id: number; checkout_url: string };
+
 export class ProductReservationService<T = Reservation> {
     /**
      * @param apiRequest
@@ -23,24 +25,19 @@ export class ProductReservationService<T = Reservation> {
         return this.apiRequest.get(`${this.prefix}`, data, config);
     }
 
-    public read(id: number): Promise<ApiResponseSingle<T>> {
-        return this.apiRequest.get(`${this.prefix}/${id}`);
+    public read(id: number, config: RequestConfig = {}): Promise<ApiResponseSingle<T>> {
+        return this.apiRequest.get(`${this.prefix}/${id}`, {}, config);
     }
 
-    public validate(data: object): Promise<null> {
-        return this.apiRequest.post(`${this.prefix}/validate`, data);
-    }
-    public validateFields(data: object): Promise<null> {
-        return this.apiRequest.post(`${this.prefix}/validate-fields`, data);
+    public validateFields(data: object, config: RequestConfig = {}): Promise<null> {
+        return this.apiRequest.post(`${this.prefix}/validate-fields`, data, config);
     }
 
-    public validateAddress(data: object): Promise<null> {
-        return this.apiRequest.post(`${this.prefix}/validate-address`, data);
+    public validateAddress(data: object, config: RequestConfig = {}): Promise<null> {
+        return this.apiRequest.post(`${this.prefix}/validate-address`, data, config);
     }
 
-    public reserve(
-        data: object,
-    ): Promise<ApiResponseSingle<T> & ResponseSimple<{ id?: number; checkout_url?: string }>> {
+    public reserve(data: object): Promise<ResponseSimple<ReservationResult<T>>> {
         return this.apiRequest.post(`${this.prefix}`, data);
     }
 

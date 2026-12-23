@@ -116,6 +116,64 @@
         margin-right: 0;
     }
 
+    &.block-label-tabs-pills,
+    &.block-label-tabs-underline {
+        justify-content: center;
+        margin-right: 0;
+
+        .label-tab-set {
+            flex-wrap: wrap;
+            justify-content: center;
+            background: transparent;
+            gap: 5px;
+        }
+
+        .label-tab {
+            border: none;
+            background: transparent;
+            font-size: 14px;
+
+            .mdi {
+                color: inherit;
+            }
+        }
+    }
+
+    &.block-label-tabs-pills {
+        .label-tab {
+            border-radius: var(--label-set-border-radius);
+            color: var(--color-primary);
+
+            &:hover {
+                background: var(--label-set-focus-background);
+            }
+
+            &:active,
+            &.active {
+                background: var(--label-set-active-background);
+                color: var(--label-set-active-color);
+            }
+        }
+    }
+
+    &.block-label-tabs-underline {
+        .label-tab {
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: var(--label-set-color);
+
+            &:hover,
+            &:active,
+            &.active {
+                color: var(--color-primary);
+            }
+
+            &.active {
+                border-bottom-color: currentColor;
+            }
+        }
+    }
+
     &.block-label-tabs-fill {
         width: 100%;
 
