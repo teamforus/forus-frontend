@@ -96,7 +96,7 @@ export default function CmsInfoBlockNext({ block }: { block: ImplementationCmsBl
 
                                                 {blocksPerRow > 1 && (
                                                     <a
-                                                        className="button button-text button-text-primary fund-button-link"
+                                                        className="button button-text fund-button-link"
                                                         aria-label={buttonLinkLabel}
                                                         target={buttonTargetBlank ? '_blank' : '_self'}
                                                         rel={buttonTargetBlank ? 'noreferrer' : ''}

@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import Organization, { Permission } from '../../../../props/models/Organization';
 import { hasPermission } from '../../../../helpers/utils';
 import { DashboardRoutes } from '../../../../modules/state_router/RouterBuilder';
-import useAppConfigs from '../../../../hooks/useAppConfigs';
 import useSponsorIdentitiesService from '../../../../services/SponsorIdentitesService';
 import useHouseholdsService from '../../../../services/HouseholdsService';
 import { useOrganizationService } from '../../../../services/OrganizationService';
@@ -13,16 +12,12 @@ import { HeaderSearchBlockConfig } from './types';
 import { joinValues } from './helpers/joinValues';
 
 export default function useSponsorHeaderSearchBlocks(organization?: Organization): Array<HeaderSearchBlockConfig> {
-    const appConfigs = useAppConfigs();
-
     const sponsorIdentitiesService = useSponsorIdentitiesService();
     const householdsService = useHouseholdsService();
     const organizationService = useOrganizationService();
     const productService = useProductService();
     const voucherService = useVoucherService();
     const fundRequestService = useFundRequestValidatorService();
-
-    const fundRequestsEnabled = !!appConfigs?.organizations?.funds?.fund_requests;
 
     return useMemo(() => {
         if (!organization) {
@@ -174,9 +169,7 @@ export default function useSponsorHeaderSearchBlocks(organization?: Organization
                 title: 'Aanvragen',
                 icon: 'mdi-clipboard-text-outline',
                 listRoute: DashboardRoutes.FUND_REQUESTS,
-                show:
-                    fundRequestsEnabled &&
-                    hasPermission(organization, [Permission.VALIDATE_RECORDS, Permission.MANAGE_VALIDATORS]),
+                show: hasPermission(organization, [Permission.VALIDATE_RECORDS, Permission.MANAGE_VALIDATORS]),
                 fetch: (query, config) => {
                     return fundRequestService.index(organizationId, query, config).then((res) => ({
                         total: res.data.meta.total,
@@ -197,7 +190,6 @@ export default function useSponsorHeaderSearchBlocks(organization?: Organization
         return blocks.filter((block) => block.show);
     }, [
         organization,
-        fundRequestsEnabled,
         sponsorIdentitiesService,
         householdsService,
         organizationService,

@@ -1,127 +1,66 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React from 'react';
+import classNames from 'classnames';
 import FormError from '../../../../dashboard/components/elements/forms/errors/FormError';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
-import classNames from 'classnames';
-import useFormBuilder from '../../../../dashboard/hooks/useFormBuilder';
-import { ResponseError } from '../../../../dashboard/props/ApiResponses';
-import { useProductReservationService } from '../../../services/ProductReservationService';
-import Product from '../../../props/models/Product';
+import type { ResponseErrorData } from '../../../../dashboard/props/ApiResponses';
 import useIsMobile from '../../../hooks/useIsMobile';
-import useAuthIdentity from '../../../hooks/useAuthIdentity';
 
 export type AddressType = {
     postal_code?: string;
     street?: string;
-    house_nr?: string;
-    house_nr_addition?: string;
+    house_number?: string;
+    house_number_addition?: string;
     city?: string;
 };
 
 export default function BlockReservationAddress({
-    addressProfile,
-    address,
-    product,
-    onAddressSubmit,
-    setIsEditingAddress,
-    formSubmitAddressRef,
+    preview,
+    editing,
+    onEdit,
+    values,
+    errors,
+    onUpdate,
+    shared = false,
+    optional = false,
 }: {
-    addressProfile: AddressType;
-    address: AddressType;
-    setIsEditingAddress: React.Dispatch<React.SetStateAction<boolean>>;
-    product: Product;
-    onAddressSubmit: (save: boolean, values: AddressType) => void;
-    formSubmitAddressRef?: React.RefObject<() => void>;
+    preview?: AddressType;
+    editing: boolean;
+    onEdit: () => void;
+    values: AddressType;
+    errors: ResponseErrorData;
+    onUpdate: (patch: AddressType) => void;
+    shared?: boolean;
+    optional?: boolean;
 }) {
-    const [editing, setEditing] = useState(false);
-    const [submitting, setSubmitting] = useState(false);
     const isMobile = useIsMobile();
-    const authIdentity = useAuthIdentity();
-
     const translate = useTranslate();
-    const productReservationService = useProductReservationService();
 
-    const validateAddress = useCallback(
-        (values: AddressType) => {
-            return productReservationService.validateAddress({
-                street: values.street,
-                house_nr: values.house_nr,
-                house_nr_addition: values.house_nr_addition,
-                city: values.city,
-                postal_code: values.postal_code,
-                product_id: product?.id,
-            });
-        },
-        [product?.id, productReservationService],
-    );
+    const title = shared
+        ? translate('modal_reserve_product.holder_address')
+        : translate('modal_reserve_product.my_address');
 
-    const form = useFormBuilder<
-        {
-            city?: string;
-            street?: string;
-            house_nr?: string;
-            house_nr_addition?: string;
-            postal_code?: string;
-        },
-        { save: boolean }
-    >(address || {}, (values, _e, data) => {
-        setSubmitting(true);
+    const addressTitle = optional ? translate('modal_reserve_product.optional_address_title', { title }) : title;
 
-        validateAddress(values)
-            .then(() => {
-                setEditing(false);
-                form.setErrors(null);
-                onAddressSubmit(data.save, form.values);
-            })
-            .catch((err: ResponseError) => {
-                form.setErrors(err.data.errors);
-            })
-            .finally(() => {
-                form.setIsLocked(false);
-                setSubmitting(false);
-            });
-    });
-
-    const submitAddressForm = form.submit;
-
-    const getAddressString = useCallback((address: AddressType) => {
-        return [address?.city, address?.street, address?.house_nr, address?.house_nr_addition, address?.postal_code]
-            .filter((value) => value)
-            .join(', ');
-    }, []);
-
-    const addressFilled = useCallback((address: AddressType) => {
-        return !!(address?.city && address?.street && address?.house_nr && address?.postal_code);
-    }, []);
+    const previewText = preview
+        ? [preview.city, preview.street, preview.house_number, preview.house_number_addition, preview.postal_code]
+              .filter(Boolean)
+              .join(', ')
+        : '';
 
     const editButton = (
         <button
             className={classNames('button button-sm', isMobile ? 'button-light button-fill' : 'button-text')}
-            onClick={() => setEditing(true)}
+            type="button"
+            onClick={onEdit}
             data-dusk="productReserveAddressPreviewEdit">
             <em className="mdi mdi-pencil-outline icon-start" />
             Wijzigen
         </button>
     );
 
-    useEffect(() => {
-        if (!address) {
-            setEditing(true);
-        }
-    }, [address]);
-
-    useEffect(() => {
-        setIsEditingAddress(editing);
-    }, [editing, setIsEditingAddress]);
-
-    useEffect(() => {
-        if (formSubmitAddressRef) {
-            formSubmitAddressRef.current = () => submitAddressForm(null, { save: false });
-        }
-    }, [formSubmitAddressRef, submitAddressForm]);
-
     return (
-        <div className={'block block-reservation-address form form-compact'} data-dusk={'productReserveAddress'}>
-            {address && (
+        <>
+            {preview && (
                 <div
                     className={classNames('address-overview', editing && 'address-overview-edit')}
                     data-dusk={'productReserveAddressPreview'}>
@@ -130,11 +69,14 @@ export default function BlockReservationAddress({
                             <em className="mdi mdi-map-marker-radius-outline" />
                         </div>
                         <div className="address-overview-details">
-                            <div className="address-overview-details-title">Adres wijzigen</div>
+                            <div className="address-overview-details-title">
+                                {optional && !editing ? addressTitle : 'Adres wijzigen'}
+                            </div>
+
                             <div
                                 className="address-overview-details-subtitle"
                                 data-dusk={'productReserveAddressPreviewText'}>
-                                {getAddressString(address)}
+                                {previewText}
                             </div>
                         </div>
                         {!isMobile && !editing && <div className="address-overview-actions">{editButton}</div>}
@@ -143,9 +85,11 @@ export default function BlockReservationAddress({
                     {isMobile && !editing && <div className="address-overview-row">{editButton}</div>}
                 </div>
             )}
+
             {editing && (
                 <div className="address-form" data-dusk="productReserveAddressForm">
-                    <div className="address-form-title">Mijn adresgegevens</div>
+                    <div className="address-form-title">{addressTitle}</div>
+
                     <div className="row">
                         <div className="col col-xs-12 col-lg-6 form-group">
                             <label className="form-label" htmlFor="reservation_modal_street">
@@ -155,49 +99,44 @@ export default function BlockReservationAddress({
                                 className="form-control"
                                 id="reservation_modal_street"
                                 type="text"
-                                value={form.values.street || ''}
-                                onChange={(e) => form.update({ street: e.target.value })}
+                                value={values.street || ''}
+                                onChange={(e) => onUpdate({ street: e.target.value })}
                                 data-dusk="productReserveFormStreet"
-                                autoComplete="address-line1"
-                                aria-label={translate('modal_reserve_product.fill_notes.labels.street')}
+                                autoComplete={shared ? 'off' : 'address-line1'}
                             />
-                            <FormError error={form.errors?.street} />
+                            <FormError error={errors.street} />
                         </div>
                         <div className="col col-xs-12 col-lg-6">
                             <div className="row">
                                 <div className="col col-xs-6 col-lg-6 form-group">
-                                    <label className="form-label" htmlFor="reservation_modal_house_nr">
-                                        {translate('modal_reserve_product.fill_notes.labels.house_nr')}
+                                    <label className="form-label" htmlFor="reservation_modal_house_number">
+                                        {translate('modal_reserve_product.fill_notes.labels.house_number')}
                                     </label>
                                     <input
                                         className="form-control"
-                                        id="reservation_modal_house_nr"
+                                        id="reservation_modal_house_number"
                                         type="text"
-                                        value={form.values.house_nr || ''}
-                                        onChange={(e) => form.update({ house_nr: e.target.value })}
+                                        value={values.house_number || ''}
+                                        onChange={(e) => onUpdate({ house_number: e.target.value })}
                                         data-dusk="productReserveFormHouseNumber"
-                                        autoComplete="address-line2"
-                                        aria-label={translate('modal_reserve_product.fill_notes.labels.house_nr')}
+                                        autoComplete={shared ? 'off' : 'address-line2'}
                                     />
-                                    <FormError error={form.errors?.house_nr} />
+                                    <FormError error={errors.house_number} />
                                 </div>
                                 <div className="col col-xs-6 col-lg-6 form-group">
-                                    <label className="form-label" htmlFor="reservation_modal_house_nr_addition">
-                                        {translate('modal_reserve_product.fill_notes.labels.house_nr_addition')}
+                                    <label className="form-label" htmlFor="reservation_modal_house_number_addition">
+                                        {translate('modal_reserve_product.fill_notes.labels.house_number_addition')}
                                     </label>
                                     <input
                                         className="form-control"
-                                        id="reservation_modal_house_nr_addition"
+                                        id="reservation_modal_house_number_addition"
                                         type="text"
-                                        value={form.values.house_nr_addition || ''}
-                                        onChange={(e) => form.update({ house_nr_addition: e.target.value })}
+                                        value={values.house_number_addition || ''}
+                                        onChange={(e) => onUpdate({ house_number_addition: e.target.value })}
                                         data-dusk="productReserveFormHouseNumberAddition"
-                                        autoComplete="address-line3"
-                                        aria-label={translate(
-                                            'modal_reserve_product.fill_notes.labels.house_nr_addition',
-                                        )}
+                                        autoComplete={shared ? 'off' : 'address-line3'}
                                     />
-                                    <FormError error={form.errors?.house_nr_addition} />
+                                    <FormError error={errors.house_number_addition} />
                                 </div>
                             </div>
                         </div>
@@ -211,13 +150,12 @@ export default function BlockReservationAddress({
                                 className="form-control"
                                 id="reservation_modal_postal_code"
                                 type="text"
-                                value={form.values.postal_code || ''}
-                                onChange={(e) => form.update({ postal_code: e.target.value })}
+                                value={values.postal_code || ''}
+                                onChange={(e) => onUpdate({ postal_code: e.target.value })}
                                 data-dusk="productReserveFormPostalCode"
-                                autoComplete="postal_code"
-                                aria-label={translate('modal_reserve_product.fill_notes.labels.postal_code')}
+                                autoComplete={shared ? 'off' : 'postal_code'}
                             />
-                            <FormError error={form.errors?.postal_code} />
+                            <FormError error={errors.postal_code} duskPrefix="postalCodeError" />
                         </div>
 
                         <div className="col col-xs-12 col-lg-6 form-group">
@@ -228,72 +166,16 @@ export default function BlockReservationAddress({
                                 className="form-control"
                                 id="reservation_modal_city"
                                 type="text"
-                                value={form.values.city || ''}
-                                onChange={(e) => form.update({ city: e.target.value })}
+                                value={values.city || ''}
+                                onChange={(e) => onUpdate({ city: e.target.value })}
                                 data-dusk="productReserveFormCity"
-                                autoComplete="address-level2"
-                                aria-label={translate('modal_reserve_product.fill_notes.labels.city')}
+                                autoComplete={shared ? 'off' : 'address-level2'}
                             />
-                            <FormError error={form.errors?.city} />
+                            <FormError error={errors.city} duskPrefix="cityError" />
                         </div>
                     </div>
                 </div>
             )}
-            {editing && authIdentity.profile && (
-                <div className="address-actions" data-dusk="productReserveAddressActions">
-                    <button
-                        type="button"
-                        className="button button-light button-sm"
-                        disabled={Object.values(form.values).filter((value) => !!value).length === 0}
-                        data-dusk="productReserveAddressFormClear"
-                        onClick={() =>
-                            form.update({
-                                postal_code: '',
-                                street: '',
-                                house_nr: '',
-                                house_nr_addition: '',
-                                city: '',
-                            })
-                        }>
-                        Velden leeg maken
-                    </button>
-
-                    <div className="flex flex-grow hide-sm" />
-
-                    {addressFilled(address) && (
-                        <button
-                            type="button"
-                            className="button button-light button-sm"
-                            data-dusk="productReserveAddressFormCancel"
-                            disabled={submitting}
-                            onClick={() => {
-                                setEditing(false);
-                                form.update(address);
-                                onAddressSubmit(false, address);
-                            }}>
-                            Annuleren
-                        </button>
-                    )}
-                    {!addressProfile && (
-                        <button
-                            type="button"
-                            className="button button-primary-outline button-sm"
-                            disabled={submitting || !addressFilled(form.values)}
-                            data-dusk="productReserveAddressFormApply"
-                            onClick={() => submitAddressForm(null, { save: false })}>
-                            Doorgaan zonder opslaan
-                        </button>
-                    )}
-                    <button
-                        type="button"
-                        className="button button-primary button-sm"
-                        disabled={submitting || !addressFilled(form.values)}
-                        data-dusk="productReserveAddressFormSave"
-                        onClick={() => submitAddressForm(null, { save: true })}>
-                        Opslaan en doorgaan
-                    </button>
-                </div>
-            )}
-        </div>
+        </>
     );
 }
