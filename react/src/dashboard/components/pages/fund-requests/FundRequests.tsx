@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { FundRequestTotals, useFundRequestValidatorService } from '../../../services/FundRequestValidatorService';
-import { useNavigate } from 'react-router';
-import { getStateRouteUrl } from '../../../modules/state_router/Router';
 import FundRequest from '../../../props/models/FundRequest';
 import FilterItemToggle from '../../elements/tables/elements/FilterItemToggle';
 import SelectControl from '../../elements/select-control/SelectControl';
@@ -9,7 +7,6 @@ import { useEmployeeService } from '../../../services/EmployeeService';
 import LoadingCard from '../../elements/loading-card/LoadingCard';
 import DatePickerControl from '../../elements/forms/controls/DatePickerControl';
 import { PaginationData } from '../../../props/ApiResponses';
-import useAppConfigs from '../../../hooks/useAppConfigs';
 import useActiveOrganization from '../../../hooks/useActiveOrganization';
 import useSetProgress from '../../../hooks/useSetProgress';
 import { dateFormat, dateParse } from '../../../helpers/dates';
@@ -21,7 +18,6 @@ import FundRequestsTable from './elements/FundRequestsTable';
 import { NumberParam, StringParam } from 'use-query-params';
 import useFundRequestExporter from '../../../services/exporters/useFundRequestExporter';
 import CardHeaderFilterNext from '../../elements/tables/elements/CardHeaderFilterNext';
-import { DashboardRoutes } from '../../../modules/state_router/RouterBuilder';
 import Fund from '../../../props/models/Fund';
 import { hasPermission } from '../../../helpers/utils';
 import { Permission } from '../../../props/models/Organization';
@@ -31,11 +27,9 @@ import useLatestRequestWithProgress from '../../../hooks/useLatestRequestWithPro
 import classNames from 'classnames';
 
 export default function FundRequests() {
-    const appConfigs = useAppConfigs();
     const activeOrganization = useActiveOrganization();
     const fundRequestExporter = useFundRequestExporter();
 
-    const navigate = useNavigate();
     const translate = useTranslate();
     const setProgress = useSetProgress();
     const pushApiError = usePushApiError();
@@ -172,12 +166,6 @@ export default function FundRequests() {
             ...filterActiveValues,
         });
     }, [activeOrganization.id, filterActiveValues, fundRequestExporter]);
-
-    useEffect(() => {
-        if (!appConfigs.organizations?.funds?.fund_requests) {
-            navigate(getStateRouteUrl(DashboardRoutes.ORGANIZATIONS));
-        }
-    }, [appConfigs.organizations?.funds?.fund_requests, navigate]);
 
     useEffect(() => {
         fetchEmployees();

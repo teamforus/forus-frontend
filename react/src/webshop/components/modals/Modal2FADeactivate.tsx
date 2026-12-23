@@ -66,7 +66,7 @@ export default function Modal2FADeactivate({
     );
 
     const deactivateProvider = useCallback(
-        (e?: React.FormEvent) => {
+        (e?: React.SubmitEvent<HTMLFormElement>) => {
             e?.preventDefault();
 
             if (deactivating) {
@@ -199,7 +199,7 @@ export default function Modal2FADeactivate({
                                 {type == 'phone' && (
                                     <div className="text-center">
                                         <button
-                                            className="button button-text button-text-primary button-sm"
+                                            className="button button-text button-sm"
                                             type="button"
                                             onClick={() => resendCode()}
                                             disabled={timer?.time > 0}>

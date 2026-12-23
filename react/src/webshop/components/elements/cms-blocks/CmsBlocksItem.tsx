@@ -41,7 +41,7 @@ export default function CmsBlocksItem({
                         </a>
                         {blocksPerRow > 1 && (
                             <a
-                                className="button button-text button-text-primary fund-button-link"
+                                className="button button-text fund-button-link"
                                 target={block.button_target_blank ? '_blank' : '_self'}
                                 rel={block.button_target_blank ? 'noreferrer' : ''}
                                 href={block.button_link}
