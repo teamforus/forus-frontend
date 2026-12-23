@@ -181,6 +181,15 @@
             color: var(--footer_social_color);
             background: var(--footer_social_background);
             position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            .social-media-icon {
+                display: block;
+                width: 20px;
+                height: 20px;
+            }
 
             &:after {
                 content: '';

@@ -11,6 +11,7 @@ import Icon from '../../../../assets/forus-webshop/resources/_webshop-common/ass
 import Section from '../../components/elements/sections/Section';
 import classNames from 'classnames';
 import { WebshopRoutes } from '../../modules/state_router/RouterBuilder';
+import SocialMediaIcon from '../../../dashboard/components/elements/social-media-icon/SocialMediaIcon';
 
 export default function LayoutFooter() {
     const translate = useTranslate();
@@ -54,9 +55,10 @@ export default function LayoutFooter() {
                                                 className="footer-social-media-icon"
                                                 href={social_media.url}
                                                 title={social_media.title}
+                                                aria-label={social_media.title || social_media.type}
                                                 target="_blank"
                                                 rel="noreferrer">
-                                                <em className={`mdi mdi-${social_media.type}`} />
+                                                <SocialMediaIcon type={social_media.type} />
                                             </a>
                                         ))}
                                     </div>
