@@ -49,9 +49,6 @@ const globalConfigs = {
     'webshop.*': {
         'config.read_speaker_id': read_speaker_id,
         'config.read_speaker_region': read_speaker_region,
-        'config.provider_sign_up_filters': {
-            foo: 'bar',
-        },
         'config.flags': {
             fundsMenu: true,
             show2FAMenu: true,
