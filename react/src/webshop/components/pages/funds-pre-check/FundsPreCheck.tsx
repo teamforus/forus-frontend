@@ -89,7 +89,7 @@ export default function FundsPreCheck() {
                     ...record_type,
                     label: fundService.getCriterionLabelValue(record_type.record_type, record_type.value, translate),
                     control_type: fundService.getCriterionControlType(record_type.record_type),
-                    input_value: fundService.getCriterionControlDefaultValue(record_type.record_type, '=', false),
+                    input_value: fundService.getCriterionControlDefaultValue(record_type.record_type, '='),
                 })),
             };
         },

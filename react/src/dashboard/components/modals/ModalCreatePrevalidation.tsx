@@ -1,15 +1,17 @@
-import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ModalState } from '../../modules/modals/context/ModalContext';
 import Prevalidation from '../../props/models/Prevalidation';
 import RecordType from '../../props/models/RecordType';
 import useFormBuilder from '../../hooks/useFormBuilder';
 import { usePrevalidationService } from '../../services/PrevalidationService';
 import Fund from '../../props/models/Fund';
+import FundCriterion from '../../props/models/FundCriterion';
 import DatePickerControl from '../elements/forms/controls/DatePickerControl';
 import SelectControl from '../elements/select-control/SelectControl';
 import PrevalidationRecord from '../../props/models/PrevalidationRecord';
 import { ResponseError } from '../../props/ApiResponses';
-import { dateFormat, dateParse } from '../../helpers/dates';
+import { dateFormat, parseRecordDate } from '../../helpers/dates';
+import { getDateCriterionHint } from '../../helpers/fundCriteria';
 import useSetProgress from '../../hooks/useSetProgress';
 import TableEmptyValue from '../elements/table-empty-value/TableEmptyValue';
 import usePushApiError from '../../hooks/usePushApiError';
@@ -18,6 +20,10 @@ import FormGroup from '../elements/forms/elements/FormGroup';
 import useTranslate from '../../hooks/useTranslate';
 import { ProfileRecordType } from '../../props/models/Sponsor/SponsorIdentity';
 import SelectControlOptionsFund from '../elements/select-control/templates/SelectControlOptionsFund';
+
+function canPrefillCriterionValue(criterion: FundCriterion) {
+    return criterion.operator === '=' && !criterion.compare_as_completed_years;
+}
 
 export default function ModalCreatePrevalidation({
     modal,
@@ -45,19 +51,21 @@ export default function ModalCreatePrevalidation({
     const [verificationRequested, setVerificationRequested] = useState<boolean>(false);
     const [prevalidationPrimaryKey, setPrevalidationPrimaryKey] = useState<PrevalidationRecord>(null);
 
-    const eligibleKey = useMemo(() => {
-        return fund.csv_required_keys.find((key) => key.endsWith('_eligible'));
-    }, [fund.csv_required_keys]);
-
-    const eligibleKeyValue = useMemo(() => {
-        return fund.criteria.find((item) => item.record_type.key == eligibleKey && item.operator == '=')?.value;
-    }, [eligibleKey, fund.criteria]);
+    const prefilledDates = useRef(new Set<string>());
 
     const recordTypesByKey = useMemo(() => {
         return recordTypes
             .filter((type) => type.key != 'primary_email')
             .reduce((obj, type) => ({ ...obj, [type.key]: type }), {});
     }, [recordTypes]);
+
+    const eligibleKey = fund.csv_required_keys.find(
+        (key) => key.endsWith('_eligible') && recordTypesByKey[key]?.type !== 'date',
+    );
+
+    const eligibleKeyValue = fund.criteria.find(
+        (item) => item.record_type.key === eligibleKey && canPrefillCriterionValue(item),
+    )?.value;
 
     const [prevalidationRecords, setPrevalidationRecords] = useState(
         [...fund.csv_required_keys].filter((key) => key !== eligibleKey),
@@ -84,25 +92,24 @@ export default function ModalCreatePrevalidation({
                 '*': 'elke',
             }[criteria.operator];
 
-            criteriaRuleByKey[criteria.record_type.key] = `${operatorLocale} ${criteria.value}`;
+            criteriaRuleByKey[criteria.record_type.key] =
+                getDateCriterionHint(criteria, translate) ?? `${operatorLocale} ${criteria.value}`;
         });
 
         return criteriaRuleByKey;
-    }, [fund.criteria]);
+    }, [fund.criteria, translate]);
 
     const normalizePrevalidationDate = useCallback((value?: string) => {
-        const parsedDate = dateParse(value) || dateParse(value, 'dd-MM-yyyy');
+        const parsedDate = parseRecordDate(value);
 
         return parsedDate ? dateFormat(parsedDate, 'dd-MM-yyyy') : value;
     }, []);
 
     const form = useFormBuilder(
-        fund.criteria.reduce(
-            (values, criteria) => ({
-                ...values,
-                ...(criteria.operator == '=' ? { [criteria.record_type.key]: criteria.value } : {}),
-            }),
-            {},
+        Object.fromEntries(
+            fund.criteria
+                .filter(canPrefillCriterionValue)
+                .map((criterion) => [criterion.record_type.key, criterion.value]),
         ),
         (values) => {
             setProgress(0);
@@ -168,18 +175,30 @@ export default function ModalCreatePrevalidation({
     useEffect(() => {
         setPrevalidationRecords([...fund.csv_required_keys].filter((key) => key !== eligibleKey));
 
+        const previousPrefilledDates = prefilledDates.current;
+
+        const nextPrefilledDates = new Set<string>(
+            fund.criteria
+                .filter((criterion) => criterion.record_type.type === 'date' && canPrefillCriterionValue(criterion))
+                .map((criterion) => criterion.record_type.key),
+        );
+
+        prefilledDates.current = nextPrefilledDates;
+
         formSetValues((oldValues) => {
-            const values = fund.criteria.reduce(
-                (values, criteria) => ({
-                    ...values,
-                    ...(criteria.operator == '='
-                        ? { [criteria.record_type.key]: criteria.value }
-                        : { [criteria.record_type.key]: oldValues?.[criteria.record_type.key] || undefined }),
+            const previousValue = (key: string) => (previousPrefilledDates.has(key) ? undefined : oldValues[key]);
+
+            const values = Object.fromEntries(
+                fund.criteria.map((criterion) => {
+                    const key = criterion.record_type.key;
+
+                    return [key, canPrefillCriterionValue(criterion) ? criterion.value : previousValue(key)];
                 }),
-                {},
             );
 
-            values[fund?.csv_primary_key] = oldValues[fund?.csv_primary_key] || undefined;
+            if (!nextPrefilledDates.has(fund.csv_primary_key)) {
+                values[fund.csv_primary_key] = previousValue(fund.csv_primary_key) || undefined;
+            }
 
             return values;
         });
@@ -306,9 +325,10 @@ export default function ModalCreatePrevalidation({
                                                                     data-dusk={`controlDate${recordTypesByKey[fundRecord].key}`}>
                                                                     <DatePickerControl
                                                                         id={id}
-                                                                        value={dateParse(form.values[fundRecord])}
+                                                                        value={parseRecordDate(form.values[fundRecord])}
                                                                         placeholder={recordTypesByKey[fundRecord]?.name}
                                                                         onChange={(date) => {
+                                                                            prefilledDates.current.delete(fundRecord);
                                                                             form.update({
                                                                                 [fundRecord]: dateFormat(date),
                                                                             });

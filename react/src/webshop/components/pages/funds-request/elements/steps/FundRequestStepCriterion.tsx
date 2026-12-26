@@ -7,7 +7,7 @@ import SelectControl from '../../../../../../dashboard/components/elements/selec
 import UIControlCheckbox from '../../../../../../dashboard/components/elements/forms/ui-controls/UIControlCheckbox';
 import UIControlStep from '../../../../../../dashboard/components/elements/forms/ui-controls/UIControlStep';
 import UIControlDate from '../../../../../../dashboard/components/elements/forms/ui-controls/UIControlDate';
-import { dateFormat, dateParse } from '../../../../../../dashboard/helpers/dates';
+import { dateFormat, parseRecordDate } from '../../../../../../dashboard/helpers/dates';
 import UIControlNumber from '../../../../../../dashboard/components/elements/forms/ui-controls/UIControlNumber';
 import UIControlText from '../../../../../../dashboard/components/elements/forms/ui-controls/UIControlText';
 import FormError from '../../../../../../dashboard/components/elements/forms/errors/FormError';
@@ -160,10 +160,10 @@ export default function FundRequestStepCriterion({
 
                 {criterion.control_type == 'ui_control_date' && (
                     <UIControlDate
-                        value={criterion?.input_value ? dateParse(criterion?.input_value, 'dd-MM-yyyy') : new Date()}
+                        value={parseRecordDate(criterion.input_value)}
                         onChange={(date) => {
                             setCriterion(criterion.id, {
-                                input_value: date ? dateFormat(date, 'dd-MM-yyyy') : '',
+                                input_value: dateFormat(date, 'dd-MM-yyyy'),
                             });
                         }}
                         id={`criterion_${criterion.id}`}

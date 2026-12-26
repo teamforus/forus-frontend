@@ -4,6 +4,7 @@ import FundCriteriaGroup from '../../../dashboard/props/models/FundCriteriaGroup
 
 export default interface Fund extends FundBase {
     received?: boolean;
+    effective_reference_date: string;
     external: boolean;
     allow_direct_requests?: boolean;
     has_pending_fund_requests: boolean;

@@ -1,10 +1,12 @@
 import ApiResponse, { ApiResponseSingle, RequestConfig, ResponseSimple } from '../../dashboard/props/ApiResponses';
 import { useState } from 'react';
 import ApiRequestService from '../../dashboard/services/ApiRequestService';
-import { format } from 'date-fns';
 import Fund from '../props/models/Fund';
 import Voucher from '../../dashboard/props/models/Voucher';
 import RecordType from '../../dashboard/props/models/RecordType';
+import FundCriterion from '../../dashboard/props/models/FundCriterion';
+import { getDateCriterionRange } from '../../dashboard/helpers/fundCriteria';
+import { currencyFormat } from '../../dashboard/helpers/string';
 import { Prefills } from '../components/pages/funds-request/FundRequest';
 
 export class FundService<T = Fund> {
@@ -78,17 +80,54 @@ export class FundService<T = Fund> {
         return record_type.type == 'string' && operator == '=' ? 'ui_control_checkbox' : control_type;
     }
 
-    public getCriterionControlDefaultValue(record_type: RecordType, operator = null, init_date = true) {
+    public getCriterionControlDefaultValue(record_type: RecordType, operator = null) {
         const control_type = this.getCriterionControlType(record_type, operator);
 
         return {
             ui_control_checkbox: null,
-            ui_control_date: init_date ? format(new Date(), 'dd-MM-yyyy') : null,
+            ui_control_date: null,
             ui_control_step: record_type?.key == 'adults_nth' ? '1' : '0',
             ui_control_number: undefined,
             ui_control_currency: undefined,
             ui_control_text: '',
         }[control_type];
+    }
+
+    public getCriterionTitle(criterion: FundCriterion, translate: (key: string, params?: object) => string) {
+        const operator = {
+            '>': 'more',
+            '>=': 'more_or_equal',
+            '<': 'less',
+            '<=': 'less_or_equal',
+            '=': 'same',
+            '*': 'any',
+        }[criterion.operator];
+
+        if (operator) {
+            const type = criterion.record_type;
+
+            const name = criterion.compare_as_completed_years
+                ? translate('fund_request.sign_up.pane.completed_years_since', { name: type.name })
+                : type.name;
+
+            const range = getDateCriterionRange(criterion);
+
+            if (range) {
+                const prefix = criterion.compare_as_completed_years ? 'criterion' : 'criterion_date';
+
+                return translate(`fund_request.sign_up.pane.${prefix}_${range.key}`, { name, ...range });
+            }
+
+            const value =
+                type.type === 'select'
+                    ? type.options.find((option) => option.value == criterion.value)?.name || ''
+                    : criterion.value;
+
+            return translate(`fund_request.sign_up.pane.criterion_${operator}`, {
+                name,
+                value: type.control_type === 'currency' ? currencyFormat(parseFloat(value)) : value,
+            });
+        }
     }
 
     public getCriterionLabelValue(
