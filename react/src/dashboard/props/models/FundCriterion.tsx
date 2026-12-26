@@ -4,6 +4,7 @@ import FundCriterionRule from './FundCriterionRule';
 export default interface FundCriterion {
     id?: number;
     record_type_key?: string;
+    compare_as_completed_years?: boolean;
     operator: '<' | '<=' | '>' | '>=' | '!=' | '=' | '*';
     show_attachment: boolean;
     label?: string;

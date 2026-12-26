@@ -13,7 +13,7 @@ export type CriteriaEditorItem = {
     uid?: string;
     isNew?: boolean;
     isEditing?: boolean;
-    saveRef?: React.MutableRefObject<() => Promise<boolean>>;
+    saveRef?: React.RefObject<() => Promise<FundCriterion | null>>;
     item: FundCriterion;
 };
 
@@ -55,7 +55,7 @@ export default function FundCriteriaEditor({
                 uid: uniqueId(),
                 isNew: true,
                 isEditing: true,
-                saveRef: createRef<() => Promise<boolean>>(),
+                saveRef: createRef<() => Promise<FundCriterion | null>>(),
                 item: {
                     show_attachment: false,
                     record_type_key: null,
@@ -85,7 +85,7 @@ export default function FundCriteriaEditor({
                         })),
                     ]);
 
-                    const criteria = criteriaList.map(({ item }) => item);
+                    const criteria = result.filter((item): item is FundCriterion => item !== null);
 
                     setCriteria(criteria);
                     onSaveCriteria?.(criteria);
@@ -138,7 +138,7 @@ export default function FundCriteriaEditor({
 
                 return preValue
                     ? { ...preValue }
-                    : { uid: uniqueId(), item: criterion, saveRef: createRef<() => Promise<boolean>>() };
+                    : { uid: uniqueId(), item: criterion, saveRef: createRef<() => Promise<FundCriterion | null>>() };
             });
         });
     }, [criteria]);
@@ -159,12 +159,6 @@ export default function FundCriteriaEditor({
                         setIsEditing={(isEditing: boolean) => {
                             setCriteriaList((list) => {
                                 list[index].isEditing = isEditing;
-                                return [...list];
-                            });
-                        }}
-                        setCriterion={(_criterion) => {
-                            setCriteriaList((list) => {
-                                list[index].item = { ...list[index].item, ..._criterion };
                                 return [...list];
                             });
                         }}
