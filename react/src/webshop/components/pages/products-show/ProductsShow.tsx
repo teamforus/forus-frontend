@@ -27,6 +27,7 @@ import PaneGroup from '../../elements/block-panel-group/PaneGroup';
 import PaneGroupPanel from '../../elements/block-panel-group/PaneGroupPanel';
 import BlockOrganizationOffices from '../../elements/block-organization-offices/BlockOrganizationOffices';
 import ProductFunds from './elements/ProductFunds';
+import ProductGuestActions from './elements/ProductGuestActions';
 import ProductPayoutActions from './elements/ProductPayoutActions';
 import ProductReservationActions from './elements/ProductReservationActions';
 import ProductMedia from './elements/ProductMedia';
@@ -181,16 +182,26 @@ export default function ProductsShow() {
                                         <ProductDiscount discount={product.user_discount} />
                                     </div>
 
-                                    {isPayoutInfoProduct ? (
-                                        <ProductPayoutActions product={product} onShowFunds={showFunds} />
+                                    {!authIdentity ? (
+                                        <ProductGuestActions
+                                            onShowFunds={product.funds.length ? showFunds : undefined}
+                                        />
                                     ) : (
-                                        product.funds.length > 0 && (
-                                            <ProductReservationActions
-                                                product={product}
-                                                onShowFunds={showFunds}
-                                                onProductChanged={reloadProduct}
-                                            />
-                                        )
+                                        <Fragment>
+                                            {isPayoutInfoProduct ? (
+                                                <ProductPayoutActions />
+                                            ) : (
+                                                <Fragment>
+                                                    {product.funds.length > 0 && (
+                                                        <ProductReservationActions
+                                                            product={product}
+                                                            onShowFunds={showFunds}
+                                                            onProductChanged={reloadProduct}
+                                                        />
+                                                    )}
+                                                </Fragment>
+                                            )}
+                                        </Fragment>
                                     )}
                                 </div>
                             </div>

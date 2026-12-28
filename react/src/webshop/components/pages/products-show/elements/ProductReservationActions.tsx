@@ -3,7 +3,6 @@ import useLatestRequestWithProgress from '../../../../../dashboard/hooks/useLate
 import useOpenModal from '../../../../../dashboard/hooks/useOpenModal';
 import usePushDanger from '../../../../../dashboard/hooks/usePushDanger';
 import useTranslate from '../../../../../dashboard/hooks/useTranslate';
-import useAuthIdentity from '../../../../hooks/useAuthIdentity';
 import type Product from '../../../../props/models/Product';
 import type ProductReservationOptions from '../../../../props/models/ProductReservationOptions';
 import { useProductService } from '../../../../services/ProductService';
@@ -21,7 +20,6 @@ export default function ProductReservationActions({
     const openModal = useOpenModal();
     const pushDanger = usePushDanger();
     const translate = useTranslate();
-    const authIdentity = useAuthIdentity();
 
     const productService = useProductService();
 
@@ -51,16 +49,12 @@ export default function ProductReservationActions({
     );
 
     useEffect(() => {
-        if (!authIdentity) {
-            return;
-        }
-
         loadOptions(undefined, () => {
             pushDanger(translate('push.error'), translate('product.reservation_options_unavailable'));
         });
-    }, [authIdentity, loadOptions, pushDanger, translate]);
+    }, [loadOptions, pushDanger, translate]);
 
-    if (authIdentity && loading) {
+    if (loading) {
         return (
             <button
                 type="button"
@@ -73,7 +67,7 @@ export default function ProductReservationActions({
         );
     }
 
-    if (!authIdentity || !options?.vouchers.length) {
+    if (!options?.vouchers.length) {
         return (
             <button
                 ref={actionRef}
