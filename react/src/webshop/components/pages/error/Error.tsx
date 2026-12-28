@@ -6,6 +6,7 @@ import StateNavLink from '../../../modules/state_router/StateNavLink';
 import TranslateHtml from '../../../../dashboard/components/elements/translate-html/TranslateHtml';
 import BlockShowcase from '../../elements/block-showcase/BlockShowcase';
 import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
+import errorTranslations from '../../../i18n/nl/pages/error.mjs';
 
 export default function Error() {
     const params = useParams();
@@ -13,8 +14,10 @@ export default function Error() {
     const translate = useTranslate();
 
     const errorCode = useMemo(() => {
-        return (params.errorCode || '').toLowerCase();
-    }, [params?.errorCode]);
+        const code = (params.errorCode || '').toLowerCase();
+
+        return Object.hasOwn(errorTranslations.messages, code) ? code : 'unknown_error';
+    }, [params.errorCode]);
 
     const transParams = useMemo(() => {
         return {
