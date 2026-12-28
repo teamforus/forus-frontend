@@ -102,7 +102,7 @@ export default {
         load_vouchers: 'Tegoeden tonen',
         review: 'Betaling controleren',
         confirm: 'Betaling bevestigen',
-        lookup: 'Pas opzoeken',
+        lookup: 'Pas gebruiken',
         back: 'Terug',
         close: 'Sluiten',
     },
