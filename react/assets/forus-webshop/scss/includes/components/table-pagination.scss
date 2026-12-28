@@ -81,6 +81,46 @@
         }
     }
 
+    &.table-pagination-compact {
+        margin-top: 5px;
+        flex-wrap: wrap;
+        gap: 5px;
+
+        .table-pagination-counter {
+            font-size: 12px;
+            line-height: 30px;
+
+            .form-control.select-control {
+                width: 60px;
+                min-height: 30px;
+
+                .select-control-input {
+                    .select-control-search {
+                        min-height: 30px;
+                        padding: 4px 22px 4px 8px;
+                        font-size: 12px;
+                        line-height: 20px;
+                    }
+
+                    .select-control-icon {
+                        justify-content: center;
+                    }
+                }
+            }
+        }
+
+        .table-pagination-navigation {
+            flex-wrap: wrap;
+
+            .table-pagination-button {
+                min-width: 30px;
+                padding: 4px 8px;
+                font-size: 12px;
+                line-height: 20px;
+            }
+        }
+    }
+
     @media screen and (max-width: 1000px) {
         display: flex;
         flex-direction: column;

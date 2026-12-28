@@ -1,4 +1,5 @@
 import React, { ReactNode } from 'react';
+import classNames from 'classnames';
 import TableTopScroller from '../tables/TableTopScroller';
 import useConfigurableTable, { ConfigurableTableColumn } from '../../pages/vouchers/hooks/useConfigurableTable';
 import { FilterModel, FilterScope } from '../../../modules/filter_next/types/FilterParams';
@@ -16,17 +17,19 @@ export default function LoaderTableCardSection({
     options,
     children,
     dusk,
+    inset = false,
 }: {
     columns: Array<ConfigurableTableColumn>;
     options?: LoaderTableCardSectionOptions;
     children: ReactNode | ReactNode[];
     dusk?: string;
+    inset?: boolean;
 }) {
     const { headElement, configsElement } = useConfigurableTable(columns, options);
 
     return (
         <div className="card-section" data-dusk={dusk}>
-            <div className="card-block card-block-table form">
+            <div className={classNames('card-block card-block-table form', inset && 'card-block-table-inset')}>
                 {configsElement}
 
                 <TableTopScroller>
