@@ -1,5 +1,6 @@
 import ExtraPayment from './ExtraPayment';
-import Product from './Product';
+import type { ProductPaymentSource } from './ProductPayment';
+import type Media from './Media';
 import Transaction from './Transaction';
 import FileModel from './File';
 import ReservationField from './ReservationField';
@@ -11,23 +12,53 @@ export interface ReservationCustomFieldValue {
     reservation_field: ReservationField;
 }
 
+export interface ReservationProduct {
+    id: number;
+    name: string;
+    price: string | null;
+    price_locale: string;
+    deleted: boolean;
+    organization_id: number;
+    organization: { id: number; name: string };
+    photos: Media[];
+}
+
+export interface ProviderReservationProduct extends ReservationProduct {
+    expire_at: string | null;
+    expire_at_locale: string | null;
+    expired: boolean;
+    sold_amount: number;
+    reserved_amount: number;
+    unlimited_stock: boolean;
+    stock_amount: number | null;
+    ean: string | null;
+    sku: string | null;
+}
+
 export default interface Reservation {
     id: number;
+    external_price_locale?: string | null;
+    checkout_price_required?: boolean;
     code: string;
-    amount_extra?: number;
-    amount_extra_locale?: number;
+    amount_extra?: string;
+    amount_extra_locale?: string;
     voucher_id?: number;
     extra_payment?: ExtraPayment;
     state?: string;
     state_locale?: string;
     expired?: boolean;
-    product?: Product;
+    product: ReservationProduct;
     price?: string;
     price_locale?: string;
     price_voucher?: string;
     price_voucher_locale?: string;
-    amount?: string;
+    amount?: string | null;
     amount_locale?: string;
+    amount_voucher?: string;
+    amount_voucher_locale?: string;
+    payment_source: ProductPaymentSource;
+    amount_external: string | null;
+    amount_external_locale: string | null;
     created_at?: string;
     created_at_locale?: string;
     first_name?: string;
@@ -38,7 +69,8 @@ export default interface Reservation {
     birth_date_locale?: string;
     identity_email?: string;
     identity_physical_card?: string;
-    extra_payment_expires_in?: number;
+    extra_payment_expires_in?: number | null;
+    can_pay_extra?: boolean;
     archivable?: boolean;
     archived?: boolean;
     canceled?: boolean;
@@ -70,4 +102,8 @@ export default interface Reservation {
     rejection_note?: string;
     invoice_number?: string;
     allow_provider_messages?: boolean;
+}
+
+export interface ProviderReservation extends Reservation {
+    product: ProviderReservationProduct;
 }

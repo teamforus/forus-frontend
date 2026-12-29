@@ -9,6 +9,7 @@ import LoaderTableCard from '../../../elements/loader-table-card/LoaderTableCard
 import StateNavLink from '../../../../modules/state_router/StateNavLink';
 import { DashboardRoutes } from '../../../../modules/state_router/RouterBuilder';
 import { strLimit } from '../../../../helpers/string';
+import useTranslate from '../../../../hooks/useTranslate';
 import TableEmptyValue from '../../../elements/table-empty-value/TableEmptyValue';
 import TableRowActions from '../../../elements/tables/TableRowActions';
 import TransactionStateLabel from '../../../elements/resource-states/TransactionStateLabel';
@@ -49,6 +50,25 @@ export default function TransactionsTableSection({
     buildingBulks: boolean;
     onBulkPendingNow: () => void;
 }) {
+    const translate = useTranslate();
+
+    const getPaymentMethod = (transaction: Transaction): string => {
+        if (transaction.payment_source === 'external') {
+            return translate('components.product_payment.external');
+        }
+
+        const voucher = translate('components.product_payment.voucher');
+
+        if (Number(transaction.amount_extra_cash) > 0) {
+            const method =
+                transaction.amount_extra_payment_method_locale ?? translate('transactions.labels.amount_extra');
+
+            return `${voucher} + ${method}`;
+        }
+
+        return Number(transaction.reservation?.amount_extra) > 0 ? `iDEAL | Wero + ${voucher}` : voucher;
+    };
+
     return (
         <Fragment>
             <LoaderTableCard
@@ -85,9 +105,7 @@ export default function TransactionsTableSection({
                                 {transaction.amount_locale}
                             </StateNavLink>
                         </td>
-                        {isProvider && (
-                            <td>{transaction?.reservation?.amount_extra > 0 ? 'iDEAL | Wero + Tegoed' : 'Tegoed'}</td>
-                        )}
+                        {isProvider && <td>{getPaymentMethod(transaction)}</td>}
 
                         {isProvider && (
                             <td>
@@ -115,9 +133,11 @@ export default function TransactionsTableSection({
                         )}
                         {isProvider && (
                             <td>
-                                {transaction?.reservation?.amount_extra > 0
-                                    ? transaction?.reservation?.amount_extra_locale
-                                    : '-'}
+                                {Number(transaction.reservation?.amount_extra) > 0
+                                    ? transaction.reservation.amount_extra_locale
+                                    : Number(transaction.amount_extra_cash) > 0
+                                      ? transaction.amount_extra_cash_locale
+                                      : '-'}
                             </td>
                         )}
                         <td>

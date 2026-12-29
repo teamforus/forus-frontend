@@ -8,7 +8,7 @@ export default {
         external_id: 'Pas-UID',
         owner_bsn: 'BSN eigenaar',
         target_bsn: 'BSN ontvanger',
-        type_names: 'Pastypen',
+        type_name: 'Pastype',
         fund_ids: 'Afwijkende fondsselectie',
         code: 'Pascode',
         print_label: 'Tekst op de pas',
@@ -21,8 +21,8 @@ export default {
         external_id: 'De optionele UID waarmee een pas wordt herkend bij het uploaden van een volgend CSV-bestand.',
         owner_bsn: 'Het BSN van de persoon van wie de tegoeden via de pas worden gebruikt.',
         target_bsn: 'Het BSN van de ontvanger. Dit kan de eigenaar zijn.',
-        type_names: 'Ingestelde pastypen die bepalen welke fondsen worden geselecteerd.',
-        fund_ids: "Expliciete fonds-ID's die de fondsselectie van de pastypen vervangen.",
+        type_name: 'Het pastype bepaalt welke fondsen bij de pas horen.',
+        fund_ids: "Expliciete fonds-ID's die de fondsselectie van het pastype vervangen.",
         code: 'De code die bij het aanmaken van de pas is gegenereerd. Deze verandert niet bij een wijziging.',
         print_label: 'De naam van het fonds of het gebruiksdoel die op de pas wordt afgedrukt.',
         state: 'Of de pas actief of gedeactiveerd is.',
@@ -38,9 +38,10 @@ export default {
     details: 'Pasgegevens',
     read_only: 'Niet-bewerkbare gegevens',
     fund_hint:
-        'De geselecteerde fondsen vervangen de fondsselectie van de pastypen. Wis de ' +
-        'selectie om de pastypen weer te gebruiken.',
+        'De geselecteerde fondsen vervangen de fondsselectie van het pastype. Wis de ' +
+        'selectie om de fondsen van het pastype weer te gebruiken.',
     uid_hint: 'Een toegewezen UID kan niet worden gewijzigd of gewist.',
+    no_type: 'Geen pastype',
     select: 'Selecteer…',
     buttons: {
         import: 'CSV importeren',
@@ -120,7 +121,6 @@ export default {
         required: 'Deze waarde is verplicht.',
         option: 'Gebruik een van deze waarden: {{values}}.',
         funds: "Gebruik positieve gehele fonds-ID's, gescheiden door komma's.",
-        types: "Gebruik niet-lege namen van pastypen, gescheiden door komma's.",
         duplicate_uid: 'Deze UID komt ook voor in rij {{row}}.',
         no_rows: 'Het bestand bevat geen rijen.',
         batch_rejected: 'De batch is geweigerd. Er zijn geen rijen uit deze batch opgeslagen.',

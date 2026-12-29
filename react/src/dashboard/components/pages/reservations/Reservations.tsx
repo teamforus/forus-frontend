@@ -259,6 +259,12 @@ export default function Reservations() {
         return <LoadingCard />;
     }
 
+    const canCreateSingleReservation =
+        activeOrganization.reservations_enabled && activeOrganization.allow_provider_reservations_single;
+
+    const canUploadReservations =
+        activeOrganization.reservations_enabled && activeOrganization.allow_provider_reservations_batch;
+
     return (
         <div className="card" data-dusk="tableReservationContent">
             <div className="card-header">
@@ -314,7 +320,7 @@ export default function Reservations() {
                             </Fragment>
                         ) : (
                             <Fragment>
-                                {activeOrganization.reservations_enabled && (
+                                {canCreateSingleReservation && (
                                     <div onClick={makeReservation} className="button button-primary button-sm">
                                         <em className="mdi mdi-plus-circle icon-start" />
                                         Aanmaken
@@ -331,7 +337,7 @@ export default function Reservations() {
                                     </StateNavLink>
                                 )}
 
-                                {activeOrganization.allow_batch_reservations && (
+                                {canUploadReservations && (
                                     <div className="button button-primary button-sm" onClick={uploadReservations}>
                                         <em className="mdi mdi-upload icon-start" />
                                         Upload bulkbestand

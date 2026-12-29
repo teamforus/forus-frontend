@@ -140,6 +140,10 @@
                 color: #cecece;
             }
         }
+
+        &.button-text-primary {
+            color: var(--color-primary);
+        }
     }
 
     &.button-sm {
@@ -258,5 +262,5 @@
 }
 
 .button-profile {
-    padding-left: 0px !important;
+    padding-left: 0 !important;
 }

@@ -101,6 +101,11 @@
         .block-product-price {
             font: 600 16px/22px var(--base-font);
         }
+
+        .block-product-discount {
+            font: 700 14px/20px var(--base-font);
+            color: var(--color-primary);
+        }
     }
 
     .block-product-description {

@@ -57,7 +57,7 @@ export default function FundRequestPersonBsnApiWarning({
                             <div className="text-center">
                                 <StateNavLink
                                     name={WebshopRoutes.FUNDS}
-                                    className="button button-text button-text-primary button-text-padless">
+                                    className="button button-text button-text-padless">
                                     {translate('fund_request.cards.back')}
                                 </StateNavLink>
                             </div>

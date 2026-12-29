@@ -11,7 +11,8 @@ import BlockShowcase from '../../elements/block-showcase/BlockShowcase';
 import Section from '../../elements/sections/Section';
 import PaneGroup from '../../elements/block-panel-group/PaneGroup';
 import PaneGroupPanel from '../../elements/block-panel-group/PaneGroupPanel';
-import Markdown from '../../elements/markdown/Markdown';
+import DetailsHelpPanel from '../../elements/details-help-panel/DetailsHelpPanel';
+import DetailsHowItWorksPanel from '../../elements/details-how-it-works-panel/DetailsHowItWorksPanel';
 import VoucherProducts from './elements/VoucherProducts';
 import VoucherTransactionsCard from './elements/VoucherTransactionsCard';
 import StateNavLink from '../../../modules/state_router/StateNavLink';
@@ -67,10 +68,6 @@ export default function VouchersShow() {
         voucher?.physical_card,
         voucher?.fund?.fund_physical_card_types?.length,
     ]);
-
-    const showHowItWorks = useMemo(() => {
-        return !voucher?.deactivated && voucher?.fund?.how_it_works_html;
-    }, [voucher?.deactivated, voucher?.fund?.how_it_works_html]);
 
     const showFundDetails = useMemo(() => {
         return !voucher?.deactivated && voucher?.fund?.description_short;
@@ -258,10 +255,8 @@ export default function VouchersShow() {
                                     </PaneGroupPanel>
                                 )}
 
-                                {showHowItWorks && (
-                                    <PaneGroupPanel title={translate('voucher.how_it_works.title')}>
-                                        <Markdown content={voucher.fund.how_it_works_html} />
-                                    </PaneGroupPanel>
+                                {!voucher.deactivated && (
+                                    <DetailsHowItWorksPanel html={voucher.fund?.how_it_works_html} />
                                 )}
 
                                 {showFundDetails && (
@@ -276,7 +271,7 @@ export default function VouchersShow() {
                                         <div>
                                             <StateNavLink
                                                 name={WebshopRoutes.FUND}
-                                                params={{ id: voucher?.fund_id }}
+                                                params={{ id: voucher?.fund.id }}
                                                 className="button button-primary button-sm">
                                                 {translate('voucher.fund_details.view')}
                                                 <em className="mdi mdi-arrow-right icon-right" />
@@ -285,33 +280,10 @@ export default function VouchersShow() {
                                     </PaneGroupPanel>
                                 )}
 
-                                <PaneGroupPanel title={translate('voucher.help.title')} openByDefault={false}>
-                                    <div className="voucher-help">
-                                        <div className="voucher-help-title">
-                                            {translate('voucher.help.description')}
-                                        </div>
-
-                                        <div className="voucher-help-props">
-                                            <div className="voucher-help-prop">
-                                                <div className="voucher-help-prop-label">
-                                                    {translate('voucher.help.email')}
-                                                </div>
-                                                <div className="voucher-help-prop-value voucher-help-prop-value-link">
-                                                    {voucherCard.fund.organization.email}
-                                                </div>
-                                            </div>
-
-                                            <div className="voucher-help-prop">
-                                                <div className="voucher-help-prop-label">
-                                                    {translate('voucher.help.phone')}
-                                                </div>
-                                                <div className="voucher-help-prop-value">
-                                                    {voucherCard.fund.organization.phone}
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </PaneGroupPanel>
+                                <DetailsHelpPanel
+                                    email={voucherCard.fund.organization.email}
+                                    phone={voucherCard.fund.organization.phone}
+                                />
 
                                 {showProductMap && (
                                     <PaneGroupPanel
@@ -324,7 +296,10 @@ export default function VouchersShow() {
                                                 appConfigs={appConfigs}
                                                 mapPointers={voucherCard.offices}
                                                 markerTemplate={(office: Office) => (
-                                                    <MapMarkerProviderOffice office={office} />
+                                                    <MapMarkerProviderOffice
+                                                        office={office}
+                                                        organization={office.organization}
+                                                    />
                                                 )}
                                                 mapGestureHandling={'greedy'}
                                                 mapGestureHandlingMobile={'none'}

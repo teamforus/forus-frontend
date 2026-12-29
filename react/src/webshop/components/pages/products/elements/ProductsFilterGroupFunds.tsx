@@ -1,4 +1,5 @@
-import React, { Dispatch, SetStateAction, useEffect } from 'react';
+import React from 'react';
+import useAppConfigs from '../../../../hooks/useAppConfigs';
 import useTranslate from '../../../../../dashboard/hooks/useTranslate';
 import classNames from 'classnames';
 import Fund from '../../../../props/models/Fund';
@@ -11,21 +12,20 @@ export default function ProductsFilterGroupFunds({
     funds,
     setValue,
     openByDefault = false,
-    setShowProviderSignUp = null,
     error = null,
 }: {
     value: number[];
     funds: Array<Fund>;
     setValue: (ids: number[]) => void;
     openByDefault?: boolean;
-    setShowProviderSignUp?: Dispatch<SetStateAction<boolean>>;
     error?: string | string[];
 }) {
     const translate = useTranslate();
+    const walletOnly = useAppConfigs()?.webshop_fund_filter_in_wallet;
 
-    useEffect(() => {
-        setShowProviderSignUp?.(funds?.filter((fund) => fund.allow_provider_sign_up).length > 0);
-    }, [funds, setShowProviderSignUp]);
+    if (walletOnly && !funds?.length) {
+        return null;
+    }
 
     return (
         <ProductsFilterGroup

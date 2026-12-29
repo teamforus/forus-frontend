@@ -6,9 +6,11 @@ import { TopNavbarDesktopMenuUser } from './TopNavbarDesktopMenuUser';
 import useAuthIdentity from '../../../../hooks/useAuthIdentity';
 import { strLimit } from '../../../../../dashboard/helpers/string';
 import useStartFundRequest from './hooks/useStartFundRequest';
+import useWalletRoutes from '../../../../hooks/useWalletRoutes';
 import { WebshopRoutes } from '../../../../modules/state_router/RouterBuilder';
 
 export const TopNavbarDesktopUser = () => {
+    const [primaryWalletRoute] = useWalletRoutes();
     const envData = useEnvData();
     const authIdentity = useAuthIdentity();
 
@@ -58,16 +60,26 @@ export const TopNavbarDesktopUser = () => {
                     <Fragment>
                         {!envData?.config?.flags?.navbarCombined ? (
                             <StateNavLink
-                                name={WebshopRoutes.VOUCHERS}
+                                name={primaryWalletRoute}
                                 className="navbar-desktop-user-button-vouchers button button-primary"
-                                dataDusk="userVouchers"
-                                id="vouchers">
-                                <em className="mdi mdi-ticket-confirmation" />
-                                {translate(
-                                    `top_navbar.buttons.${envData.client_key}.voucher`,
-                                    {},
-                                    'top_navbar.buttons.voucher',
-                                )}
+                                dataDusk={
+                                    primaryWalletRoute === WebshopRoutes.VOUCHERS ? 'userVouchers' : 'userVoucherPasses'
+                                }
+                                id={primaryWalletRoute}>
+                                <em
+                                    className={
+                                        primaryWalletRoute === WebshopRoutes.VOUCHERS
+                                            ? 'mdi mdi-ticket-confirmation'
+                                            : 'mdi mdi-card-bulleted-outline'
+                                    }
+                                />
+                                {primaryWalletRoute === WebshopRoutes.VOUCHER_PASSES
+                                    ? translate('voucher_passes.title')
+                                    : translate(
+                                          `top_navbar.buttons.${envData.client_key}.voucher`,
+                                          {},
+                                          'top_navbar.buttons.voucher',
+                                      )}
                             </StateNavLink>
                         ) : (
                             <Fragment>

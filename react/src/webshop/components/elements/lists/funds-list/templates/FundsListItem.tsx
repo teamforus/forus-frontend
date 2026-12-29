@@ -30,7 +30,7 @@ export default function FundsListItem({
     const navigateState = useNavigateState();
 
     const appConfigs = useAppConfigs();
-    const fundMeta = useFundMeta(fund, payouts, vouchers, appConfigs);
+    const fundMeta = useFundMeta(fund, payouts, vouchers);
 
     const onApplySuccess = useCallback(
         (voucher: Voucher) => {

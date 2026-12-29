@@ -1,4 +1,40 @@
 export default {
+    informational: {
+        price: [
+            'Dit aanbod heeft geen vaste prijs. U kunt er een product of dienst mee onder de aandacht brengen.',
+            'Bij verkoop vult u in de aanbiedersapp de definitieve prijs in.',
+        ].join(' '),
+        qr: 'Scan met de aanbiedersapp de QR-code van de klant en vul de definitieve prijs in.',
+        booking: [
+            'Klanten kunnen dit aanbod reserveren zonder online te betalen.',
+            'Scan bij het afrekenen met de aanbiedersapp de QR-code van de klant en vul de definitieve prijs in.',
+        ].join(' '),
+    },
+    discount: {
+        qr: [
+            'Scan met de aanbiedersapp de QR-code van de klant en vul de prijs vóór korting in.',
+            'De app verrekent de korting.',
+        ].join(' '),
+        booking: [
+            'Klanten kunnen dit aanbod reserveren zonder online te betalen.',
+            'Betaalt de klant met een tegoed of betaalt de sponsor mee?',
+            'Vul dan bij het afrekenen in de aanbiedersapp de prijs vóór korting in.',
+        ].join(' '),
+        reservation_policy: [
+            'U kunt reserveringen alleen automatisch accepteren als de klant rechtstreeks aan u betaalt',
+            'en de sponsor niet meebetaalt.',
+            'In alle andere gevallen rondt u de reservering bij het afrekenen af in de aanbiedersapp.',
+        ].join(' '),
+    },
+    visual_discount: {
+        enabled: 'Aanbod met korting',
+        original: 'Oorspronkelijke prijs',
+        display: 'Korting tonen als',
+        amount: 'Bedrag',
+        percentage: 'Percentage',
+        yes: 'Ja',
+        no: 'Nee',
+    },
     header: {
         title_add: 'Aanbod toevoegen',
         title_edit: 'Aanbod aanpassen',
@@ -25,6 +61,11 @@ export default {
         ean_placeholder: 'Voeg een Europees artikelnummer toe',
         sku: 'SKU (Stock-Keeping unit)',
         sku_placeholder: 'Voeg een voorraadbeheereenheidnummer toe',
+        reservation_enabled: 'Online betalen',
+        online_reservations: 'Online reserveren',
+        reservation_settings: 'Reserveringsinstellingen',
+        online_payment_settings: 'Instellingen online betalen',
+        reservation_policy: 'Reserveringen accepteren',
         reservation_note: 'Aankoopnotitie',
         custom_reservation_note_text: 'Aangepaste aankoopnotitie',
         additional_information: 'Aanvullende informatie',
@@ -43,15 +84,25 @@ export default {
             '4. Gratis: gratis toegang voor een film.',
             '5. Informatief: Schoolartikelen (bekijk het aanbod in de winkel).',
         ].join('\n'),
+        qr_enabled: [
+            'Scan bij het afrekenen de QR-code van de klant met de aanbiedersapp.',
+            'De betaalwijze kan per fonds verschillen.',
+            'Controleer in de app of de klant nog een bedrag rechtstreeks aan u moet betalen.',
+        ].join(' '),
         reservation_fields_enabled: [
             'Vraag de klant om aanvullende informatie op te geven bij het maken van een reservering.',
             'Let op: Er zijn ook algemene instellingen voor alle reserveringen.',
             'Kijk hiervoor bij: Reserveringen > Instellingen.',
         ].join(' '),
         reservation_enabled: [
-            'Deze instelling zorgt ervoor dat de klant het aanbod via de webshop kan reserveren.',
-            'In dit geval hoeft u geen QR-code te scannen.',
-            'De betaling verloopt automatische na acceptatie van de reservering.',
+            'Met deze instelling kunnen klanten dit aanbod via de webshop reserveren.',
+            'Moet de klant rechtstreeks aan u betalen?',
+            'Ontvang dan de betaling en rond de reservering af in de aanbiedersapp.',
+        ].join(' '),
+        reservation_policy: [
+            'Kies of u reserveringen handmatig of automatisch wilt accepteren.',
+            'Automatisch accepteren kan alleen als het fonds betaling met een tegoed heeft ingesteld.',
+            'U kunt de algemene instelling wijzigen via Reserveringen > Instellingen.',
         ].join(' '),
         ean: [
             'De EAN (Europees Artikelnummer) is een unieke code die wordt gebruikt om artikelen',

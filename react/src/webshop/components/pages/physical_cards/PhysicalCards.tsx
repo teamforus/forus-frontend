@@ -128,30 +128,31 @@ export default function PhysicalCards() {
             }>
             {physicalCards && (
                 <Fragment>
-                    {physicalCards.data.length > 0 && (
-                        <div className="block block-vouchers" data-dusk="vouchersList">
-                            {physicalCards.data.map((physicalCard) => (
-                                <VoucherCard
-                                    type={'physical_card'}
-                                    key={physicalCard.id}
-                                    voucher={physicalCard.voucher}
-                                    onVoucherDestroyed={() => fetchPhysicalCards()}
-                                />
-                            ))}
+                    <div
+                        className="block block-vouchers"
+                        data-dusk="vouchersList"
+                        hidden={physicalCards.meta.total === 0}>
+                        {physicalCards.data.map((physicalCard) => (
+                            <VoucherCard
+                                type={'physical_card'}
+                                key={physicalCard.id}
+                                voucher={physicalCard.voucher}
+                                onVoucherDestroyed={() => fetchPhysicalCards()}
+                            />
+                        ))}
 
-                            <div className="card" hidden={physicalCards?.meta?.last_page < 2}>
-                                <div className="card-section">
-                                    <Paginator
-                                        meta={physicalCards.meta}
-                                        filters={filterValues}
-                                        updateFilters={filterUpdate}
-                                    />
-                                </div>
+                        <div className="card" hidden={physicalCards?.meta?.last_page < 2}>
+                            <div className="card-section">
+                                <Paginator
+                                    meta={physicalCards.meta}
+                                    filters={filterValues}
+                                    updateFilters={filterUpdate}
+                                />
                             </div>
                         </div>
-                    )}
+                    </div>
 
-                    {physicalCards.data.length == 0 && (
+                    {physicalCards.meta.total === 0 && (
                         <EmptyBlock
                             svgIcon="reimbursements"
                             title={translate('physical_cards.empty.title')}

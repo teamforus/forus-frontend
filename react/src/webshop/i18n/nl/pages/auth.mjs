@@ -25,7 +25,7 @@ export default {
         },
         digid: {
             title: 'DigiD',
-            description: 'Open DigiD inlogscherm',
+            description: 'Inloggen',
         },
     },
     privacy_link: {

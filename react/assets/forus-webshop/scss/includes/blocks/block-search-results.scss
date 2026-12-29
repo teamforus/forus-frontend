@@ -108,6 +108,11 @@
             }
 
             .search-price {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                justify-content: flex-end;
+                gap: 5px;
                 font: 700 17px/30px var(--base-font);
                 position: relative;
                 text-align: right;

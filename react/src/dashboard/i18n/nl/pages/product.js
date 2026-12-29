@@ -4,6 +4,7 @@ export default {
         title_edit: 'Aanbod aanpassen',
     },
     labels: {
+        discount: 'Korting',
         name: 'Titel van aanbod',
         details: 'Beschrijving',
         reserved: 'Gereserveerd',

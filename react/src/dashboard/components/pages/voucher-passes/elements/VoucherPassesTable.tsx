@@ -37,7 +37,7 @@ export default function VoucherPassesTable({
                 'code',
                 'owner_bsn',
                 'target_bsn',
-                'type_names',
+                'type_name',
                 'fund_ids',
                 'print_label',
                 'state',
@@ -56,7 +56,7 @@ export default function VoucherPassesTable({
                     <td>{pass.code}</td>
                     <td>{pass.owner_bsn}</td>
                     <td>{pass.target_bsn}</td>
-                    <td>{pass.types.map((type) => type.name).join(', ') || <TableEmptyValue />}</td>
+                    <td>{pass.type?.name ?? <TableEmptyValue />}</td>
                     <td>{pass.fund_ids.join(', ') || <TableEmptyValue />}</td>
                     <td>{pass.print_label || <TableEmptyValue />}</td>
                     <td>

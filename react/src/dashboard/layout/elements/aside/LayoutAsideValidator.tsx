@@ -2,7 +2,6 @@ import React from 'react';
 import LayoutAsideNavGroup from './elements/LayoutAsideNavGroup';
 import Organization, { Permission } from '../../../props/models/Organization';
 import { hasPermission } from '../../../helpers/utils';
-import useAppConfigs from '../../../hooks/useAppConfigs';
 import { IconManagement, IconManagementActive } from './icons/LayoutAsideIcons';
 import LayoutAsideGroupOrganization from './groups/LayoutAsideGroupOrganization';
 import LayoutAsideGroupPersonal from './groups/LayoutAsideGroupPersonal';
@@ -11,8 +10,6 @@ import { usePinnedMenuGroups } from './hooks/usePinnedMenuGroups';
 import { DashboardRoutes } from '../../../modules/state_router/RouterBuilder';
 
 export default function LayoutAsideValidator({ organization }: { organization: Organization }) {
-    const appConfigs = useAppConfigs();
-
     const [pinnedGroups, setPinnedGroups] = usePinnedMenuGroups('pinnedMenuGroupsValidator');
 
     return (
@@ -32,13 +29,11 @@ export default function LayoutAsideValidator({ organization }: { organization: O
                         name: 'Aanvragen',
                         state: DashboardRoutes.FUND_REQUESTS,
                         stateParams: { organizationId: organization?.id },
-                        show:
-                            appConfigs?.organizations?.funds?.fund_requests &&
-                            hasPermission(
-                                organization,
-                                [Permission.VALIDATE_RECORDS, Permission.MANAGE_VALIDATORS],
-                                false,
-                            ),
+                        show: hasPermission(
+                            organization,
+                            [Permission.VALIDATE_RECORDS, Permission.MANAGE_VALIDATORS],
+                            false,
+                        ),
                         dusk: 'fundRequestsPage',
                     },
                     {

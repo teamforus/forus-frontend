@@ -1,4 +1,7 @@
 import offices from './pages/offices';
+import product from './pages/product';
+import product_edit from './pages/product-edit';
+import reservations from './pages/reservations';
 import vouchers from './pages/vouchers';
 import implementation_auth_page from './pages/implementation-auth-page';
 import fund_formulas from './pages/fund-formulas';
@@ -10,6 +13,9 @@ import dcp from './pages/dcp';
 
 export default {
     offices,
+    product,
+    product_edit,
+    reservations,
     vouchers,
     implementation_auth_page,
     fund_formulas,

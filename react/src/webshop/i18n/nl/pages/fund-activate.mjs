@@ -13,7 +13,7 @@ export default {
         },
         digid: {
             title: 'DigiD',
-            description: 'Open het DigiD inlogscherm',
+            description: 'Inloggen',
         },
         request: {
             title: 'Ik wil een tegoed aanvragen',
