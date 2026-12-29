@@ -13,6 +13,7 @@ import usePushSuccess from '../../hooks/usePushSuccess';
 import useSetProgress from '../../hooks/useSetProgress';
 import usePushApiError from '../../hooks/usePushApiError';
 import FormGroup from '../elements/forms/elements/FormGroup';
+import { socialMediaTypes } from '../elements/social-media-icon/SocialMediaIcon';
 
 export default function ModalSocialMediaEdit({
     modal,
@@ -37,14 +38,11 @@ export default function ModalSocialMediaEdit({
 
     const implementationSocialMediaService = useImplementationSocialMediaService();
 
-    const socialMediaTypes = useMemo(() => {
+    const typeOptions = useMemo(() => {
         return [
             { key: null, name: 'Selecteer type' },
-            { key: 'facebook', name: 'Facebook' },
-            { key: 'twitter', name: 'Twitter' },
-            { key: 'youtube', name: 'Youtube' },
-            { key: 'instagram', name: 'Instagram' },
-        ].filter((type) => !usedTypes.includes(type.key) || type.key == socialMedia?.type);
+            ...socialMediaTypes.filter((type) => !usedTypes.includes(type.key) || type.key === socialMedia?.type),
+        ];
     }, [socialMedia?.type, usedTypes]);
 
     const form = useFormBuilder<{
@@ -109,7 +107,7 @@ export default function ModalSocialMediaEdit({
                                     propKey={'key'}
                                     propValue={'name'}
                                     onChange={(type?: string) => form.update({ type })}
-                                    options={socialMediaTypes}
+                                    options={typeOptions}
                                 />
                             )}
                         />

@@ -5,15 +5,15 @@ import IconInstagram from '../../../../../assets/forus-platform/resources/_platf
 import IconTwitter from '../../../../../assets/forus-platform/resources/_platform-common/assets/img/social-media/icon-twitter.svg';
 import IconYoutube from '../../../../../assets/forus-platform/resources/_platform-common/assets/img/social-media/icon-youtube.svg';
 
-const icons: { [type: string]: React.FC<React.SVGProps<SVGSVGElement>> } = {
-    facebook: IconFacebook,
-    instagram: IconInstagram,
-    twitter: IconTwitter,
-    youtube: IconYoutube,
-};
+export const socialMediaTypes: Array<{ key: string; name: string; icon: React.FC<React.SVGProps<SVGSVGElement>> }> = [
+    { key: 'facebook', name: 'Facebook', icon: IconFacebook },
+    { key: 'twitter', name: 'Twitter', icon: IconTwitter },
+    { key: 'youtube', name: 'YouTube', icon: IconYoutube },
+    { key: 'instagram', name: 'Instagram', icon: IconInstagram },
+];
 
 export default function SocialMediaIcon({ type, className }: { type?: string; className?: string }) {
-    const Icon = icons[type];
+    const Icon = socialMediaTypes.find((item) => item.key === type)?.icon;
 
     if (!Icon) {
         return <em className={classNames('mdi', `mdi-${type}`, className)} aria-hidden="true" />;
