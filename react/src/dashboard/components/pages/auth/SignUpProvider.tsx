@@ -1,4 +1,4 @@
-import React, { Fragment, SubmitEvent, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, SubmitEvent, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import classNames from 'classnames';
 import { NavLink, useNavigate } from 'react-router';
 import { getStateRouteUrl } from '../../../modules/state_router/Router';
@@ -70,9 +70,11 @@ export default function SignUpProvider() {
     const [progressStorage] = useState(new ProgressStorage('validator-sign_up'));
 
     const [employees, setEmployees] = useState<Array<Employee>>(null);
-    const [organization, setOrganization] = useState(null);
+    const [organization, setOrganization] = useState<Organization>(null);
     const [authEmailSent, setAuthEmailSent] = useState(null);
     const [organizationsList, setOrganizationsList] = useState<Array<Organization>>(null);
+    const organizationVersion = useRef(0);
+    const organizationId = organization?.id;
 
     const STEPS = useMemo<Array<Steps>>(() => {
         return [
@@ -176,6 +178,8 @@ export default function SignUpProvider() {
     const formOrganizationUpdate = formOrganization.update;
 
     const employeeForm = useFormBuilder({ id: null, email: undefined }, (values) => {
+        const version = organizationVersion.current;
+
         // Role operation_officer
         const operation_officer = 5;
         const data = { ...values, roles: [operation_officer] };
@@ -186,6 +190,10 @@ export default function SignUpProvider() {
 
         promise
             .then((res) => {
+                if (version !== organizationVersion.current) {
+                    return;
+                }
+
                 if (!values.id) {
                     setEmployees((employees) => {
                         return [...(employees || []), res.data.data];
@@ -203,14 +211,24 @@ export default function SignUpProvider() {
                 }
             })
             .catch((err: ResponseError) => {
+                if (version !== organizationVersion.current) {
+                    return;
+                }
+
                 if (err.status == 429) {
                     employeeForm.setErrors({ email: new Array(err.data.message) });
                 } else {
                     employeeForm.setErrors(err.data.errors);
                 }
             })
-            .finally(() => employeeForm.setIsLocked(false));
+            .finally(() => {
+                if (version === organizationVersion.current) {
+                    employeeForm.setIsLocked(false);
+                }
+            });
     });
+
+    const resetEmployeeForm = employeeForm.reset;
 
     const saveEmployee = useCallback(
         (e: SubmitEvent) => {
@@ -248,7 +266,13 @@ export default function SignUpProvider() {
 
     const deleteEmployee = useCallback(
         function (employee: Employee) {
+            const version = organizationVersion.current;
+
             employeesService.delete(organization.id, employee.id).then(() => {
+                if (version !== organizationVersion.current) {
+                    return;
+                }
+
                 setEmployees((employees) => {
                     return employees.filter((_employee) => {
                         return !_employee.id || _employee.id != employee.id;
@@ -269,8 +293,14 @@ export default function SignUpProvider() {
     }, [organizationService]);
 
     const loadOrganizationEmployees = useCallback(
-        (organization: Organization) => {
-            employeesService.list(organization.id, { per_page: 100 }).then((res) => {
+        (organizationId: number) => {
+            const version = organizationVersion.current;
+
+            employeesService.list(organizationId, { per_page: 100 }).then((res) => {
+                if (version !== organizationVersion.current) {
+                    return;
+                }
+
                 setEmployees(res.data.data.filter((item) => item.identity_address !== authIdentity?.address));
             });
         },
@@ -295,10 +325,16 @@ export default function SignUpProvider() {
 
     const setOrganizationValue = useCallback(
         (organization: Organization) => {
+            if (organization.id !== organizationId) {
+                organizationVersion.current += 1;
+                setEmployees(null);
+                resetEmployeeForm();
+            }
+
             setOrganization(organization);
             progressStorage.set('organizationForm', JSON.stringify(organization));
         },
-        [progressStorage],
+        [organizationId, progressStorage, resetEmployeeForm],
     );
 
     const selectOrganization = useCallback(
@@ -351,10 +387,10 @@ export default function SignUpProvider() {
     }, []);
 
     useEffect(() => {
-        if (organization) {
-            loadOrganizationEmployees(organization);
+        if (organizationId) {
+            loadOrganizationEmployees(organizationId);
         }
-    }, [organization, loadOrganizationEmployees]);
+    }, [organizationId, loadOrganizationEmployees]);
 
     useEffect(() => {
         if (STEPS.indexOf(step) >= STEPS.indexOf(Steps.ORGANIZATION_ADD) && progressStorage.has('organizationForm')) {
@@ -566,20 +602,23 @@ export default function SignUpProvider() {
 
                             <SignUpFooter
                                 startActions={
-                                    <div className="button button-text button-text-padless" onClick={back} tabIndex={0}>
+                                    <button
+                                        type="button"
+                                        className="button button-text button-text-padless"
+                                        onClick={back}>
                                         <em className="mdi mdi-chevron-left icon-left" />
                                         {translate('sign_up_provider.buttons.back')}
-                                    </div>
+                                    </button>
                                 }
                                 endActions={
-                                    <div
+                                    <button
+                                        type="button"
                                         className="button button-text button-text-padless"
                                         data-dusk="nextBtn"
-                                        onClick={next}
-                                        tabIndex={0}>
+                                        onClick={next}>
                                         {translate('sign_up_provider.buttons.next')}
                                         <em className="mdi mdi-chevron-right icon-right" />
-                                    </div>
+                                    </button>
                                 }
                             />
                         </div>
@@ -1143,14 +1182,15 @@ export default function SignUpProvider() {
                                     </div>
                                 }
                                 endActions={
-                                    <div
+                                    <button
+                                        type="button"
                                         className="button button-text button-text-padless"
                                         data-dusk="finishBtn"
                                         onClick={finish}
-                                        tabIndex={0}>
+                                        disabled={employeeForm.isLocked}>
                                         {translate('sign_up_provider.buttons.go_to_dashboard')}
                                         <em className="mdi mdi-chevron-right icon-right" />
-                                    </div>
+                                    </button>
                                 }
                             />
                         </div>

@@ -1,8 +1,4 @@
-@use "../includes/helpers";
-
 .block.block-sign_up {
-    --paginator-button-active-background: #305dfb;
-
     .sign_up-pane {
         .block-photo-selector {
             max-width: 200px;
@@ -20,14 +16,6 @@
             font-weight: 500;
             font-size: 21px;
             line-height: 30px;
-        }
-
-        .sign_up-heading-block {
-            font: 400 18px/22px var(--base-font);
-            padding: 30px 40px;
-            font-style: normal;
-            color: #222530;
-            border-bottom: 1px solid #edeef0;
         }
 
         .sign_up-pane-body {
@@ -71,28 +59,10 @@
             }
         }
 
-        .app-download-notice {
-            font: 400 13px/27px var(--base-font);
-            color: #222530;
-            margin-top: 15px;
-
-            a {
-                color: blue;
-                text-decoration: underline;
-                font-weight: 500;
-            }
-        }
-
         .sign_up-pane-auth {
             .sign_up-pane-auth-content {
                 .block-app_links {
                     margin-top: 26px;
-                }
-
-                .notice-small {
-                    font: 400 13px/27px var(--base-font);
-                    color: #989898;
-                    margin-top: 25px;
                 }
             }
 
@@ -179,32 +149,6 @@
                     font-size: 14px;
                     line-height: 17px;
                     font-weight: normal;
-                }
-            }
-        }
-
-        .employee-info {
-            display: block;
-            padding-top: 30px;
-            padding-left: 20px;
-            font: 500 16px/20px var(--base-font);
-
-            .details {
-                display: inline-block;
-                width: 200px;
-                white-space: nowrap;
-                overflow: hidden;
-                text-overflow: ellipsis;
-            }
-
-            .actions {
-                display: inline-block;
-
-                .mdi {
-                    padding-right: 20px;
-                    cursor: pointer;
-                    color: #888888;
-                    font-size: 22px;
                 }
             }
         }
@@ -412,19 +356,6 @@
         .block-title {
             margin: 0 0 20px;
             font: 500 28px/34px var(--base-font);
-        }
-
-        .block-pincode {
-            text-align: left;
-            width: 100% !important;
-
-            .pincode-number {
-                align-items: start !important;
-                height: 31px !important;
-                width: 38px !important;
-                margin-right: 3px !important;
-                font: 400 22px/31px var(--base-font) !important;
-            }
         }
 
         .sign_up-employees {
