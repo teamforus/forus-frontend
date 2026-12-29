@@ -1,0 +1,51 @@
+.block.block-pass-summary {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    .pass-summary-icon {
+        display: flex;
+        flex: 0 0 50px;
+        height: 50px;
+        align-items: center;
+        justify-content: center;
+        border-radius: calc(var(--border-radius) * 2);
+        background-color: #e8eff9;
+        color: var(--color-primary);
+        font-size: 26px;
+    }
+
+    .pass-summary-details {
+        display: flex;
+        flex: 1;
+        flex-wrap: wrap;
+        min-width: 0;
+        margin: 0;
+        gap: 10px 30px;
+
+        .pass-summary-detail {
+            min-width: 0;
+
+            .pass-summary-label {
+                font: 500 12px/20px var(--base-font);
+                color: #646f79;
+            }
+
+            .pass-summary-value {
+                margin: 0;
+                font: 600 14px/22px var(--base-font);
+                color: var(--text-color);
+                overflow-wrap: anywhere;
+
+                &.pass-summary-number {
+                    font-size: 16px;
+                    letter-spacing: 1px;
+                }
+            }
+
+            &:last-child {
+                flex: 1 1 220px;
+            }
+        }
+    }
+}

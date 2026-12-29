@@ -118,6 +118,7 @@
 @use 'blocks/block-email-confirmed.scss';
 @use 'blocks/block-charts.scss';
 @use 'blocks/block-compact-datalist.scss';
+@use 'blocks/block-pass-summary.scss';
 @use 'blocks/block-user_emails.scss';
 
 // card-blocks
@@ -164,6 +165,7 @@
 @use 'select-controls/select-control-country-codes';
 @use 'select-controls/select-control-funds';
 @use 'select-controls/select-control-organizations';
+@use 'select-controls/select-control-products';
 @use 'select-controls/select-control-card-header';
 @use 'select-controls/select-control-filter-panel';
 

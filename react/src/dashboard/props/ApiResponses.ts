@@ -1,11 +1,14 @@
-export type ApiPaginationMetaProp = {
-    to: number;
-    from: number;
-    path: string;
+export type ApiPaginationMetaDataProp = {
+    to: number | null;
+    from: number | null;
     total: number;
     per_page: number;
     last_page: number;
     current_page: number;
+};
+
+export type ApiPaginationMetaProp = ApiPaginationMetaDataProp & {
+    path: string;
     links: {
         active: boolean;
         label: string;

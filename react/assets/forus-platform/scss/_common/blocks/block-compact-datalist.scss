@@ -38,10 +38,18 @@
             .datalist-value {
                 color: var(--text-color);
             }
+        }
+    }
 
-            &:last-child {
-                border-bottom: 0;
-            }
+    &.compact-datalist-tight {
+        margin-top: -5px;
+        margin-bottom: -10px;
+    }
+
+    &.compact-datalist-outline,
+    &.compact-datalist-no-last-border {
+        .datalist-row:last-child {
+            border-bottom: 0;
         }
     }
 
