@@ -52,7 +52,7 @@ export default {
     available_balance: 'Beschikbaar saldo',
     customer_price: 'Prijs voor de klant',
     collect: 'Te innen',
-    nothing_due: 'Niets te innen',
+    nothing_due: 'Betaald vanuit tegoed',
     choose: 'Kiezen',
     choose_named_voucher: 'Kies tegoed {{ fund }} #{{ id }}',
     external: 'Externe betaling',
