@@ -3,10 +3,8 @@ import classNames from 'classnames';
 import Label from '../../label/Label';
 import Section from '../../sections/Section';
 import ImplementationCmsBlock from '../../../../props/models/ImplementationCmsBlock';
-import { stringValue, valueIsTrue } from '../helpers/values';
+import { resolveContentAlignment, stringValue, valueIsTrue } from '../helpers/values';
 import { cmsSectionClassName, cmsSectionStyle } from '../helpers/section';
-
-const contentAlignments = ['left', 'center', 'right'];
 
 export default function CmsCalloutBlockNext({ block }: { block: ImplementationCmsBlock }) {
     const values = block.values || {};
@@ -19,8 +17,7 @@ export default function CmsCalloutBlockNext({ block }: { block: ImplementationCm
     const buttonLink = stringValue(values.button_link);
     const showButton = valueIsTrue(values.button_enabled) && Boolean(buttonText && buttonLink);
     const buttonTargetBlank = valueIsTrue(values.button_target_blank);
-    const contentAlignment = stringValue(values.content_alignment);
-    const resolvedContentAlignment = contentAlignments.includes(contentAlignment) ? contentAlignment : 'left';
+    const resolvedContentAlignment = resolveContentAlignment(values.content_alignment);
 
     if (!imageUrl && !label && !title && !description && !showButton) {
         return null;

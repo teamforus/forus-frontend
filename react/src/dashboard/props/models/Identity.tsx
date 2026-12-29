@@ -8,4 +8,5 @@ export default interface Identity {
     has_identity_provider_links?: boolean;
     can_link_identity_provider?: boolean;
     profile?: boolean;
+    has_fund_requests?: boolean;
 }

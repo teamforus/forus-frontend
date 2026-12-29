@@ -269,6 +269,28 @@
             }
         }
 
+        &.ui-control-checkbox-sm {
+            padding: 5px 15px 5px 0;
+
+            .ui-checkbox-label {
+                display: flex;
+                gap: 7px;
+                font-size: 13px;
+                line-height: 18px;
+            }
+
+            .ui-checkbox-box {
+                flex: 0 0 16px;
+                width: 16px;
+                height: 16px;
+                margin: 1px 0 0;
+
+                .mdi {
+                    font-size: 16px;
+                }
+            }
+        }
+
         &.ui-control-checkbox-slim {
             padding-top: 0;
             padding-bottom: 0;

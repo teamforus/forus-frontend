@@ -9,7 +9,7 @@ import ModalProductReserveCancel from '../../../modals/ModalProductReserveCancel
 import usePushSuccess from '../../../../../dashboard/hooks/usePushSuccess';
 import useTranslate from '../../../../../dashboard/hooks/useTranslate';
 
-export default function useCancelReservation(onDelete?: () => void) {
+export default function useCancelReservation(onDelete?: () => void, onDenied?: () => void) {
     const openModal = useOpenModal();
     const translate = useTranslate();
     const pushDanger = usePushDanger();
@@ -36,12 +36,18 @@ export default function useCancelReservation(onDelete?: () => void) {
                                 pushSuccess(translate('push.success'), translate('push.reservation.canceled'));
                                 onDelete?.();
                             })
-                            .catch((err: ResponseError) => pushDanger(translate('push.error'), err.data.message))
+                            .catch((err: ResponseError) => {
+                                pushDanger(translate('push.error'), err.data?.message);
+
+                                if (err.status === 403 || err.status === 404) {
+                                    onDenied?.();
+                                }
+                            })
                             .finally(() => setProgress(100));
                     }}
                 />
             ));
         },
-        [onDelete, openModal, productReservationService, pushDanger, pushSuccess, setProgress, translate],
+        [onDelete, onDenied, openModal, productReservationService, pushDanger, pushSuccess, setProgress, translate],
     );
 }

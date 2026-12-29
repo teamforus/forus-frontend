@@ -219,7 +219,7 @@ export default function TopNavbarMobileMenu() {
                         </StateNavLink>
                     )}
 
-                    {authIdentity && (
+                    {authIdentity && (appConfigs.has_funds_accepting_requests || authIdentity.has_fund_requests) && (
                         <StateNavLink
                             className="mobile-menu-item"
                             name={WebshopRoutes.FUND_REQUESTS}

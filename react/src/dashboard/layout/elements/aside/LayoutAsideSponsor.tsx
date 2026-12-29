@@ -5,7 +5,6 @@ import useCanManageVoucherPasses from '../../../hooks/permissions/useCanManageVo
 import useTranslate from '../../../hooks/useTranslate';
 import Organization, { Permission } from '../../../props/models/Organization';
 import LayoutAsideNavGroup from './elements/LayoutAsideNavGroup';
-import useAppConfigs from '../../../hooks/useAppConfigs';
 import {
     IconConnections,
     IconConnectionsActive,
@@ -36,7 +35,6 @@ import useCanManageDCP from '../../../hooks/permissions/useCanManageDCP';
 
 export default function LayoutAsideSponsor({ organization }: { organization: Organization }) {
     const translate = useTranslate();
-    const appConfigs = useAppConfigs();
     const isSponsorPanel = useIsSponsorPanel();
     const canManageDCP = useCanManageDCP();
     const canManageVoucherPasses = useCanManageVoucherPasses();
@@ -105,22 +103,18 @@ export default function LayoutAsideSponsor({ organization }: { organization: Org
                         state: DashboardRoutes.FUND_REQUESTS,
                         dusk: 'fundRequestsPage',
                         stateParams: { organizationId: organization?.id },
-                        show:
-                            appConfigs?.organizations?.funds?.fund_requests &&
-                            hasPermission(
-                                organization,
-                                [Permission.VALIDATE_RECORDS, Permission.MANAGE_VALIDATORS],
-                                false,
-                            ),
+                        show: hasPermission(
+                            organization,
+                            [Permission.VALIDATE_RECORDS, Permission.MANAGE_VALIDATORS],
+                            false,
+                        ),
                     },
                     {
                         id: 'fund_forms',
                         name: 'E-formulieren',
                         state: DashboardRoutes.FUND_FORMS,
                         stateParams: { organizationId: organization?.id },
-                        show:
-                            appConfigs?.organizations?.funds?.fund_requests &&
-                            hasPermission(organization, [Permission.MANAGE_FUNDS], false),
+                        show: hasPermission(organization, [Permission.MANAGE_FUNDS], false),
                     },
                 ]}
             />

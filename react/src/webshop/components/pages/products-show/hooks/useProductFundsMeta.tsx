@@ -1,40 +1,37 @@
-import { useMemo } from 'react';
-import Fund from '../../../../props/models/Fund';
-import Product from '../../../../props/models/Product';
-import Voucher from '../../../../../dashboard/props/models/Voucher';
-import PayoutTransaction from '../../../../../dashboard/props/models/PayoutTransaction';
-import useAppConfigs from '../../../../hooks/useAppConfigs';
+import { useEffect, useMemo, useState } from 'react';
+import useLatestRequest from '../../../../../dashboard/hooks/useLatestRequest';
 import useFundMetaBuilder from '../../../../hooks/meta/useFundMetaBuilder';
-import { useProductService } from '../../../../services/ProductService';
+import type Fund from '../../../../props/models/Fund';
+import type { ProductFund } from '../../../../props/models/Product';
+import { useFundService } from '../../../../services/FundService';
 
-export default function useProductFundsMeta(
-    product: Product,
-    funds: Array<Fund>,
-    vouchers: Array<Voucher>,
-    payouts: Array<PayoutTransaction>,
-) {
-    const appConfigs = useAppConfigs();
-    const productService = useProductService();
+export default function useProductFundsMeta(offers: ProductFund[]) {
     const fundMetaBuilder = useFundMetaBuilder();
 
-    return useMemo(() => {
-        if (!product || !funds || !vouchers) {
-            return null;
-        }
+    const fundService = useFundService();
 
-        const meta = productService.checkEligibility(product, vouchers);
+    const [funds, setFunds] = useState<Fund[] | null>(null);
 
-        return {
-            ...meta,
-            funds: meta.funds.map((productFund) => ({
-                ...fundMetaBuilder(
-                    funds.find((fund) => fund.id == productFund.id),
-                    payouts,
-                    vouchers,
-                    appConfigs,
-                ),
-                ...productFund,
-            })),
-        };
-    }, [product, funds, vouchers, productService, fundMetaBuilder, payouts, appConfigs]);
+    const listFunds = useMemo(() => {
+        const byId = new Map(funds?.map((fund) => [fund.id, fund]));
+
+        return offers.map((offer) => ({
+            ...fundMetaBuilder(byId.get(offer.id), [], []),
+            ...offer,
+        }));
+    }, [fundMetaBuilder, funds, offers]);
+
+    const runFundsRequest = useLatestRequest();
+
+    useEffect(() => {
+        const params = { check_criteria: 1, with_external: 1, fund_ids: offers.map((offer) => offer.id) };
+
+        runFundsRequest((config) => fundService.list(params, config), {
+            onStart: () => setFunds(null),
+            onSuccess: (res) => setFunds(res.data.data),
+            onError: () => setFunds([]),
+        });
+    }, [fundService, offers, runFundsRequest]);
+
+    return { listFunds, loading: funds === null };
 }

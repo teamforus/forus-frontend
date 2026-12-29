@@ -58,6 +58,25 @@
             border-bottom: none;
         }
 
+        &.address-overview-profile {
+            .address-overview-row {
+                align-items: center;
+                gap: 15px;
+            }
+
+            .address-overview-icon {
+                aspect-ratio: 1;
+                min-height: 0;
+                line-height: 1;
+            }
+
+            .address-overview-details {
+                min-width: 0;
+                gap: 4px;
+                overflow-wrap: anywhere;
+            }
+        }
+
         &.address-overview-edit {
             .address-overview-icon {
                 background: #fbfbfb;
@@ -75,7 +94,7 @@
         background: #fbfbfb;
 
         .address-form-title {
-            font: 600 16px/26px var(--base-font);
+            font: 600 14px/26px var(--base-font);
             margin: 0 0 5px;
         }
 
@@ -99,6 +118,10 @@
 
         .button {
             margin-right: 0;
+        }
+
+        &.address-actions-centered {
+            align-items: center;
         }
     }
 
@@ -124,6 +147,10 @@
 
         .address-actions {
             flex-direction: column;
+
+            &.address-actions-centered {
+                align-items: stretch;
+            }
         }
     }
 }

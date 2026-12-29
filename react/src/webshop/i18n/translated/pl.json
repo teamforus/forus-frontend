@@ -138,8 +138,8 @@
         "logout": "Wylogowanie",
         "options": {
             "digid": {
-                "description": "Otwórz ekran logowania DigiD",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Zaloguj się"
             },
             "email": {
                 "description": "Otrzymanie linku do logowania przez e-mail",
@@ -174,8 +174,7 @@
         "title": "Logowanie",
         "header": {
             "digid": {
-                "description": "W jakiej gminie mieszkasz?",
-                "title": "Zaloguj się za pomocą DigiD"
+                "description": "W jakiej gminie mieszkasz?"
             }
         }
     },
@@ -424,8 +423,8 @@
                 "title": "Mam kod aktywacyjny"
             },
             "digid": {
-                "description": "Otwórz ekran logowania DigiD",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Zaloguj się"
             },
             "request": {
                 "description": "Przejdź przez formularz wniosku o kredyt",
@@ -1721,92 +1720,50 @@
         },
         "title": "Anuluj rezerwację"
     },
-    "modal_product_reserve_extra_payment": {
-        "buttons": {
-            "adjust": "Powrót",
-            "submit": "Potwierdzenie"
-        },
-        "header": {
-            "subtitle": "Dodatkowe płatności są dokonywane za pośrednictwem IDeal.",
-            "title": "Wybierz bank"
-        }
-    },
     "modal_reserve_product": {
         "add_email": "Dodaj",
         "buttons": {
-            "adjust": "Powrót",
             "back": "Powrót",
             "cancel": "Anuluj",
-            "confirm": "Potwierdzenie",
             "go_to_reservation": "Przejdź do rezerwacji",
             "next": "Następny",
             "processing": "Proces",
-            "submit": "Prześlij",
             "skip": "Pomiń"
         },
         "cancel": "Anuluj",
-        "choose_credit": "Wybierz kredyt, którym chcesz zapłacić",
+        "choose_credit": "Wybierz bon, którym chcesz zapłacić",
         "close": "Zamknij",
         "confirm_notes": {
             "buttons": {
-                "adjust": "Powrót",
                 "submit": "Potwierdzenie"
             },
             "header": {
                 "title": "Potwierdź rezerwację"
             },
-            "labels": {
-                "birth_date": "Data urodzenia: ",
-                "city": "Miejsce:",
-                "empty": "Pusty",
-                "first_name": "Imię: ",
-                "house_nr": "Numer domu:",
-                "house_nr_addition": "Dodanie numeru domu:",
-                "last_name": "Nazwisko: ",
-                "notes": "Uwaga: ",
-                "phone": "Numer telefonu: ",
-                "postal_code": "Kod pocztowy:",
-                "street": "Ulica:"
-            },
             "modal_section": {
-                "title": "Sprawdź swoje dane:"
+                "title": "Sprawdź dane."
             }
         },
-        "description_formal": "Wykorzystasz swój <strong>{{fund}}</strong><br/>Czy dokonujesz rezerwacji? W takim przypadku zgadzasz się na udostępnienie przez nas Twoich danych osobowych dostawcy.",
+        "description_formal": "Do tej rezerwacji zostanie użyty Państwa bon <strong>{{fund}}</strong>.<br/>Dokonując rezerwacji, wyrażają Państwo zgodę na udostępnienie Państwa danych usługodawcy.",
         "description_formal_time": "{{ days_to_cancel }} Rezerwację można anulować w ciągu kilku dni od jej potwierdzenia.",
         "description_informal_time": "{{ days_to_cancel }} Rezerwację można anulować w ciągu kilku dni od jej potwierdzenia.",
-        "email_setup_description": "Dodaj swój adres e-mail, aby otrzymywać wiadomości.",
         "email_setup_title": "Dodaj adres e-mail",
         "error": {
-            "close": "Zamknij",
             "description": "Nie udało się dokończyć rezerwacji. Spróbuj ponownie później.",
-            "title": "Błąd!"
+            "form_changed": "Usługodawca zmienił formularz rezerwacji. Rozpocznij rezerwację od nowa."
         },
-        "extra_payment_description": "Dodatkowa płatność",
         "extra_payment": {
-            "external_link": "Link prowadzi do zewnętrznej strony internetowej.",
-            "extra_payment": "Płacenie dodatkowo samemu",
-            "header": {
-                "subtitle": "Aby dokończyć rezerwację, należy uiścić dodatkową opłatę.",
-                "title": "Dodatkowa płatność"
-            },
-            "offer_cost": "Koszt oferty",
-            "remaining_credit": "Pozostała kwota kredytu"
+            "external_link": "Link prowadzi do zewnętrznej strony internetowej."
         },
         "fill_notes": {
-            "header": {
-                "subtitle": "{{provider_name}} Wpisz swoje dane, aby dokonać rezerwacji.",
-                "title": "Wprowadź swoje dane"
-            },
             "labels": {
                 "address": "Adres",
-                "address_optional": "Adres (opcjonalnie)",
                 "birth_date": "Data urodzenia",
                 "birth_date_optional": "Data urodzenia (opcjonalnie)",
                 "city": "Lokalizacja",
                 "first_name": "Imię",
-                "house_nr": "Numer domu",
-                "house_nr_addition": "Dodanie numeru domu",
+                "house_number": "Numer domu",
+                "house_number_addition": "Dodanie numeru domu",
                 "last_name": "Nazwisko",
                 "phone": "Numer telefonu",
                 "phone_optional": "Numer telefonu (opcjonalnie)",
@@ -1816,31 +1773,87 @@
                 "notes_optional": "Uwaga (opcjonalnie)"
             },
             "max_characters": "Maks. 400 znaków",
-            "placeholders": {
-                "address": "Adres",
-                "birth_date": "Data urodzenia",
-                "city": "Lokalizacja",
-                "first_name": "Imię",
-                "last_name": "Nazwisko",
-                "notes": "Komentarz",
-                "phone": "Numer telefonu",
-                "postal_code": "Kod pocztowy",
-                "street": "ul."
+            "header": {
+                "subtitle": "{{provider_name}} potrzebuje tych danych do dokonania rezerwacji.",
+                "title": "Wprowadź dane"
             }
         },
         "header": {
             "title": "Dokonaj rezerwacji"
         },
-        "multiple_vouchers_warning": "Niektóre vouchery nie mają wystarczającego salda. Korzystając z jednego z tych voucherów, będziesz musiał zapłacić brakującą kwotę na koniec rezerwacji.",
-        "single_voucher_warning": "W przypadku niewystarczającego salda na koncie należy dopłacić brakującą kwotę po zakończeniu rezerwacji za pomocą jednej z dostępnych metod płatności.",
         "skip": "Pomiń",
         "success": {
             "close": "Zamknij",
-            "description": "Rezerwacja została dokonana.",
-            "title": "Udało się!"
+            "title": "Udało się!",
+            "description": "Rezerwacja została dokonana."
         },
-        "voucher_image_alt": "Kredyt",
-        "description_informal": "Używasz swojego <strong>{{fund}}</strong> kredyt na tę rezerwację.<br/>Dokonujesz rezerwacji? W takim razie zgadzasz się, że udostępniamy Twoje dane osobowe dostawcy."
+        "description_informal": "Do tej rezerwacji użyjesz swojego bonu <strong>{{fund}}</strong>.<br/>Dokonując rezerwacji, wyrażasz zgodę na udostępnienie przez nas Twoich danych usługodawcy.",
+        "change_pass": "Wybierz inną kartę",
+        "choose_linked_voucher": "Wybierz bon przypisany do tej karty",
+        "choose_pass": "Wybierz kartę",
+        "choose_pass_description": "Najpierw wybierz kartę, a następnie jeden z przypisanych do niej bonów.",
+        "choose_pass_or_voucher": "Najpierw wybierz kartę, a następnie jeden z przypisanych do niej bonów. Możesz też od razu wybrać własny bon.",
+        "choose_voucher_description": "Wybierz bon do tej rezerwacji.",
+        "choose_voucher_or_pass": "Wybierz własny bon lub użyj karty, aby zobaczyć przypisane do niej bony.",
+        "clear_address": "Wyczyść pola",
+        "confirm_and_pay": "Potwierdź i zapłać",
+        "holder_address": "Adres posiadacza karty",
+        "holder_description": "{{provider_name}} potrzebuje danych posiadacza karty w celu dokonania tej rezerwacji.",
+        "holder_details": "Wprowadź dane posiadacza karty",
+        "my_address": "Moje dane adresowe",
+        "no_holder_address": "Dla tej karty nie podano adresu. Pomiń ten krok.",
+        "not_shared": "Nie udostępniono",
+        "optional_address_title": "{{title}} (opcjonalnie)",
+        "postal_address": "Adres pocztowy",
+        "pricing": {
+            "at_checkout": "Zostanie ustalone przy finalizacji transakcji",
+            "balance": "Dostępne środki na bonie",
+            "checkout_explanation": "Usługodawca potwierdzi ostateczną cenę przy płatności.",
+            "covered": "Z tego bonu",
+            "covered_explanation": "Całą kwotę zapłacisz tym bonem.",
+            "covered_explanation_informal": "Całą kwotę zapłacisz tym bonem.",
+            "discount": "Zniżka",
+            "discount_explanation": "Przy płatności usługodawca uwzględni zniżkę w wysokości {{discount}} i potwierdzi ostateczną cenę.",
+            "free_explanation": "Ta rezerwacja jest bezpłatna.",
+            "method": "Sposób płatności",
+            "online_explanation": "Całą kwotę ({{amount}}) zapłacisz online.",
+            "online_explanation_informal": "Całą kwotę ({{amount}}) zapłacisz online.",
+            "pay_online": "Do zapłaty online",
+            "pay_provider": "Do zapłaty usługodawcy",
+            "price": "Cena z tym bonem",
+            "provider": "Bezpośrednio usługodawcy",
+            "provider_explanation": "Gdy skorzystasz z rezerwacji, zapłacisz {{amount}} bezpośrednio usługodawcy.",
+            "provider_explanation_informal": "Gdy skorzystasz z rezerwacji, zapłacisz {{amount}} bezpośrednio usługodawcy.",
+            "split_explanation": "Z bonu zostanie pobrane {{covered}}. Pozostałą kwotę ({{amount}}) zapłacisz online.",
+            "split_explanation_informal": "Z bonu zostanie pobrane {{covered}}. Pozostałą kwotę ({{amount}}) zapłacisz online.",
+            "voucher": "Tym bonem"
+        },
+        "privacy_notice": "Dokonując rezerwacji, wyrażają Państwo zgodę na udostępnienie Państwa danych usługodawcy.",
+        "privacy_notice_informal": "Dokonując rezerwacji, wyrażasz zgodę na udostępnienie przez nas Twoich danych usługodawcy.",
+        "profile_incomplete": "Niektóre dane posiadacza karty są niekompletne lub nieprawidłowe. Prosimy o kontakt z {{sponsor}} – organizacją, która wydała tę kartę.",
+        "registered_address": "Adres zamieszkania",
+        "remaining_uses": "Liczba pozostałych użyć: {{count}}",
+        "reservation_blocked": "Rezerwacja przy użyciu tej karty nie jest możliwa",
+        "save_address": "Zapisz ten adres w moim profilu",
+        "selected_pass": "Wybrana karta",
+        "selection_description": "Sprawdź bon i cenę.",
+        "shared_confirmation": "Potwierdź rezerwację dla posiadacza karty",
+        "shared_notice": "Usługodawca otrzymuje dane, które wprowadzasz w imieniu posiadacza karty.",
+        "shared_notice_informal": "Usługodawca otrzymuje dane, które wprowadzasz w imieniu posiadacza karty.",
+        "shared_with_me": "Udostępniono mi",
+        "skip_birth_date": "Nie udostępniaj daty urodzenia",
+        "summary": {
+            "offer": "Oferta",
+            "payment": "Płatność",
+            "provider": "Od: {{provider}}",
+            "shared_details": "Dane, które otrzyma usługodawca",
+            "via": "Karta: {{pass}}"
+        },
+        "update_address": "Zaktualizuj ten adres również w moim profilu",
+        "use_pass": "Użyj karty",
+        "use_voucher": "Użyj mojego bonu",
+        "your_selection": "Wybrany bon",
+        "email_setup_description": "Dodaj adres e-mail, aby otrzymywać wiadomości."
     },
     "modal": {
         "buttons": {
@@ -1991,7 +2004,9 @@
         "terms_and_conditions": "Ogólne warunki handlowe{{pageTitleSuffix}}",
         "voucher": "Twój kredyt - {{fund_name}}{{pageTitleSuffix}}",
         "vouchers": "Mój kredyt{{pageTitleSuffix}}",
-        "products": "Oferta{{pageTitleSuffix}}"
+        "products": "Oferta{{pageTitleSuffix}}",
+        "voucher-pass": "Moja karta{{pageTitleSuffix}}",
+        "voucher-passes": "Moje karty{{pageTitleSuffix}}"
     },
     "page_title": "Platforma Forus",
     "paginator": {
@@ -2364,7 +2379,6 @@
         },
         "buttons": {
             "buy": "Rezerwacja",
-            "buy_label": "Otwarty formularz rezerwacji",
             "groningen": {
                 "request": "Żądanie"
             },
@@ -2373,13 +2387,9 @@
                 "request": "Żądanie"
             },
             "request": "Aktywuj",
-            "bookmark": "Dodaj do listy życzeń"
-        },
-        "funds": {
-            "fund": "Kredyt:",
-            "not_available_label": "Rezerwacja",
-            "not_available_value": "Niedostępne",
-            "title": "Kredyt"
+            "bookmark": "Dodaj do listy życzeń",
+            "see_all_fund_options": "Zobacz wszystkie bony dostępne dla tej oferty",
+            "show_applicable_funds": "Sprawdź, z których bonów możesz skorzystać"
         },
         "labels": {
             "category": "Kategoria:",
@@ -2400,7 +2410,6 @@
             "payment_options": "Opcje płatności",
             "payment_option_link": "Więcej informacji o opcjach płatności",
             "attention": "Uwaga!",
-            "choose_credit": "Wybierz kredyt",
             "collapse_section": "Składanie sekcji",
             "description_card": "Opis",
             "dont_have_voucher": "Nie masz jeszcze kredytu?",
@@ -2422,11 +2431,13 @@
             "add_to_favorites": "Dodaj do ulubionych",
             "remove_from_favorites": "Usuń z ulubionych",
             "duration_of_promotion": "Czas trwania",
-            "request_one_now": "Złóż zapytanie",
+            "request_one_now": "Złóż wniosek",
             "ideal_logo_alt": "iDEAL | Logo Wero",
             "payment_option_ideal": "Płatność online (iDEAL | Wero)",
-            "buy_now": "Wybierz tę ofertę",
-            "login_to_order": "Zaloguj się i sprawdź swoje saldo"
+            "login_to_order": "Zaloguj się i sprawdź swoje saldo",
+            "gelrepas": {
+                "dont_have_voucher": "Nie masz jeszcze karty Gelrepas?"
+            }
         },
         "low_amount": "Nie masz kredytu z wystarczającym saldem.",
         "map": {
@@ -2440,7 +2451,8 @@
             "payout": "Wypłata"
         },
         "other_products": "Może ci się również spodobać?",
-        "discount": "Rabat: {{value}}"
+        "discount": "Rabat: {{value}}",
+        "reservation_options_unavailable": "Nie udało nam się sprawdzić, czy można zarezerwować tę ofertę. Proszę spróbować ponownie później."
     },
     "products": {
         "breadcrumbs": {
@@ -2708,8 +2720,8 @@
         "adjust": "Regulacja",
         "auto_close_after": "{{ dismissTime }} Automatyczne zamknięcie po kilku sekundach",
         "auto_close_disabled": "Automatyczne zamykanie jest wyłączone",
-        "hide_notifications": "{{ count }} Ukryj + powiadomienia",
-        "show_notifications": "{{ count }} Pokaż + powiadomienia"
+        "hide_notifications": "Ukryj dodatkowe powiadomienia ({{ count }})",
+        "show_notifications": "Pokaż dodatkowe powiadomienia ({{ count }})"
     },
     "records_create": {
         "buttons": {
@@ -2892,12 +2904,13 @@
                 "price": "Kwota",
                 "title": "Tytuł",
                 "cancellation_note": "Wiadomość od dostawcy:",
-                "rejection_note": "Wiadomość od dostawcy:"
+                "rejection_note": "Wiadomość od dostawcy:",
+                "extra_payment": "Dopłata"
             },
-            "loading": "Ładowanie",
             "title": "Szczegóły rezerwacji",
             "reservation_fields_title": "Dane",
-            "reservation_fields_for_provider_title": "Dodany przez dostawcę"
+            "reservation_fields_for_provider_title": "Dodany przez dostawcę",
+            "loading": "Ładowanie"
         },
         "expired": "Przepraszamy, rezerwacja została anulowana podczas procesu realizacji zakupu, ponieważ wybrany produkt został wyprzedany.",
         "extra_amount_refund": {
@@ -2911,7 +2924,7 @@
             "method": "Metoda",
             "refunded": "Zwrócone",
             "status": "Status",
-            "amount": "Płatność własna"
+            "amount": "Dopłata"
         },
         "labels": {
             "cancel": "Anuluj",
@@ -3387,7 +3400,8 @@
             "geertruidenberg": "Rozpoczęcie aplikacji",
             "hartvanwestbrabant": "Rozpoczęcie aplikacji",
             "midden_drenthe": "Aktywacja kredytu",
-            "potjeswijzer": "Rozpoczęcie aplikacji"
+            "potjeswijzer": "Rozpoczęcie aplikacji",
+            "gelrepas": "Złóż wniosek o kartę"
         },
         "language": {
             "prefix": "Twój język:"
@@ -3909,13 +3923,39 @@
     "product_payment": {
         "cancellation": "Czy dokonałeś już płatności na rzecz usługodawcy? W takim razie skontaktuj się z nim w celu uzyskania zwrotu pieniędzy. W przypadku anulowania rezerwacji kwota ta nie zostanie zwrócona automatycznie.",
         "choose_voucher": "Wybierz bon",
-        "confirm_amount": "Płacisz <strong>{{amount}}</strong> bezpośrednio u usługodawcy.",
-        "description": "Bon umożliwia rezerwację tej oferty. Za ofertę płacisz bezpośrednio usługodawcy.",
         "external": "Bezpośrednio u usługodawcy",
         "external_amount": "Kwota płatności bezpośredniej",
         "external_due": "Do zapłaty usługodawcy",
         "external_received": "Zapłacono usługodawcy",
         "source": "Sposób płatności",
-        "voucher": "Saldo bonu"
+        "voucher": "Saldo bonu",
+        "checkout_external": "Usługodawca ustala ostateczną cenę przy płatności. Zapłacisz bezpośrednio usługodawcy.",
+        "checkout_voucher": "Usługodawca ustala ostateczną cenę przy płatności. Zapłacisz bonem. Jeśli zabraknie na nim środków, konieczna może być dopłata.",
+        "price_at_checkout": "Cena zostanie ustalona przy finalizacji zamówienia"
+    },
+    "voucher_passes": {
+        "active": "Aktywna",
+        "birth_date": "Data urodzenia",
+        "deactivated": "Dezaktywowana",
+        "details": {
+            "confirm_deactivation": "Czy chcesz dezaktywować tę kartę Gelrepas?",
+            "confirm_reactivation": "Czy chcesz ponownie aktywować tę kartę Gelrepas?",
+            "deactivate": "Dezaktywuj kartę Gelrepas",
+            "deactivation_description": "Fizyczna karta i cyfrowy kod QR przestaną działać. Dotyczy to także osób, którym udostępniasz kartę. Jeśli ją znajdziesz, możesz ją tutaj ponownie aktywować.",
+            "description": "Sprawdź bony i transakcje na tej karcie.",
+            "found_pass": "Odzyskano kartę Gelrepas",
+            "lost_pass": "Zgubiona karta Gelrepas",
+            "name": "Imię i nazwisko",
+            "qr_label": "Kod QR karty {{code}}",
+            "reactivate": "Aktywuj kartę Gelrepas",
+            "reactivation_description": "Fizyczna karta i cyfrowy kod QR znów będą działać. Osoby, którym udostępniasz kartę, również będą mogły z niej korzystać.",
+            "title": "Moja karta"
+        },
+        "empty_active": "Brak aktywnych kart",
+        "empty_deactivated": "Brak dezaktywowanych kart",
+        "municipality": "Kod gminy",
+        "number": "Numer karty",
+        "pass": "Karta nr {{id}}",
+        "title": "Moje karty"
     }
 }

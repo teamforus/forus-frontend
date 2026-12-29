@@ -8,8 +8,8 @@
         "logout": "Oturum Kapatma",
         "options": {
             "digid": {
-                "description": "DigiD giriş ekranını açın",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Giriş yap"
             },
             "email": {
                 "description": "E-posta ile bir giriş bağlantısı alın",
@@ -44,8 +44,7 @@
         "title": "Giriş",
         "header": {
             "digid": {
-                "description": "Hangi belediyede yaşıyorsun?",
-                "title": "DigiD ile giriş yapın"
+                "description": "Hangi belediyede yaşıyorsun?"
             }
         }
     },
@@ -369,7 +368,9 @@
         "terms_and_conditions": "Genel hüküm ve koşullar{{pageTitleSuffix}}",
         "voucher": "Krediniz - {{fund_name}}{{pageTitleSuffix}}",
         "vouchers": "Kredim{{pageTitleSuffix}}",
-        "products": "Teklif{{pageTitleSuffix}}"
+        "products": "Teklif{{pageTitleSuffix}}",
+        "voucher-pass": "Kartım{{pageTitleSuffix}}",
+        "voucher-passes": "Kartlarım{{pageTitleSuffix}}"
     },
     "page_title": "Forus platformu",
     "product_bookmark_push": {
@@ -511,8 +512,8 @@
         "adjust": "Ayarla",
         "auto_close_after": "{{ dismissTime }} Saniyeler sonra otomatik kapanma",
         "auto_close_disabled": "Otomatik kapanma devre dışı",
-        "hide_notifications": "{{ count }} Gizle + bildirimler",
-        "show_notifications": "{{ count }} Göster + bildirimler"
+        "hide_notifications": "Ek bildirimleri gizle ({{ count }})",
+        "show_notifications": "Ek bildirimleri göster ({{ count }})"
     },
     "security_2fa": {
         "breadcrumbs": {
@@ -799,7 +800,8 @@
             "geertruidenberg": "Uygulamayı başlat",
             "hartvanwestbrabant": "Uygulamayı başlat",
             "midden_drenthe": "Krediyi etkinleştirin",
-            "potjeswijzer": "Uygulamayı başlat"
+            "potjeswijzer": "Uygulamayı başlat",
+            "gelrepas": "Kart başvurusu yap"
         },
         "language": {
             "prefix": "Senin dilin:"
@@ -881,8 +883,8 @@
                 "title": "Bir aktivasyon kodum var"
             },
             "digid": {
-                "description": "DigiD giriş ekranını açın",
-                "title": "DigiD"
+                "title": "DigiD",
+                "description": "Giriş yap"
             },
             "request": {
                 "description": "Kredi talebinde bulunmak için başvuru formunu doldurun",
@@ -1918,7 +1920,6 @@
         },
         "buttons": {
             "buy": "Rezervasyon",
-            "buy_label": "Açık rezervasyon formu",
             "groningen": {
                 "request": "İstek"
             },
@@ -1927,13 +1928,9 @@
                 "request": "İstek"
             },
             "request": "Etkinleştir",
-            "bookmark": "İstek listesine ekle"
-        },
-        "funds": {
-            "fund": "Kredi:",
-            "not_available_label": "Rezervasyon",
-            "not_available_value": "Mevcut değil",
-            "title": "Kredi"
+            "bookmark": "İstek listesine ekle",
+            "see_all_fund_options": "Bu teklif için tüm bakiyeleri görüntüleyin",
+            "show_applicable_funds": "Hangi bakiyeleri kullanabileceğinizi inceleyin"
         },
         "labels": {
             "category": "Kategori:",
@@ -1954,7 +1951,6 @@
             "payment_options": "Ödeme seçenekleri",
             "payment_option_link": "Ödeme seçenekleri hakkında daha fazla bilgi edinin",
             "attention": "Dikkat!",
-            "choose_credit": "Krediyi seçin",
             "collapse_section": "Bölüm katlama",
             "description_card": "Açıklama",
             "dont_have_voucher": "Henüz kredi yok mu?",
@@ -1976,11 +1972,13 @@
             "add_to_favorites": "Favorilere ekle",
             "remove_from_favorites": "Sık kullanılanlardan kaldır",
             "duration_of_promotion": "Süre",
-            "request_one_now": "Bir soruşturma yapın",
+            "request_one_now": "Şimdi başvur",
             "ideal_logo_alt": "iDEAL | Wero logosu",
             "payment_option_ideal": "Online ödeme (iDEAL | Wero)",
-            "buy_now": "Bu teklifi seçin",
-            "login_to_order": "Giriş yapın ve bakiyenizi kontrol edin"
+            "login_to_order": "Giriş yapın ve bakiyenizi kontrol edin",
+            "gelrepas": {
+                "dont_have_voucher": "Henüz Gelrepas'ınız yok mu?"
+            }
         },
         "low_amount": "Yeterli bakiyeye sahip krediniz yok.",
         "map": {
@@ -1994,7 +1992,8 @@
             "payout": "Ödeme"
         },
         "other_products": "Bunu da beğenebilirsiniz?",
-        "discount": "{{value}} indirim"
+        "discount": "{{value}} indirim",
+        "reservation_options_unavailable": "Bu teklifi rezerve edip edemeyeceğinizi kontrol edemedik. Lütfen daha sonra tekrar deneyin."
     },
     "records_create": {
         "buttons": {
@@ -2841,12 +2840,13 @@
                 "price": "Miktar",
                 "title": "Başlık",
                 "cancellation_note": "Sağlayıcı mesajı:",
-                "rejection_note": "Sağlayıcı mesajı:"
+                "rejection_note": "Sağlayıcı mesajı:",
+                "extra_payment": "Ek ödeme"
             },
-            "loading": "Yükleniyor",
             "title": "Rezervasyon detayları",
             "reservation_fields_title": "Veri",
-            "reservation_fields_for_provider_title": "Sağlayıcı tarafından eklendi"
+            "reservation_fields_for_provider_title": "Sağlayıcı tarafından eklendi",
+            "loading": "Yükleme"
         },
         "expired": "Üzgünüz, seçilen ürün tükendiği için ödeme işlemi sırasında rezervasyonunuz iptal edildi.",
         "extra_amount_refund": {
@@ -2860,7 +2860,7 @@
             "method": "Yöntem",
             "refunded": "İade Edildi",
             "status": "Durum",
-            "amount": "Kendi kendine ödeme"
+            "amount": "Ek ödeme"
         },
         "labels": {
             "cancel": "İptal",
@@ -3194,92 +3194,50 @@
         },
         "title": "Rezervasyonu iptal et"
     },
-    "modal_product_reserve_extra_payment": {
-        "buttons": {
-            "adjust": "Geri",
-            "submit": "Onaylayın"
-        },
-        "header": {
-            "subtitle": "Ek ödemeler IDeal üzerinden yapılır.",
-            "title": "Bir banka seçin"
-        }
-    },
     "modal_reserve_product": {
         "add_email": "Ekle",
         "buttons": {
-            "adjust": "Geri",
             "back": "Geri",
             "cancel": "İptal",
-            "confirm": "Onaylayın",
             "go_to_reservation": "Rezervasyona git",
             "next": "Sonraki",
             "processing": "Süreç",
-            "submit": "Gönder",
             "skip": "Atla"
         },
         "cancel": "İptal",
-        "choose_credit": "Ödeme yapacağınız krediyi seçin",
+        "choose_credit": "Ödeme için bir bakiye seçin",
         "close": "Kapat",
         "confirm_notes": {
             "buttons": {
-                "adjust": "Geri",
                 "submit": "Onaylayın"
             },
             "header": {
-                "title": "Rezervasyonunuzu onaylayın"
-            },
-            "labels": {
-                "birth_date": "Doğum tarihi: ",
-                "city": "Yer:",
-                "empty": "Boş",
-                "first_name": "İlk isim: ",
-                "house_nr": "Ev numarası:",
-                "house_nr_addition": "Ev numarası ekleme:",
-                "last_name": "Soyadı: ",
-                "notes": "Not: ",
-                "phone": "Telefon numarası: ",
-                "postal_code": "Posta kodu:",
-                "street": "Sokak:"
+                "title": "Rezervasyonu onaylayın"
             },
             "modal_section": {
-                "title": "Bilgilerinizi kontrol edin:"
+                "title": "Verileri kontrol edin."
             }
         },
-        "description_formal": "Sen kullanacaksın <strong>{{fund}}</strong><br/>Bu rezervasyon için kredi. Rezervasyon mu yapıyorsunuz? O zaman kişisel verilerinizi sağlayıcı ile paylaşmamızı kabul etmiş olursunuz.",
+        "description_formal": "Bu rezervasyon için <strong>{{fund}}</strong> bakiyenizi kullanacaksınız.<br/>Rezervasyon yaptığınızda, verilerinizi hizmet sağlayıcıyla paylaşmamızı kabul etmiş olursunuz.",
         "description_formal_time": "{{ days_to_cancel }} Rezervasyonu onaylandıktan sonraki günler içinde de iptal edebilirsiniz.",
         "description_informal_time": "{{ days_to_cancel }} Rezervasyonu onaylandıktan sonraki günler içinde de iptal edebilirsiniz.",
-        "email_setup_description": "Mesaj almak için e-posta adresinizi ekleyin.",
         "email_setup_title": "E-posta adresi ekle",
         "error": {
-            "close": "Kapat",
             "description": "Rezervasyon tamamlanamadı. Lütfen daha sonra tekrar deneyin.",
-            "title": "Yanlış!"
+            "form_changed": "Hizmet sağlayıcı, rezervasyon formunu değiştirmiştir. Rezervasyonu yeniden başlatın."
         },
-        "extra_payment_description": "Ek ödeme",
         "extra_payment": {
-            "external_link": "Bağlantı harici bir web sitesine yönlendiriyor.",
-            "extra_payment": "Kendinize fazladan ödeme yapmak",
-            "header": {
-                "subtitle": "Rezervasyonunuzu tamamlamak için ek bir ücret ödemeniz gerekecektir.",
-                "title": "Ek ödeme"
-            },
-            "offer_cost": "Teklifin maliyeti",
-            "remaining_credit": "Kalan kredi"
+            "external_link": "Bağlantı harici bir web sitesine yönlendiriyor."
         },
         "fill_notes": {
-            "header": {
-                "subtitle": "{{provider_name}} rezervasyon yapmak için bilgilerinizi doldurun.",
-                "title": "Bilgilerinizi girin"
-            },
             "labels": {
                 "address": "Adres",
-                "address_optional": "Adres (isteğe bağlı)",
                 "birth_date": "Doğum tarihi",
                 "birth_date_optional": "Doğum tarihi (isteğe bağlı)",
                 "city": "Konum",
                 "first_name": "İlk isim",
-                "house_nr": "Ev numarası",
-                "house_nr_addition": "Ev numarası ekleme",
+                "house_number": "Ev numarası",
+                "house_number_addition": "Ev numarası ekleme",
                 "last_name": "Soyadı",
                 "phone": "Telefon numarası",
                 "phone_optional": "Telefon numarası (isteğe bağlı)",
@@ -3289,31 +3247,87 @@
                 "notes_optional": "Not (isteğe bağlı)"
             },
             "max_characters": "Maks. 400 karakter",
-            "placeholders": {
-                "address": "Adres",
-                "birth_date": "Doğum tarihi",
-                "city": "Konum",
-                "first_name": "İlk isim",
-                "last_name": "Soyadı",
-                "notes": "Yorum",
-                "phone": "Telefon numarası",
-                "postal_code": "Posta kodu",
-                "street": "Sokak"
+            "header": {
+                "subtitle": "{{provider_name}} rezervasyon için bu bilgilere ihtiyaç duyuyor.",
+                "title": "Bilgileri girin"
             }
         },
         "header": {
             "title": "Rezervasyon yaptırın"
         },
-        "multiple_vouchers_warning": "Bazı kuponlarınızda yeterli bakiye bulunmamaktadır. Bu kuponlardan birini kullanarak, eksik tutarı rezervasyon sonunda ödemeniz gerekecektir.",
-        "single_voucher_warning": "Kredinizde yetersiz bakiye varsa, eksik tutarı rezervasyon sonunda mevcut ödeme yöntemlerinden biri ile ödemeniz gerekir.",
         "skip": "Atla",
         "success": {
             "close": "Kapat",
-            "description": "Rezervasyonunuz yapılmıştır.",
-            "title": "İşe yaradı!"
+            "title": "İşe yaradı!",
+            "description": "Rezervasyon yapıldı."
         },
-        "voucher_image_alt": "Kredi",
-        "description_informal": "Sen kendi <strong>{{fund}}</strong> Bu rezervasyon için kredi.<br/>Rezervasyon mu yapıyorsunuz? O zaman kişisel verilerinizi sağlayıcı ile paylaşmamızı kabul etmiş olursunuz."
+        "description_informal": "Bu rezervasyon için <strong>{{fund}}</strong> bakiyeni kullanacaksın.<br/>Rezervasyon yaptığında bilgilerini hizmet sağlayıcıyla paylaşmamızı kabul edersin.",
+        "change_pass": "Başka bir kart seçin",
+        "choose_linked_voucher": "Bu karta bağlı bir bakiye seçin",
+        "choose_pass": "Bir kart seçin",
+        "choose_pass_description": "Önce bir kart, ardından bu karta bağlı bir bakiye seçin.",
+        "choose_pass_or_voucher": "Önce bir kart, ardından bu karta bağlı bir bakiye seçin. İsterseniz doğrudan kendi bakiyenizi de seçebilirsiniz.",
+        "choose_voucher_description": "Bu rezervasyon için bir bakiye seçin.",
+        "choose_voucher_or_pass": "Kendi bakiyenizi seçin veya bir kart kullanarak ilgili bakiyeleri görüntüleyin.",
+        "clear_address": "Alanları temizle",
+        "confirm_and_pay": "Onayla ve ödeme yap",
+        "holder_address": "Kart sahibinin adresi",
+        "holder_description": "{{provider_name}} bu rezervasyon için kart sahibinin bilgilerine ihtiyaç duyuyor.",
+        "holder_details": "Kart sahibinin bilgilerini girin",
+        "my_address": "Adres bilgilerim",
+        "no_holder_address": "Bu kart için bilinen bir adres yok. Bu adımı atlayın.",
+        "not_shared": "Paylaşılmadı",
+        "optional_address_title": "{{title}} (isteğe bağlı)",
+        "postal_address": "Posta adresi",
+        "pricing": {
+            "at_checkout": "Ödeme sırasında belirlenir",
+            "balance": "Kullanılabilir bakiye",
+            "checkout_explanation": "Hizmet sağlayıcı, ödeme sırasında son fiyatı onaylar.",
+            "covered": "Bu bakiyeden",
+            "covered_explanation": "Bu bakiyeyle tutarın tamamını ödersiniz.",
+            "covered_explanation_informal": "Tutarın tamamını bu bakiyeyle ödersin.",
+            "discount": "İndirim",
+            "discount_explanation": "Hizmet sağlayıcı ödeme sırasında {{discount}} indirim uygular ve son fiyatı onaylar.",
+            "free_explanation": "Bu rezervasyon ücretsizdir.",
+            "method": "Ödeme şekli",
+            "online_explanation": "Tutarın tamamını ({{amount}}) çevrimiçi ödersiniz.",
+            "online_explanation_informal": "Tutarın tamamını ({{amount}}) çevrimiçi ödersin.",
+            "pay_online": "Çevrimiçi ödenecek tutar",
+            "pay_provider": "Hizmet sağlayıcıya ödenecek tutar",
+            "price": "Bu bakiyeyle ödenecek fiyat",
+            "provider": "Doğrudan sağlayıcıya",
+            "provider_explanation": "Rezervasyonunuzu kullandığınızda {{amount}} tutarını doğrudan hizmet sağlayıcıya ödersiniz.",
+            "provider_explanation_informal": "Rezervasyonunu kullandığında {{amount}} tutarını doğrudan hizmet sağlayıcıya ödersin.",
+            "split_explanation": "Bu bakiyeden {{covered}} düşülür. Kalan {{amount}} tutarını çevrimiçi ödersiniz.",
+            "split_explanation_informal": "Bu bakiyeden {{covered}} düşülür. Kalan {{amount}} tutarını çevrimiçi ödersin.",
+            "voucher": "Bu bakiye ile"
+        },
+        "privacy_notice": "Rezervasyon yaptığınızda, verilerinizi hizmet sağlayıcıyla paylaşmamızı kabul etmiş olursunuz.",
+        "privacy_notice_informal": "Rezervasyon yaptığında bilgilerini hizmet sağlayıcıyla paylaşmamızı kabul edersin.",
+        "profile_incomplete": "Kart sahibine ait bazı bilgiler eksik veya hatalı. Bu kartı düzenleyen kuruluş olan {{sponsor}} ile iletişime geçiniz.",
+        "registered_address": "İkamet adresi",
+        "remaining_uses": "Kalan kullanım hakkı: {{count}}",
+        "reservation_blocked": "Bu kartla rezervasyon yapılamaz",
+        "save_address": "Bu adresi profilime kaydet",
+        "selected_pass": "Seçilen kart",
+        "selection_description": "Bakiye ve fiyatı kontrol edin.",
+        "shared_confirmation": "Kart sahibinin rezervasyonunu onaylayın",
+        "shared_notice": "Sağlayıcı, kart sahibi adına girdiğiniz bilgileri alır.",
+        "shared_notice_informal": "Kart sahibi adına girdiğin bilgiler hizmet sağlayıcıya iletilir.",
+        "shared_with_me": "Benimle paylaşılan",
+        "skip_birth_date": "Doğum tarihini paylaşma",
+        "summary": {
+            "offer": "Teklif",
+            "payment": "Ödeme",
+            "provider": "Hizmet sağlayıcı: {{provider}}",
+            "shared_details": "Hizmet sağlayıcının aldığı veriler",
+            "via": "Kart: {{pass}}"
+        },
+        "update_address": "Bu adresi profilimde de güncelle",
+        "use_pass": "Kart kullan",
+        "use_voucher": "Bakiyemi kullan",
+        "your_selection": "Seçilen bakiye",
+        "email_setup_description": "Mesajları almak için bir e-posta adresi ekleyin."
     },
     "modal": {
         "buttons": {
@@ -3908,14 +3922,40 @@
     },
     "product_payment": {
         "cancellation": "Hizmet sağlayıcısına ödeme yaptınız mı? Öyleyse, geri ödeme için hizmet sağlayıcısıyla iletişime geçin. İptal durumunda bu tutar size otomatik olarak iade edilmez.",
-        "choose_voucher": "Kuponu seçin",
-        "confirm_amount": "Hizmet sağlayıcıya doğrudan <strong>{{amount}}</strong> ödersiniz.",
-        "description": "Kuponunuzla bu teklif için rezervasyon yapabilirsiniz. Ödemeyi doğrudan hizmet sağlayıcıya yaparsınız.",
+        "choose_voucher": "Kullanacağınız bakiyeyi seçin",
         "external": "Doğrudan hizmet sağlayıcıya ödeme",
         "external_amount": "Doğrudan ödeme tutarı",
         "external_due": "Hizmet sağlayıcıya ödenecek tutar",
         "external_received": "Hizmet sağlayıcıya ödenen tutar",
         "source": "Ödeme şekli",
-        "voucher": "Kupon bakiyesi"
+        "voucher": "Kupon bakiyesi",
+        "checkout_external": "Hizmet sağlayıcı ödeme sırasında son fiyatı belirler. Ödemeyi doğrudan hizmet sağlayıcıya yaparsınız.",
+        "checkout_voucher": "Hizmet sağlayıcı ödeme sırasında son fiyatı belirler. Ödemeyi bakiyenizden yaparsınız. Bakiyeniz yetmezse farkı ödemeniz gerekebilir.",
+        "price_at_checkout": "Fiyat, ödeme sırasında belirlenir"
+    },
+    "voucher_passes": {
+        "active": "Aktif",
+        "birth_date": "Doğum tarihi",
+        "deactivated": "Devre dışı bırakıldı",
+        "details": {
+            "confirm_deactivation": "Bu Gelrepas kartını devre dışı bırakmak ister misiniz?",
+            "confirm_reactivation": "Bu Gelrepas’ı yeniden etkinleştirmek ister misiniz?",
+            "deactivate": "Gelrepas kartını devre dışı bırak",
+            "deactivation_description": "Bu durumda fiziksel kart ve dijital QR kodu artık çalışmaz. Bu durum, kartı paylaştığınız kişiler için de geçerlidir. Kartı bulursanız, buradan yeniden etkinleştirebilirsiniz.",
+            "description": "Bu karttaki bakiyeleri ve işlemleri görüntüleyin.",
+            "found_pass": "Gelrepas bulundu",
+            "lost_pass": "Gelrepas'ı kaybettiniz mi?",
+            "name": "Ad",
+            "qr_label": "{{code}} numaralı kartın QR kodu",
+            "reactivate": "Gelrepas kartını etkinleştir",
+            "reactivation_description": "Fiziksel kart ve dijital QR kodu yeniden çalışır hale gelir. Kartı paylaştığınız kişiler de kartı yeniden kullanabilir.",
+            "title": "Kartım"
+        },
+        "empty_active": "Etkin kart yok",
+        "empty_deactivated": "Devre dışı bırakılmış kart yok",
+        "municipality": "Belediye Kodu",
+        "number": "Kart numarası",
+        "pass": "Kart #{{id}}",
+        "title": "Kartlarım"
     }
 }
