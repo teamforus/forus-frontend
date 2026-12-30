@@ -18,6 +18,12 @@ export type AppConfigProp = {
         voucher: Array<string>;
         employee: Array<string>;
         fund: Array<string>;
+        organization: Array<string>;
+        bi_connection: Array<string>;
+        implementation: Array<string>;
+        mollie_connection: Array<string>;
+        identity_provider_connection: Array<string>;
+        voucher_transaction_bulk: Array<string>;
     };
     organizations: {
         list: boolean;
