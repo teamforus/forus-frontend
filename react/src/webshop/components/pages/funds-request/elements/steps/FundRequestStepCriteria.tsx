@@ -175,8 +175,8 @@ export default function FundRequestStepCriteria({
                         </Fragment>
                     )}
 
-                    {groups.map((group, index) => (
-                        <Fragment key={index}>
+                    {groups.map((group) => (
+                        <Fragment key={group.id}>
                             <div className="preview-item-info preview-item-info-vertical">
                                 <div className="preview-item-subtitle">{group.title}</div>
                                 {group.description_html && (
@@ -216,9 +216,9 @@ export default function FundRequestStepCriteria({
 
                             {group.criteria
                                 .filter((criterion) => criterion.fill_type === 'manual')
-                                .map((criterion, index) => (
+                                .map((criterion) => (
                                     <FundRequestStepCriterion
-                                        key={index}
+                                        key={criterion.id}
                                         fund={fund}
                                         criterion={criterion}
                                         setCriterion={setCriterion}
@@ -294,9 +294,9 @@ export default function FundRequestStepCriteria({
 
                             {criteria
                                 .filter((criterion) => criterion.fill_type === 'manual')
-                                .map((criterion, index) => (
+                                .map((criterion) => (
                                     <FundRequestStepCriterion
-                                        key={index}
+                                        key={criterion.id}
                                         fund={fund}
                                         criterion={criterion}
                                         setCriterion={setCriterion}

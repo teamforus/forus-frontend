@@ -27,12 +27,6 @@
             @include helpers.ellipsis();
         }
 
-        .criterion-subtitle {
-            font: 600 14px/24px var(--base-font);
-            margin: 0 0 10px;
-            @include helpers.ellipsis();
-        }
-
         .criterion-head {
             display: flex;
             padding: 10px 10px 10px 20px;
@@ -50,28 +44,6 @@
 
         .criterion-body {
             padding: 20px 25px;
-        }
-
-        .criterion-section {
-            padding: 0;
-            margin: 0 0 15px;
-
-            .checkbox {
-                margin-bottom: -5px;
-
-                .checkbox-label {
-                    margin-bottom: 0;
-                }
-            }
-
-            &:first-child {
-                padding-top: 0;
-            }
-
-            &:last-child {
-                padding-bottom: 0;
-                border-bottom: none;
-            }
         }
 
         .criterion-organizations-list {

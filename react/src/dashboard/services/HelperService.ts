@@ -1,7 +1,18 @@
 import { useState } from 'react';
-import type ApiResponse from '../props/ApiResponses';
+import type { ApiPaginationMetaDataProp } from '../props/ApiResponses';
 
-type RecursiveLeachRequest<T> = (page: number, lastPage: number | null, concurrency: number) => Promise<ApiResponse<T>>;
+type RecursiveLeachResponse<T> = {
+    data: {
+        data: T[];
+        meta: ApiPaginationMetaDataProp;
+    };
+};
+
+type RecursiveLeachRequest<T> = (
+    page: number,
+    lastPage: number | null,
+    concurrency: number,
+) => Promise<RecursiveLeachResponse<T>>;
 
 export class HelperService {
     public recursiveLeach<T>(
@@ -12,7 +23,7 @@ export class HelperService {
         data: Array<T> = [],
     ): Promise<Array<T>> {
         return new Promise((resolve, reject) => {
-            const requests: Array<Promise<ApiResponse<T>>> = [];
+            const requests: Array<Promise<RecursiveLeachResponse<T>>> = [];
             const _maxConcurrency = Math.max(1, concurrency);
             const _concurrency = last_page === null ? 1 : Math.min(_maxConcurrency, Math.max(last_page - page + 1, 1));
 

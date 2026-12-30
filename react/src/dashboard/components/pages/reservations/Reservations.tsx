@@ -30,8 +30,11 @@ import { DashboardRoutes } from '../../../modules/state_router/RouterBuilder';
 import ToggleControl from '../../elements/forms/controls/ToggleControl';
 import BlockLabelTabs from '../../elements/block-label-tabs/BlockLabelTabs';
 import useLatestRequestWithProgress from '../../../hooks/useLatestRequestWithProgress';
+import useEnvData from '../../../hooks/useEnvData';
+import PassCheckoutButton from '../../modals/modal-pass-checkout/PassCheckoutButton';
 
 export default function Reservations() {
+    const envData = useEnvData();
     const identity = useAuthIdentity();
     const activeOrganization = useActiveOrganization();
     const updateActiveOrganization = useUpdateActiveOrganization();
@@ -259,6 +262,11 @@ export default function Reservations() {
         return <LoadingCard />;
     }
 
+    const canCheckoutPass =
+        envData.client_type === 'provider' &&
+        activeOrganization.can_checkout_passes &&
+        hasPermission(activeOrganization, Permission.SCAN_VOUCHERS);
+
     const canCreateSingleReservation =
         activeOrganization.reservations_enabled && activeOrganization.allow_provider_reservations_single;
 
@@ -320,6 +328,13 @@ export default function Reservations() {
                             </Fragment>
                         ) : (
                             <Fragment>
+                                {canCheckoutPass && (
+                                    <PassCheckoutButton
+                                        organization={activeOrganization}
+                                        onRedeemed={fetchAllReservations}
+                                    />
+                                )}
+
                                 {canCreateSingleReservation && (
                                     <div onClick={makeReservation} className="button button-primary button-sm">
                                         <em className="mdi mdi-plus-circle icon-start" />

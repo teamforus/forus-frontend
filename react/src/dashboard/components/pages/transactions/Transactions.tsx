@@ -37,6 +37,7 @@ import classNames from 'classnames';
 import TransactionBulksTableSection from './elements/TransactionBulksTableSection';
 import StateNavLink from '../../../modules/state_router/StateNavLink';
 import useLatestRequestWithProgress from '../../../hooks/useLatestRequestWithProgress';
+import PassCheckoutButton from '../../modals/modal-pass-checkout/PassCheckoutButton';
 
 export default function Transactions() {
     const envData = useEnvData();
@@ -64,6 +65,11 @@ export default function Transactions() {
 
     const isSponsor = useMemo(() => envData.client_type == 'sponsor', [envData.client_type]);
     const isProvider = useMemo(() => envData.client_type == 'provider', [envData.client_type]);
+
+    const canCheckoutPass =
+        isProvider &&
+        activeOrganization.can_checkout_passes &&
+        hasPermission(activeOrganization, [Permission.VIEW_FINANCES, Permission.SCAN_VOUCHERS], true);
 
     const [buildingBulks, setBuildingBulks] = useState(false);
     const [pendingBulkingMeta, setPendingBulkingMeta] = useState<{
@@ -309,6 +315,10 @@ export default function Transactions() {
         transactionService,
     ]);
 
+    const refreshTransactions = useCallback(() => {
+        fetchTransactions(filterValuesActive);
+    }, [fetchTransactions, filterValuesActive]);
+
     const uploadTransactions = useCallback(() => {
         openModal((modal) => (
             <ModalVoucherTransactionsUpload
@@ -493,6 +503,10 @@ export default function Transactions() {
                                 <em className="mdi mdi-close icon-start" />
                                 Wis filters
                             </div>
+                        )}
+
+                        {viewType.key == 'transactions' && canCheckoutPass && (
+                            <PassCheckoutButton organization={activeOrganization} onCreated={refreshTransactions} />
                         )}
 
                         {viewType.key == 'transactions' && isProvider && (
