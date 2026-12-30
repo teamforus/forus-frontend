@@ -58,6 +58,10 @@ export default function useSelectControlKeyEventFDHandlers(
 
     const onKeyDown = useCallback(
         (e: React.KeyboardEvent) => {
+            if (e.key === ' ' && e.target instanceof HTMLInputElement) {
+                return;
+            }
+
             const focusable = getFocusable();
             const index = [...focusable].indexOf(document.activeElement as Element & HTMLInputElement);
             const hasSelection = index !== -1;
