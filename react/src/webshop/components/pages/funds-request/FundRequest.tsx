@@ -5,7 +5,6 @@ import { ResponseError } from '../../../../dashboard/props/ApiResponses';
 import usePushSuccess from '../../../../dashboard/hooks/usePushSuccess';
 import { useNavigateState, useStateParams } from '../../../modules/state_router/Router';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
-import { currencyFormat } from '../../../../dashboard/helpers/string';
 import { useDigiDService } from '../../../services/DigiDService';
 import Voucher from '../../../../dashboard/props/models/Voucher';
 import { useHelperService } from '../../../../dashboard/services/HelperService';
@@ -155,11 +154,14 @@ export default function FundRequest() {
         return recordTypes?.reduce((acc, type) => ({ ...acc, [type.key]: type }), {});
     }, [recordTypes]);
 
-    const recordValuesByType = useMemo<{ [key: string]: string }>(() => {
-        return pendingCriteria.reduce((list, item) => {
-            return { ...list, [item.record_type_key]: item.input_value };
-        }, {});
-    }, [pendingCriteria]);
+    const hasDateDependency = useCallback(
+        (criterion: FundCriterion) => {
+            return criterion.rules?.some(
+                (rule) => rule.compare_as_completed_years || recordTypesByKey?.[rule.record_type_key]?.type === 'date',
+            );
+        },
+        [recordTypesByKey],
+    );
 
     const hasPersonBsnApi = useMemo(
         () =>
@@ -171,7 +173,15 @@ export default function FundRequest() {
         [authIdentity, bsnIsKnown, fund],
     );
 
-    const shouldRequestRecord = useShouldRequestRecord(recordTypesByKey, recordValuesByType);
+    const confirmCriteriaOnly =
+        fund?.auto_validation &&
+        !fund.criteria.some((criterion) => criterion.record_type.type === 'date' || hasDateDependency(criterion));
+
+    const shouldRequestRecord = useShouldRequestRecord(
+        recordTypesByKey,
+        pendingCriteria,
+        fund?.effective_reference_date,
+    );
 
     const criteriaSteps = useMemo<Array<FundCriteriaStepLocal>>(() => {
         if (!fund || !pendingCriteria || !recordTypesByKey) {
@@ -282,13 +292,13 @@ export default function FundRequest() {
                             '<=': () => value,
                         }[operator] || null;
 
-                    return fund?.auto_validation
+                    return confirmCriteriaOnly
                         ? { files: [], value: makeValue ? makeValue() : null, fund_criterion_id: id }
                         : { files: files_uid, value: input_value, fund_criterion_id: id };
                 }),
             };
         },
-        [contactInformation, fund?.auto_validation, address],
+        [contactInformation, confirmCriteriaOnly, address],
     );
 
     const applyFund = useFundApply({
@@ -354,37 +364,6 @@ export default function FundRequest() {
         navigateState,
     ]);
 
-    const criterionTitle = useCallback(
-        (criterion: FundCriterion) => {
-            const record_type = criterion.record_type;
-
-            if (['>', '<', '>=', '<=', '=', '*'].includes(criterion?.operator)) {
-                const key =
-                    {
-                        '>': 'more',
-                        '>=': 'more_or_equal',
-                        '<': 'less',
-                        '<=': 'less_or_equal',
-                        '=': 'same',
-                        '*': 'any',
-                    }[criterion.operator] || '';
-
-                const isCurrency = record_type?.control_type === 'currency';
-
-                const value =
-                    record_type.type == 'select'
-                        ? record_type.options.find((option) => option.value == criterion.value)?.name || ''
-                        : criterion.value;
-
-                return translate(`fund_request.sign_up.pane.criterion_${key}`, {
-                    name: criterion?.record_type?.name,
-                    value: isCurrency ? currencyFormat(parseFloat(value)) : value,
-                });
-            }
-        },
-        [translate],
-    );
-
     // Start digid sign-in
     const startBsnVerification = useCallback(async () => {
         if ((await fetchAuthIdentity())?.identity) {
@@ -403,7 +382,7 @@ export default function FundRequest() {
 
             return {
                 ...item,
-                title_default: criterionTitle(item),
+                title_default: fundService.getCriterionTitle(item, translate),
                 record_type_options: item.record_type?.options.reduce(
                     (list, option) => ({ ...list, [option.value]: option }),
                     {},
@@ -417,7 +396,7 @@ export default function FundRequest() {
                 control_type,
             };
         },
-        [criterionTitle, fundService, translate],
+        [fundService, translate],
     );
 
     const buildSteps = useCallback(() => {
@@ -425,12 +404,12 @@ export default function FundRequest() {
             return null;
         }
 
-        const hideOverview = fund.auto_validation && !shouldAddContactInfo;
+        const hideOverview = confirmCriteriaOnly && !shouldAddContactInfo;
         const criteriaStepsList = criteriaSteps.map((step) => step.uid);
 
         const criteriaStepsKeys = [
-            fund.auto_validation ? 'confirm_criteria' : null,
-            ...(fund.auto_validation ? [] : criteriaStepsList),
+            confirmCriteriaOnly ? 'confirm_criteria' : null,
+            ...(confirmCriteriaOnly ? [] : criteriaStepsList),
             shouldAddContactInfo ? 'contact_information' : null,
             fund.fund_request_physical_card_enable && fund.fund_request_physical_card_type_id
                 ? 'physical_card_request_address'
@@ -440,14 +419,14 @@ export default function FundRequest() {
 
         const steps = [
             emailSetupShow ? 'email_setup' : null,
-            !fund.auto_validation ? 'criteria' : null,
+            !confirmCriteriaOnly ? 'criteria' : null,
             ...criteriaStepsKeys.filter((step) => step),
             'done',
         ].filter((step) => step);
 
         setSteps(steps);
         setCriteriaStepKeys(criteriaStepsKeys);
-    }, [emailSetupShow, fund, criteriaSteps, shouldAddContactInfo]);
+    }, [emailSetupShow, fund, criteriaSteps, shouldAddContactInfo, confirmCriteriaOnly]);
 
     const getFirstActiveFundVoucher = useCallback((fund: Fund, vouchers: Array<Voucher>) => {
         return vouchers.find((voucher) => !voucher.expired && voucher.fund.id === fund.id);
@@ -549,12 +528,12 @@ export default function FundRequest() {
             setPendingCriteria((criteria) => {
                 return [
                     ...criteria.map((criterion) => {
-                        if (criterion.fill_type === 'prefill') {
+                        if (criterion.requested && criterion.fill_type === 'prefill') {
                             const prefillItem = res.data.person.filter(
                                 (item) => item.record_type_key === criterion.record_type_key,
                             )[0];
 
-                            criterion.input_value = prefillItem ? prefillItem.value : criterion.input_value;
+                            return prefillItem ? { ...criterion, input_value: prefillItem.value } : criterion;
                         }
 
                         return criterion;
@@ -601,7 +580,7 @@ export default function FundRequest() {
     }, [helperService, step]);
 
     useEffect(() => {
-        if (!fund || !vouchers || !fundRequests) {
+        if (!fund || !vouchers || !fundRequests || !recordTypesByKey) {
             return;
         }
 
@@ -610,7 +589,7 @@ export default function FundRequest() {
         const pendingRequests = fundRequests.filter((request) => request.state === 'pending');
         const invalidCriteria = fund.criteria.filter((criterion) => !criterion.is_valid);
         const pendingCriteria = fund.criteria
-            .filter((criterion) => !criterion.is_valid || !criterion.has_record)
+            .filter((criterion) => !criterion.is_valid || !criterion.has_record || hasDateDependency(criterion))
             .map((criterion) => ({ ...criterion, requested: true }));
 
         // Voucher already received, go to the voucher
@@ -649,18 +628,21 @@ export default function FundRequest() {
 
         setAutoSubmit(
             digidAvailable &&
-                fund.auto_validation &&
+                confirmCriteriaOnly &&
                 invalidCriteria?.length > 0 &&
                 ['IIT', 'bus_2020', 'meedoen'].includes(fund.key),
         );
     }, [
         bsnIsKnown,
         transformInvalidCriteria,
+        confirmCriteriaOnly,
         digidAvailable,
         from,
         fund,
         fundRequestIsAvailable,
         fundRequests,
+        hasDateDependency,
+        recordTypesByKey,
         getFirstActiveFundVoucher,
         goToActivationComponent,
         navigateState,
@@ -669,53 +651,38 @@ export default function FundRequest() {
     ]);
 
     useEffect(() => {
-        const removedData = {};
-        const addedData = [];
-
-        const criteria = pendingCriteria
-            .map((item) => {
-                const defaultValue = fundService.getCriterionControlDefaultValue(item.record_type, item.operator);
-
-                if (shouldRequestRecord(item) && !item.requested && personPrefills && item.fill_type === 'prefill') {
-                    addedData.push(item.record_type_key);
-                    const prefillItem = personPrefills.person.filter(
-                        (prefill) => prefill.record_type_key === item.record_type_key,
-                    )[0];
-
-                    item.input_value = prefillItem ? prefillItem.value : item.input_value;
-                }
-
-                if (!shouldRequestRecord(item) && item.input_value != defaultValue) {
-                    removedData[item.record_type_key] = {
-                        input_value: item.input_value,
-                        files: item.files,
-                        files_uid: item.files_uid,
-                        errors: item.errors,
-                        is_checked: item.is_checked,
-                    };
-
-                    item.input_value = defaultValue;
-                    item.files = [];
-                    item.files_uid = [];
-                    delete item.errors;
-                    delete item.is_checked;
-                }
-
-                item.requested = shouldRequestRecord(item);
-
-                return { ...item };
-            })
-            .map((item) => {
-                if (shouldRequestRecord(item) && Object.keys(removedData).includes(item.record_type_key)) {
-                    return { ...item, ...removedData[item.record_type_key] };
-                }
-
-                return { ...item };
-            });
-
-        if (Object.keys(removedData).length > 0 || addedData.length > 0) {
-            setPendingCriteria([...criteria]);
+        if (!pendingCriteria.some((item) => item.requested !== shouldRequestRecord(item))) {
+            return;
         }
+
+        setPendingCriteria(
+            pendingCriteria.map((item) => {
+                const requested = shouldRequestRecord(item);
+
+                if (requested === item.requested) {
+                    return item;
+                }
+
+                if (requested) {
+                    const prefill =
+                        item.fill_type === 'prefill'
+                            ? personPrefills?.person.find((record) => record.record_type_key === item.record_type_key)
+                            : null;
+
+                    return { ...item, requested, input_value: prefill?.value ?? item.input_value };
+                }
+
+                return {
+                    ...item,
+                    requested,
+                    input_value: fundService.getCriterionControlDefaultValue(item.record_type, item.operator),
+                    files: [],
+                    files_uid: [],
+                    errors: undefined,
+                    is_checked: undefined,
+                };
+            }),
+        );
     }, [fundService, pendingCriteria, personPrefills, shouldRequestRecord]);
 
     useEffect(() => {
@@ -790,15 +757,11 @@ export default function FundRequest() {
                                         formDataBuild={formDataBuild}
                                         prefills={personPrefills}
                                         setCriterion={(id, update) => {
-                                            setPendingCriteria((criteria) => {
-                                                const criterion = criteria.find((item) => item.id == id);
-
-                                                if (criterion) {
-                                                    Object.assign(criterion, update);
-                                                }
-
-                                                return [...criteria];
-                                            });
+                                            setPendingCriteria((criteria) =>
+                                                criteria.map((item) =>
+                                                    item.id === id ? { ...item, ...update } : item,
+                                                ),
+                                            );
                                         }}
                                         recordTypesByKey={recordTypesByKey}
                                         progress={

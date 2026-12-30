@@ -1,18 +1,25 @@
-import { useCallback } from 'react';
+import { useCallback, useMemo } from 'react';
+import { findLast, groupBy } from 'lodash';
 import FundCriterionRule from '../../../../../dashboard/props/models/FundCriterionRule';
-import { dateParse } from '../../../../../dashboard/helpers/dates';
-import { isBefore, isEqual, parseISO } from 'date-fns';
+import { parseRecordDate } from '../../../../../dashboard/helpers/dates';
+import { differenceInYears, isAfter, isBefore, isEqual } from 'date-fns';
 import RecordType from '../../../../../dashboard/props/models/RecordType';
 import { LocalCriterion } from '../FundRequest';
 
 export default function useShouldRequestRecord(
     recordTypesByKey: { [key: string]: RecordType },
-    recordValuesByType: { [key: string]: string },
+    criteria: LocalCriterion[],
+    referenceDate: string,
 ) {
     const shouldRequestByRule = useCallback(
-        (rule: FundCriterionRule) => {
+        (rule: FundCriterionRule, source?: LocalCriterion) => {
             const recordType = recordTypesByKey?.[rule?.record_type_key];
-            const value = recordValuesByType?.[recordType?.key] || '';
+            const value = source?.input_value ?? '';
+            const compareAsCompletedYears = rule.compare_as_completed_years;
+
+            if (compareAsCompletedYears && (recordType?.type !== 'date' || !/^\d+$/.test(rule.value))) {
+                return false;
+            }
 
             if (!recordType) {
                 return true;
@@ -34,9 +41,13 @@ export default function useShouldRequestRecord(
                 }
             }
 
-            if (recordType.type == 'date') {
-                const dateValue = dateParse(value, 'dd-MM-yyyy');
-                const dateRuleValue = parseISO(rule.value);
+            if (recordType.type == 'date' && !compareAsCompletedYears) {
+                const dateValue = parseRecordDate(value);
+                const dateRuleValue = parseRecordDate(rule.value);
+
+                if (!dateValue || !dateRuleValue) {
+                    return false;
+                }
 
                 switch (rule.operator) {
                     case '<':
@@ -56,8 +67,20 @@ export default function useShouldRequestRecord(
                 }
             }
 
-            if (recordType.type == 'number' || recordType.type == 'select_number') {
-                const numberValue = Number(value);
+            if (compareAsCompletedYears || recordType.type == 'number' || recordType.type == 'select_number') {
+                let numberValue = Number(value);
+
+                if (compareAsCompletedYears) {
+                    const recordDate = parseRecordDate(value);
+                    const asOf = parseRecordDate(referenceDate);
+
+                    if (!recordDate || !asOf || isAfter(recordDate, asOf)) {
+                        return false;
+                    }
+
+                    numberValue = differenceInYears(asOf, recordDate);
+                }
+
                 const numberRuleValue = Number(rule.value);
 
                 const validOption =
@@ -83,13 +106,37 @@ export default function useShouldRequestRecord(
                 }
             }
         },
-        [recordValuesByType, recordTypesByKey],
+        [recordTypesByKey, referenceDate],
     );
 
-    return useCallback(
-        (criterion: LocalCriterion) => {
-            return criterion.rules.filter((rule) => shouldRequestByRule(rule)).length === criterion.rules.length;
-        },
-        [shouldRequestByRule],
-    );
+    return useMemo(() => {
+        const byKey = groupBy(criteria, 'record_type_key');
+        const requested = new Map<LocalCriterion, boolean>();
+
+        function shouldRequestRecord(criterion: LocalCriterion): boolean {
+            if (requested.has(criterion)) {
+                return requested.get(criterion);
+            }
+
+            // Stop circular dependencies while checking the source questions.
+            requested.set(criterion, false);
+
+            const visible = criterion.rules.every((rule) => {
+                const questions = byKey[rule.record_type_key];
+                const source = findLast(questions, shouldRequestRecord);
+
+                if (questions && !source) {
+                    return false;
+                }
+
+                return shouldRequestByRule(rule, source);
+            });
+
+            requested.set(criterion, visible);
+
+            return visible;
+        }
+
+        return shouldRequestRecord;
+    }, [criteria, shouldRequestByRule]);
 }

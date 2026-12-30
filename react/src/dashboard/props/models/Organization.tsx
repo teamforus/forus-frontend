@@ -145,6 +145,7 @@ export default interface Organization {
     permissions?: Array<Permission>;
     offices_count: number;
     offices: Array<Office>;
+    can_checkout_passes?: boolean;
     can_view_provider_extra_payments?: boolean;
     allow_extra_payments_by_sponsor?: boolean;
     allow_provider_extra_payments?: boolean;
