@@ -65,7 +65,18 @@ export default function LayoutAsideGroupOrganization({
                     name: 'Activiteitenlogboek',
                     state: DashboardRoutes.ORGANIZATION_LOGS,
                     stateParams: { organizationId: organization?.id },
-                    show: envData.client_type == 'sponsor',
+                    show:
+                        envData.client_type == 'sponsor' ||
+                        (envData.client_type == 'provider' &&
+                            hasPermission(
+                                organization,
+                                [
+                                    Permission.MANAGE_EMPLOYEES,
+                                    Permission.MANAGE_ORGANIZATION,
+                                    Permission.MANAGE_PAYMENT_METHODS,
+                                ],
+                                false,
+                            )),
                     dusk: 'eventLogsPage',
                 },
                 {

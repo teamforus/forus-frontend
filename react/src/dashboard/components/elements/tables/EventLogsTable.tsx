@@ -8,6 +8,7 @@ import { useEventLogService } from '../../../services/EventLogService';
 import EventLog from '../../../props/models/EventLog';
 import { hasPermission } from '../../../helpers/utils';
 import useAppConfigs from '../../../hooks/useAppConfigs';
+import useAuthIdentity from '../../../hooks/useAuthIdentity';
 import Organization from '../../../props/models/Organization';
 import ClickOutside from '../../../modules/click-outside/ClickOutside';
 import { strLimit } from '../../../helpers/string';
@@ -25,6 +26,7 @@ import useLatestRequestWithProgress from '../../../hooks/useLatestRequestWithPro
 export default function EventLogsTable({
     organization,
     loggable,
+    filterLoggable = null,
     loggableId = null,
     perPageKey = 'event_logs',
     title,
@@ -35,6 +37,7 @@ export default function EventLogsTable({
 }: {
     organization: Organization;
     loggable: Array<string>;
+    filterLoggable?: Array<string>;
     loggableId?: number;
     perPageKey?: string;
     title?: string;
@@ -46,6 +49,7 @@ export default function EventLogsTable({
     const translate = useTranslate();
 
     const appConfigs = useAppConfigs();
+    const authIdentity = useAuthIdentity();
     const runLatestRequest = useLatestRequestWithProgress();
 
     const eventLogService = useEventLogService();
@@ -58,12 +62,24 @@ export default function EventLogsTable({
 
     const loggables = useMemo(() => {
         return [
+            { key: 'organization', title: 'Organisatie' },
             { key: 'fund', title: 'Fonds' },
             { key: 'employees', title: 'Medewerker' },
             { key: 'bank_connection', title: 'Bank integratie' },
+            { key: 'bi_connection', title: 'BI-koppeling' },
+            { key: 'mollie_connection', title: 'Mollie-koppeling' },
+            { key: 'identity_provider_connection', title: 'SSO-koppeling', ownerOnly: true },
+            { key: 'implementation', title: 'Implementatie' },
+            { key: 'voucher_transaction_bulk', title: 'Bulkbetalingen' },
             { key: 'voucher', title: 'Tegoeden' },
-        ].filter((item) => hasPermission(organization, permissionsMap[item.key]));
-    }, [organization, permissionsMap]);
+        ]
+            .filter((item) => !filterLoggable || filterLoggable.includes(item.key))
+            .filter((item) =>
+                item.ownerOnly
+                    ? permissionsMap[item.key] && organization.identity_address === authIdentity?.address
+                    : hasPermission(organization, permissionsMap[item.key] || []),
+            );
+    }, [authIdentity?.address, filterLoggable, organization, permissionsMap]);
 
     const [filterValues, filterValuesActive, filterUpdate, filter] = useFilterNext<{
         q: string;
