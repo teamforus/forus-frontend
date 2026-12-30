@@ -5,6 +5,9 @@ export default {
     empty: 'Geen passen gevonden',
     fields: {
         id: 'ID',
+        source: 'Bron',
+        owner: 'Eigenaar',
+        recipient: 'Ontvanger',
         external_id: 'Pas-UID',
         owner_bsn: 'BSN eigenaar',
         target_bsn: 'BSN ontvanger',
@@ -18,6 +21,9 @@ export default {
     },
     tooltips: {
         id: 'Het ID van de opgeslagen pas.',
+        source: 'Hoe de pas is aangemaakt.',
+        owner: 'De naam en het BSN van de persoon van wie de tegoeden aan de pas zijn gekoppeld.',
+        recipient: 'De naam en het BSN van de ontvanger van de pas. Dit kan de eigenaar zijn.',
         external_id: 'De optionele UID waarmee een pas wordt herkend bij het uploaden van een volgend CSV-bestand.',
         owner_bsn: 'Het BSN van de persoon van wie de tegoeden via de pas worden gebruikt.',
         target_bsn: 'Het BSN van de ontvanger. Dit kan de eigenaar zijn.',
@@ -28,6 +34,11 @@ export default {
         state: 'Of de pas actief of gedeactiveerd is.',
         print_requested: 'Of deze pas is gemarkeerd om later af te drukken.',
         updated_at: 'Wanneer de pas voor het laatst is gewijzigd.',
+    },
+    sources: {
+        application: 'Aanvraag',
+        application_id: 'Aanvraag #{{id}}',
+        import: 'Import',
     },
     active: 'Actief',
     deactivated: 'Gedeactiveerd',

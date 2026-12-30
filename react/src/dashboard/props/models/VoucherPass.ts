@@ -14,8 +14,13 @@ export interface VoucherPassInput {
 export default interface VoucherPass extends Omit<VoucherPassInput, 'type_name'> {
     id: number;
     organization_id: number;
+    source: 'application' | 'import';
+    fund_request_id: number | null;
+    owner_name: string | null;
+    target_name: string | null;
     owner_identity_id: number;
     target_identity_id: number;
+    can_change_recipient: boolean;
     code: string;
     employee_id: number | null;
     employee_email: string | null;

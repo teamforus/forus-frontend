@@ -576,7 +576,18 @@
                     "apply": "Fragen Sie"
                 },
                 "header_title": "Übersicht",
-                "text": "Wir benötigen einige weitere Daten. Bitte gehen Sie die folgenden Schritte durch:"
+                "text": "Wir benötigen einige weitere Daten. Bitte gehen Sie die folgenden Schritte durch:",
+                "completed_years_since": "Die Anzahl der vollen Jahre seit dem Datum im Feld „{{ name }}“",
+                "criterion_date_above_to_max": "Das Datum für „{{ name }}“ muss nach dem {{ min }} und spätestens am {{ max }} liegen.",
+                "criterion_date_any": "Für „{{ name }}“ ist jedes Datum zulässig.",
+                "criterion_date_less": "Das Datum für „{{ name }}“ muss vor dem {{ value }} liegen.",
+                "criterion_date_less_or_equal": "Das Datum für „{{ name }}“ darf nicht nach dem {{ value }} liegen.",
+                "criterion_date_min_to_below": "Das Datum für „{{ name }}“ muss am oder nach dem {{ min }} und vor dem {{ max }} liegen.",
+                "criterion_date_more": "Das Datum für „{{ name }}“ muss nach dem {{ value }} liegen.",
+                "criterion_date_more_or_equal": "Das Datum für „{{ name }}“ darf nicht vor dem {{ value }} liegen.",
+                "criterion_date_range": "Das Datum für „{{ name }}“ muss im Zeitraum vom {{ min }} bis einschließlich {{ max }} liegen.",
+                "criterion_date_same": "Geben Sie für „{{ name }}“ das Datum {{ value }} ein.",
+                "criterion_range": "{{ name }} muss mindestens {{ min }} und höchstens {{ max }} betragen."
             },
             "record_checkbox": {
                 "children_nth": "{{value}} Ich erkläre, dass ich Kinder habe",

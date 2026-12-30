@@ -6,6 +6,7 @@ import { useFundRequestValidatorService } from '../../../services/FundRequestVal
 import Organization from '../../../props/models/Organization';
 import FundRequestRecord from '../../../props/models/FundRequestRecord';
 import ModalRecordEditBase from './ModalRecordEditBase';
+import { isBsnKey, normalizeBsn } from '../../../helpers/string';
 
 export default function ModalFundRequestRecordEdit({
     modal,
@@ -48,7 +49,9 @@ export default function ModalFundRequestRecordEdit({
                     organization.id,
                     fundRequestRecord.fund_request_id,
                     fundRequestRecord.id,
-                    values,
+                    isBsnKey(fundRequestRecord.record_type_key)
+                        ? { value: normalizeBsn(String(values.value ?? '')) }
+                        : values,
                 )
             }
         />

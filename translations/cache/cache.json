@@ -1888,8 +1888,48 @@
         "Vergeten welk e-mailadres je hebt gebruikt? >"
     ],
     [
+        "fund_request.sign_up.pane.completed_years_since",
+        "Aantal volledige jaren sinds {{ name }}"
+    ],
+    [
         "fund_request.sign_up.pane.criterion_any",
         "'{{ name }}' kan elke waarde zijn."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_above_to_max",
+        "'{{ name }}' moet na {{ min }} en uiterlijk op {{ max }} vallen."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_any",
+        "Voor '{{ name }}' is elke datum toegestaan."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_less",
+        "'{{ name }}' moet vóór {{ value }} vallen."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_less_or_equal",
+        "'{{ name }}' moet op of vóór {{ value }} vallen."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_min_to_below",
+        "'{{ name }}' moet op of na {{ min }} en vóór {{ max }} vallen."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_more",
+        "'{{ name }}' moet na {{ value }} vallen."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_more_or_equal",
+        "'{{ name }}' moet op of na {{ value }} vallen."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_range",
+        "'{{ name }}' moet op of na {{ min }} en uiterlijk op {{ max }} vallen."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_date_same",
+        "'{{ name }}' moet op {{ value }} vallen."
     ],
     [
         "fund_request.sign_up.pane.criterion_less",
@@ -1906,6 +1946,10 @@
     [
         "fund_request.sign_up.pane.criterion_more_or_equal",
         "'{{ name }}' moet meer of gelijk zijn aan {{ value }}."
+    ],
+    [
+        "fund_request.sign_up.pane.criterion_range",
+        "'{{ name }}' moet minimaal {{ min }} en maximaal {{ max }} zijn."
     ],
     [
         "fund_request.sign_up.pane.criterion_same",

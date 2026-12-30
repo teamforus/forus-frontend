@@ -768,7 +768,18 @@
                     "apply": "Question to"
                 },
                 "header_title": "Overview",
-                "text": "We need some more data. Please go through the following steps:"
+                "text": "We need some more data. Please go through the following steps:",
+                "completed_years_since": "The number of full years since “{{ name }}”",
+                "criterion_date_above_to_max": "“{{ name }}” must be after {{ min }} and on or before {{ max }}.",
+                "criterion_date_any": "Any date is allowed for “{{ name }}”.",
+                "criterion_date_less": "“{{ name }}” must be before {{ value }}.",
+                "criterion_date_less_or_equal": "“{{ name }}” must be on or before {{ value }}.",
+                "criterion_date_min_to_below": "“{{ name }}” must be on or after {{ min }} and before {{ max }}.",
+                "criterion_date_more": "“{{ name }}” must be after {{ value }}.",
+                "criterion_date_more_or_equal": "“{{ name }}” must be on or after {{ value }}.",
+                "criterion_date_range": "“{{ name }}” must be between {{ min }} and {{ max }}, inclusive.",
+                "criterion_date_same": "“{{ name }}” must be exactly {{ value }}.",
+                "criterion_range": "{{ name }} must be at least {{ min }} and at most {{ max }}."
             },
             "record_checkbox": {
                 "children_nth": "I declare that I have {{value}} children",

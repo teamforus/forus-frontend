@@ -35,7 +35,7 @@ export default function UIControlNumber({
     disabled?: boolean;
     ariaLabel?: string;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
-    onChangeValue?: (value: number) => void;
+    onChangeValue?: (value: number | null) => void;
     inputRef?: React.RefObject<HTMLInputElement>;
     tabIndex?: number;
     autoFocus?: boolean;
@@ -84,14 +84,15 @@ export default function UIControlNumber({
                 name={name}
                 onChange={(e: React.ChangeEvent<HTMLInputElement & HTMLTextAreaElement>) => {
                     onChange?.(e);
-                    onChangeValue?.(parseFloat(parseFloat(e?.target?.value).toFixed(precision)));
+                    const number = e.currentTarget.valueAsNumber;
+                    onChangeValue?.(Number.isFinite(number) ? Number(number.toFixed(precision)) : null);
                     customInputValidationMessage?.(e?.target, validationMessages);
                 }}
                 min={min}
                 max={max}
                 placeholder={placeholder}
                 disabled={disabled}
-                value={value || ''}
+                value={Number.isFinite(value) ? value : ''}
                 tabIndex={tabIndex}
                 autoFocus={autoFocus}
                 data-dusk={dataDusk}

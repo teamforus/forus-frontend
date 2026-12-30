@@ -576,7 +576,18 @@
                     "apply": "Demander"
                 },
                 "header_title": "Vue d'ensemble",
-                "text": "Nous avons besoin de plus de données. Veuillez suivre les étapes suivantes :"
+                "text": "Nous avons besoin de plus de données. Veuillez suivre les étapes suivantes :",
+                "completed_years_since": "Le nombre d’années complètes depuis la date indiquée dans « {{ name }} »",
+                "criterion_date_above_to_max": "Pour « {{ name }} », la date doit être postérieure au {{ min }} et ne pas dépasser le {{ max }}.",
+                "criterion_date_any": "Toutes les dates sont acceptées pour « {{ name }} ».",
+                "criterion_date_less": "Pour « {{ name }} », la date doit être antérieure au {{ value }}.",
+                "criterion_date_less_or_equal": "Pour « {{ name }} », indiquez une date au plus tard le {{ value }}.",
+                "criterion_date_min_to_below": "Pour « {{ name }} », indiquez une date à partir du {{ min }} inclus et avant le {{ max }}.",
+                "criterion_date_more": "Pour « {{ name }} », la date doit être postérieure au {{ value }}.",
+                "criterion_date_more_or_equal": "Pour « {{ name }} », indiquez une date à partir du {{ value }} inclus.",
+                "criterion_date_range": "Pour « {{ name }} », indiquez une date comprise entre le {{ min }} et le {{ max }} inclus.",
+                "criterion_date_same": "Dans le champ « {{ name }} », saisissez la date du {{ value }}.",
+                "criterion_range": "{{ name }} doit être compris entre {{ min }} et {{ max }} inclus."
             },
             "record_checkbox": {
                 "children_nth": "{{value}} Je déclare avoir des enfants",

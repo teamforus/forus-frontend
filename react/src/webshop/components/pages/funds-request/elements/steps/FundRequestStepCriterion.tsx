@@ -96,7 +96,9 @@ export default function FundRequestStepCriterion({
                 </Fragment>
             )}
 
-            <div className={classNames('form-group', criterion.control_type == 'ui_control_step' && 'form-group-fit')}>
+            <div
+                className={classNames('form-group', criterion.control_type == 'ui_control_step' && 'form-group-fit')}
+                data-dusk={`fundRequestCriterion${criterion.id}`}>
                 {!(isGroup && criterion.control_type == 'ui_control_checkbox') && (
                     <FormLabel
                         htmlFor={`criterion_${criterion.id}`}
@@ -139,6 +141,7 @@ export default function FundRequestStepCriterion({
                             setCriterion(criterion.id, {
                                 is_checked: checked,
                                 input_value: checked ? criterion.value : null,
+                                ...(!checked ? { files: [], files_uid: [], errors: undefined } : {}),
                             });
                         }}
                     />
@@ -179,7 +182,7 @@ export default function FundRequestStepCriterion({
                         id={`criterion_${criterion.id}`}
                         dataDusk="controlNumber"
                         onChangeValue={(value) => {
-                            setCriterion(criterion.id, { input_value: (value || '').toString() });
+                            setCriterion(criterion.id, { input_value: value?.toString() ?? '' });
                         }}
                     />
                 )}
@@ -206,7 +209,7 @@ export default function FundRequestStepCriterion({
                         id={`criterion_${criterion.id}`}
                         dataDusk="controlCurrency"
                         onChangeValue={(value) => {
-                            setCriterion(criterion.id, { input_value: (value || '').toString() });
+                            setCriterion(criterion.id, { input_value: value?.toString() ?? '' });
                         }}
                     />
                 )}

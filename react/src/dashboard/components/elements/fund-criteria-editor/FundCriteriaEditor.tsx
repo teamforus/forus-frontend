@@ -21,7 +21,6 @@ export default function FundCriteriaEditor({
     fund,
     organization,
     criteria,
-    setCriteria,
     recordTypes,
     onSaveCriteria,
     className,
@@ -29,24 +28,22 @@ export default function FundCriteriaEditor({
     fund: Fund;
     organization: Organization;
     criteria: Array<FundCriterion>;
-    setCriteria: (criteria: Array<FundCriterion>) => void;
     recordTypes: Array<RecordType>;
-    onSaveCriteria?: (criteria: Array<FundCriterion>) => void;
+    onSaveCriteria: (criteria: Array<FundCriterion>) => Promise<void>;
     className?: string;
 }) {
     const translate = useTranslate();
 
-    const [deletedItemsCount, setDeleteItemsCount] = useState<number>(0);
     const elementRef = useRef<HTMLDivElement>(null);
+    const [isSaving, setIsSaving] = useState(false);
     const [criteriaList, setCriteriaList] = useState<Array<CriteriaEditorItem>>(null);
 
     const recordTypesList = useMemo(() => {
         return [{ key: null, name: 'Select' }, ...recordTypes];
     }, [recordTypes]);
 
-    const modified = useMemo(() => {
-        return criteriaList?.filter((item) => item?.isEditing)?.length > 0;
-    }, [criteriaList]);
+    const modified =
+        criteriaList && (criteriaList.length !== criteria.length || criteriaList.some((item) => item.isEditing));
 
     const addCriteria = useCallback(() => {
         setCriteriaList((criteriaList) => [
@@ -68,68 +65,32 @@ export default function FundCriteriaEditor({
     }, []);
 
     const saveCriteria = useCallback(() => {
-        const promises = criteriaList.map((item) => item.saveRef.current());
+        if (isSaving) {
+            return;
+        }
 
-        return new Promise<Array<FundCriterion> | null>((resolve) => {
-            Promise.all(promises).then((result) => {
-                const errors = result.reduce((list, valid, index) => {
-                    return valid ? [...list] : [...list, index];
-                }, []);
+        setIsSaving(true);
 
-                if (errors.length === 0) {
-                    setCriteriaList((list) => [
-                        ...list.map((item) => ({
-                            ...item,
-                            isNew: false,
-                            isEditing: false,
-                        })),
-                    ]);
-
-                    const criteria = result.filter((item): item is FundCriterion => item !== null);
-
-                    setCriteria(criteria);
-                    onSaveCriteria?.(criteria);
-
-                    resolve(criteria);
-                    return;
+        return Promise.all(criteriaList.map((item) => item.saveRef.current()))
+            .then((result) => {
+                if (!result.includes(null)) {
+                    return onSaveCriteria(result);
                 }
 
-                resolve(null);
-
-                setCriteriaList((list) => {
-                    errors.forEach((index) => {
-                        list[index].isEditing = true;
-                    });
-
-                    return [...list];
-                });
+                setCriteriaList((list) =>
+                    list.map((item, index) => (result[index] === null ? { ...item, isEditing: true } : item)),
+                );
 
                 setTimeout(() => {
                     elementRef?.current?.querySelector('.form-error')?.scrollIntoView();
                 }, 250);
-            });
-        });
-    }, [criteriaList, onSaveCriteria, setCriteria]);
+            })
+            .finally(() => setIsSaving(false));
+    }, [criteriaList, isSaving, onSaveCriteria]);
 
-    const onDelete = useCallback(
-        (index: number) => {
-            const criterion = criteriaList[index];
-            const criterionIndex = criteria.indexOf(criterion?.item);
-
-            if (criterionIndex !== -1) {
-                criteria.splice(criterionIndex, 1);
-                setCriteria([...criteria]);
-            }
-
-            if (index !== -1) {
-                criteriaList.splice(index, 1);
-                setCriteriaList([...criteriaList]);
-            }
-
-            setDeleteItemsCount((count) => count + 1);
-        },
-        [criteria, criteriaList, setCriteria],
-    );
+    const onDelete = useCallback((index: number) => {
+        setCriteriaList((list) => list.filter((_, itemIndex) => itemIndex !== index));
+    }, []);
 
     useEffect(() => {
         setCriteriaList((criteriaList) => {
@@ -144,7 +105,11 @@ export default function FundCriteriaEditor({
     }, [criteria]);
 
     return (
-        <div className={classNames('block block-criteria-editor', 'form', className)} ref={elementRef}>
+        <div
+            className={classNames('block block-criteria-editor', 'form', className)}
+            ref={elementRef}
+            inert={isSaving}
+            aria-busy={isSaving}>
             <div className={'criterion-list'}>
                 {criteriaList?.map((item, index) => (
                     <FundCriteriaEditorItem
@@ -168,26 +133,25 @@ export default function FundCriteriaEditor({
                 ))}
             </div>
 
-            {hasPermission(organization, Permission.MANAGE_FUNDS) &&
-                (fund.criteria_editable || modified || deletedItemsCount > 0) && (
-                    <div className={'criteria-editor-actions'}>
-                        {fund.criteria_editable && (
-                            <div className="button button-primary" onClick={addCriteria}>
-                                <em className="mdi mdi-plus-circle icon-start" />
-                                {translate('components.fund_criteria_editor.buttons.add_criteria')}
-                            </div>
-                        )}
+            {hasPermission(organization, Permission.MANAGE_FUNDS) && (fund.criteria_editable || modified) && (
+                <div className={'criteria-editor-actions'}>
+                    {fund.criteria_editable && (
+                        <div className="button button-primary" onClick={addCriteria}>
+                            <em className="mdi mdi-plus-circle icon-start" />
+                            {translate('components.fund_criteria_editor.buttons.add_criteria')}
+                        </div>
+                    )}
 
-                        <div className="flex-grow" />
+                    <div className="flex-grow" />
 
-                        {(modified || deletedItemsCount > 0) && (
-                            <div className="button button-primary" onClick={saveCriteria}>
-                                <em className="mdi mdi-content-save icon-start" />
-                                {translate('components.fund_criteria_editor.buttons.save')}
-                            </div>
-                        )}
-                    </div>
-                )}
+                    {modified && (
+                        <div className="button button-primary" onClick={saveCriteria}>
+                            <em className="mdi mdi-content-save icon-start" />
+                            {translate('components.fund_criteria_editor.buttons.save')}
+                        </div>
+                    )}
+                </div>
+            )}
         </div>
     );
 }

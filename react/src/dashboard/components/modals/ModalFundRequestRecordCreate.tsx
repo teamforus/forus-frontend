@@ -9,6 +9,7 @@ import Organization from '../../props/models/Organization';
 import FundRequestRecord from '../../props/models/FundRequestRecord';
 import classNames from 'classnames';
 import FormGroup from '../elements/forms/elements/FormGroup';
+import { normalizeBsn } from '../../helpers/string';
 
 export default function ModalFundRequestRecordCreate({
     modal,
@@ -29,6 +30,7 @@ export default function ModalFundRequestRecordCreate({
 
     const form = useFormBuilder({ value: '', record_type_key: 'partner_bsn' }, async (values) => {
         if (!verificationRequested) {
+            form.update({ value: normalizeBsn(values.value) ?? '' });
             form.setIsLocked(false);
             setVerificationRequested(true);
             return;

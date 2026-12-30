@@ -255,6 +255,10 @@ export default function FundActivate() {
                                 : navigateState(WebshopRoutes.VOUCHER, prevalidation_vouchers[0]);
                         }
 
+                        if (fund.household_unavailable) {
+                            return setState('error_not_available');
+                        }
+
                         navigateState(
                             WebshopRoutes.FUND_REQUEST,
                             { id: fund.id },
@@ -447,13 +451,16 @@ export default function FundActivate() {
                 options.push('digid');
             }
 
-            if (!digidAvailable && !appConfigs.digid_mandatory && fund.allow_fund_requests) {
+            const hasRequiredBsn = !fund.allow_fund_request_household_profiles || authIdentity?.bsn;
+            const canRequest = fund.allow_fund_requests && hasRequiredBsn && !fund.household_unavailable;
+
+            if (!digidAvailable && !appConfigs.digid_mandatory && canRequest) {
                 options.push('request');
             }
 
             return options;
         },
-        [appConfigs],
+        [appConfigs, authIdentity?.bsn],
     );
 
     const initState = useCallback(
@@ -470,6 +477,10 @@ export default function FundActivate() {
             }
 
             if (options.length == 0) {
+                if (fund.household_unavailable) {
+                    return setState('error_not_available');
+                }
+
                 return navigateState(WebshopRoutes.FUNDS);
             }
 
@@ -552,7 +563,7 @@ export default function FundActivate() {
         }
 
         // All the criteria are meet, request the voucher
-        if (fund.criteria.filter((criterion) => !criterion.is_valid).length == 0) {
+        if (!fund.allow_fund_request_household_profiles && fund.criteria.every((criterion) => criterion.is_valid)) {
             applyFund(fund);
         }
     }, [applyFund, fund, navigateState, vouchersActive, fundRequests, payoutsActive]);

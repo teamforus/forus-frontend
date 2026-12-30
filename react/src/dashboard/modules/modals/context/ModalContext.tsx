@@ -1,10 +1,11 @@
-import React, { useCallback, useEffect, useState } from 'react';
-import { createContext } from 'react';
+import React, { createContext, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { uniqueId } from 'lodash';
+import { useLocation } from 'react-router';
 
 export interface ModalConfig {
     onClosed?: (modal?: ModalState) => void;
     disableAutoLoader?: boolean;
+    closeOnNavigate?: boolean;
 }
 
 export interface Modal extends ModalConfig {
@@ -17,6 +18,7 @@ export interface ModalState extends Modal {
     loading?: boolean;
     loadingTimer?: number;
     processing?: boolean;
+    closing?: boolean;
     close?: () => void;
     setLoading?: (loaded: boolean) => void;
     setHidden?: (hidden: boolean) => void;
@@ -34,6 +36,19 @@ interface ModalsMemo {
 
 const modalsContext = createContext<ModalsMemo>(null);
 const { Provider } = modalsContext;
+
+function CloseOnNavigate({ modal }: { modal: ModalState }) {
+    const { pathname } = useLocation();
+    const initialPath = useRef(pathname);
+
+    useLayoutEffect(() => {
+        if (pathname !== initialPath.current && !modal.processing) {
+            modal.close();
+        }
+    }, [modal, modal.processing, pathname]);
+
+    return null;
+}
 
 const ModalsProvider = ({ children }: { children: React.ReactElement }) => {
     const [modals, setModals] = useState<Array<ModalState>>([]);
@@ -59,8 +74,13 @@ const ModalsProvider = ({ children }: { children: React.ReactElement }) => {
 
     const closeModal = useCallback(
         (modal: ModalState) => {
-            if (modal.processing) {
+            if (modal.processing || modal.closing) {
                 return;
+            }
+
+            if (modal.closeOnNavigate) {
+                modal.closing = true;
+                window.clearTimeout(modal.loadingTimer);
             }
 
             setLoading(modal.id, true);
@@ -114,6 +134,7 @@ const ModalsProvider = ({ children }: { children: React.ReactElement }) => {
                 closeModal,
                 openModal,
             }}>
+            {modals.map((modal) => modal.closeOnNavigate && <CloseOnNavigate key={modal.id} modal={modal} />)}
             {children}
         </Provider>
     );

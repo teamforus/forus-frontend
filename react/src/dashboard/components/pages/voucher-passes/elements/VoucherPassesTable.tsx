@@ -1,5 +1,6 @@
 import React from 'react';
 import useTranslate from '../../../../hooks/useTranslate';
+import useCanManageRequesterImports from '../../../../hooks/permissions/useCanManageRequesterImports';
 import VoucherPass from '../../../../props/models/VoucherPass';
 import { PaginationData } from '../../../../props/ApiResponses';
 import { FilterModel, FilterSetter } from '../../../../modules/filter_next/types/FilterParams';
@@ -8,6 +9,8 @@ import TableEmptyValue from '../../../elements/table-empty-value/TableEmptyValue
 import TableRowActions from '../../../elements/tables/TableRowActions';
 import TableRowActionItem from '../../../elements/tables/TableRowActionItem';
 import Label from '../../../elements/label/Label';
+import StateNavLink from '../../../../modules/state_router/StateNavLink';
+import { DashboardRoutes } from '../../../../modules/state_router/RouterBuilder';
 
 export default function VoucherPassesTable({
     rows,
@@ -25,6 +28,7 @@ export default function VoucherPassesTable({
     onEdit: (pass: VoucherPass) => void;
 }) {
     const translate = useTranslate();
+    const canManageRequesterImports = useCanManageRequesterImports();
 
     return (
         <LoaderTableCard
@@ -33,10 +37,11 @@ export default function VoucherPassesTable({
             emptyTitle={translate('voucher_passes.empty')}
             columns={[
                 'id',
+                'source',
                 'external_id',
                 'code',
-                'owner_bsn',
-                'target_bsn',
+                'owner',
+                'recipient',
                 'type_name',
                 'fund_ids',
                 'print_label',
@@ -52,10 +57,35 @@ export default function VoucherPassesTable({
             {rows?.data.map((pass) => (
                 <tr key={pass.id}>
                     <td>{pass.id}</td>
+                    <td className="nowrap">
+                        {pass.fund_request_id ? (
+                            <StateNavLink
+                                name={DashboardRoutes.FUND_REQUEST}
+                                params={{ organizationId: pass.organization_id, id: pass.fund_request_id }}
+                                className="text-primary text-strong text-inherit text-decoration-link">
+                                {translate('voucher_passes.sources.application_id', { id: pass.fund_request_id })}
+                            </StateNavLink>
+                        ) : pass.source === 'import' && canManageRequesterImports ? (
+                            <StateNavLink
+                                name={DashboardRoutes.REQUESTER_IMPORTS}
+                                params={{ organizationId: pass.organization_id }}
+                                className="text-primary text-strong text-inherit text-decoration-link">
+                                {translate('voucher_passes.sources.import')}
+                            </StateNavLink>
+                        ) : (
+                            translate(`voucher_passes.sources.${pass.source}`)
+                        )}
+                    </td>
                     <td>{pass.external_id || <TableEmptyValue />}</td>
                     <td>{pass.code}</td>
-                    <td>{pass.owner_bsn}</td>
-                    <td>{pass.target_bsn}</td>
+                    <td>
+                        {pass.owner_name && <div className="text-strong">{pass.owner_name}</div>}
+                        {pass.owner_bsn}
+                    </td>
+                    <td>
+                        {pass.target_name && <div className="text-strong">{pass.target_name}</div>}
+                        {pass.target_bsn}
+                    </td>
                     <td>{pass.type?.name ?? <TableEmptyValue />}</td>
                     <td>{pass.fund_ids.join(', ') || <TableEmptyValue />}</td>
                     <td>{pass.print_label || <TableEmptyValue />}</td>

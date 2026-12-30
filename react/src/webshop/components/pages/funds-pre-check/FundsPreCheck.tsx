@@ -628,7 +628,7 @@ export default function FundsPreCheck() {
                                                                     setPreChecks((preChecks) => {
                                                                         preChecks[activeStepIndex].record_types[
                                                                             index
-                                                                        ].input_value = (value || 0).toString();
+                                                                        ].input_value = value?.toString() ?? '';
 
                                                                         return [...preChecks];
                                                                     });
@@ -673,7 +673,7 @@ export default function FundsPreCheck() {
                                                                     setPreChecks((preChecks) => {
                                                                         preChecks[activeStepIndex].record_types[
                                                                             index
-                                                                        ].input_value = (value || 0).toString();
+                                                                        ].input_value = value?.toString() ?? '';
 
                                                                         return [...preChecks];
                                                                     });

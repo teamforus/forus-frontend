@@ -1,25 +1,28 @@
 import React, { useMemo } from 'react';
-import { ModalState } from '../../modules/modals/context/ModalContext';
+import { ModalState } from '../../../../modules/modals/context/ModalContext';
 import classNames from 'classnames';
-import FormGroup from '../elements/forms/elements/FormGroup';
-import SelectControl from '../elements/select-control/SelectControl';
-import useFormBuilder from '../../hooks/useFormBuilder';
-import CheckboxControl from '../elements/forms/controls/CheckboxControl';
-import FundRequest, { FundRequestFormula } from '../../props/models/FundRequest';
-import { ModalButton } from './elements/ModalButton';
-import { strLimit } from '../../helpers/string';
-import Organization from '../../props/models/Organization';
-import { FundRequestApprovalPayload, useFundRequestValidatorService } from '../../services/FundRequestValidatorService';
-import { ResponseError } from '../../props/ApiResponses';
-import useTranslate from '../../hooks/useTranslate';
-import useFundRequestProfileCopy from '../../hooks/fund-requests/useFundRequestProfileCopy';
-import FundRequestProfileCopyPreview from './fund-request-approve/elements/FundRequestProfileCopyPreview';
-import InfoBox from '../elements/info-box/InfoBox';
-import Modal from './elements/Modal';
+import FormGroup from '../../../elements/forms/elements/FormGroup';
+import SelectControl from '../../../elements/select-control/SelectControl';
+import useFormBuilder from '../../../../hooks/useFormBuilder';
+import CheckboxControl from '../../../elements/forms/controls/CheckboxControl';
+import FundRequest, { FundRequestFormula } from '../../../../props/models/FundRequest';
+import { ModalButton } from '../../../modals/elements/ModalButton';
+import { strLimit } from '../../../../helpers/string';
+import Organization from '../../../../props/models/Organization';
+import {
+    FundRequestApprovalPayload,
+    useFundRequestValidatorService,
+} from '../../../../services/FundRequestValidatorService';
+import { ResponseError } from '../../../../props/ApiResponses';
+import useTranslate from '../../../../hooks/useTranslate';
+import useFundRequestProfileCopy from '../../../../hooks/fund-requests/useFundRequestProfileCopy';
+import FundRequestProfileCopyPreview from './elements/FundRequestProfileCopyPreview';
+import InfoBox from '../../../elements/info-box/InfoBox';
+import Modal from '../../../modals/elements/Modal';
 
 type AmountType = 'formula' | 'custom' | 'predefined';
 
-export default function ModalApproveFundRequest({
+export default function ModalFundRequestApproveForm({
     modal,
     onDone,
     onError,
@@ -144,6 +147,7 @@ export default function ModalApproveFundRequest({
                         besluit.
                     </div>
                 </div>
+
                 {formula && [...formula.items, ...formula.products].length > 0 && (
                     <div className="approve-request-formula">
                         <div className="approve-request-formula-header">Rekenregels</div>
@@ -159,6 +163,7 @@ export default function ModalApproveFundRequest({
                                             <th className={'text-right'}>Resultaat</th>
                                         </tr>
                                     </thead>
+
                                     <tbody>
                                         {[...formula.items, ...formula.products].map((item, index) => (
                                             <tr key={index}>
@@ -180,6 +185,7 @@ export default function ModalApproveFundRequest({
                             {formula.products.length > 0 && (
                                 <div className="approve-request-formula-totals">
                                     <div className="approve-request-formula-totals-label">Totaal aantal tegoeden</div>
+
                                     <div
                                         className={classNames(
                                             'approve-request-formula-totals-value',
@@ -189,6 +195,7 @@ export default function ModalApproveFundRequest({
                                     </div>
                                 </div>
                             )}
+
                             <div className="approve-request-formula-totals">
                                 <div className="approve-request-formula-totals-label">
                                     {amountOptions?.length > 0 && (
@@ -208,6 +215,7 @@ export default function ModalApproveFundRequest({
                                         />
                                     )}
                                 </div>
+
                                 <div
                                     className={classNames(
                                         'approve-request-formula-totals-value',
@@ -219,6 +227,7 @@ export default function ModalApproveFundRequest({
                         </div>
                     </div>
                 )}
+
                 <div className="form flex flex-vertical flex-gap">
                     {form.values.type !== 'formula' && (
                         <div className="row">
@@ -241,6 +250,7 @@ export default function ModalApproveFundRequest({
                                     />
                                 </div>
                             )}
+
                             <div
                                 className={classNames(
                                     'col col-xs-12',

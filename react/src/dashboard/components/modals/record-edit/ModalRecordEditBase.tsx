@@ -39,11 +39,11 @@ export default function ModalRecordEditBase({
 }) {
     const setProgress = useSetProgress();
 
-    const recordTypeName = recordType?.name || recordTypeKey;
-
-    const [recordNumeric] = useState(recordType?.type == 'number');
-    const [recordSelect] = useState(recordType?.type == 'select');
     const [initialFormValue] = useState(initialValue);
+
+    const recordNumeric = recordType?.type === 'number';
+    const recordTypeName = recordType?.name || recordTypeKey;
+    const recordSelect = ['select', 'bool', 'select_number'].includes(recordType?.type);
 
     const form = useFormBuilder<ModalRecordEditValues>(
         {
@@ -59,7 +59,7 @@ export default function ModalRecordEditBase({
                 })
                 .catch((err: ResponseError) => {
                     form.setIsLocked(false);
-                    form.setErrors(err.data.errors);
+                    form.setErrors(err.data.errors ?? {});
                 })
                 .finally(() => setProgress(100));
         },
@@ -81,7 +81,7 @@ export default function ModalRecordEditBase({
                                 <FormGroup
                                     required={true}
                                     label={recordTypeName}
-                                    error={form.errors?.value}
+                                    error={form.errors.value ?? Object.values(form.errors)[0]}
                                     hint={hint}
                                     input={(id) => (
                                         <>

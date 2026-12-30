@@ -576,7 +576,18 @@
                     "apply": "Спросите"
                 },
                 "header_title": "Обзор",
-                "text": "Нам нужны дополнительные данные. Пожалуйста, выполните следующие шаги:"
+                "text": "Нам нужны дополнительные данные. Пожалуйста, выполните следующие шаги:",
+                "completed_years_since": "Количество полных лет с даты «{{ name }}»",
+                "criterion_date_above_to_max": "Дата в поле «{{ name }}» должна быть позже {{ min }}, но не позднее {{ max }}.",
+                "criterion_date_any": "В поле «{{ name }}» можно указать любую дату.",
+                "criterion_date_less": "Дата в поле «{{ name }}» должна быть раньше {{ value }}.",
+                "criterion_date_less_or_equal": "Дата в поле «{{ name }}» должна быть не позднее {{ value }}.",
+                "criterion_date_min_to_below": "Дата в поле «{{ name }}» должна быть не раньше {{ min }}, но раньше {{ max }}.",
+                "criterion_date_more": "Дата в поле «{{ name }}» должна быть позже {{ value }}.",
+                "criterion_date_more_or_equal": "Дата в поле «{{ name }}» должна быть не раньше {{ value }}.",
+                "criterion_date_range": "В поле «{{ name }}» укажите дату с {{ min }} по {{ max }} включительно.",
+                "criterion_date_same": "В поле «{{ name }}» нужно указать дату {{ value }}.",
+                "criterion_range": "{{ name }} должно быть не меньше {{ min }} и не больше {{ max }}."
             },
             "record_checkbox": {
                 "children_nth": "{{value}} Я заявляю, что у меня есть дети",

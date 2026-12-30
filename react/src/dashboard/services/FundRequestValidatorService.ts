@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import ApiRequestService from './ApiRequestService';
-import FundRequest, { FundRequestFormula, FundRequestProfileCopyPreview } from '../props/models/FundRequest';
+import FundRequest, {
+    FundRequestFormula,
+    FundRequestProfileCopyPreview,
+    HouseholdPreview,
+} from '../props/models/FundRequest';
 import ApiResponse, { ApiResponseSingle, RequestConfig, ResponseSimple } from '../props/ApiResponses';
 import Note from '../props/models/Note';
 import FundRequestRecord from '../props/models/FundRequestRecord';
@@ -79,6 +83,18 @@ export class FundRequestValidatorService<T = FundRequest> {
 
     public formula(organizationId: number, id: number, data: object = {}): Promise<ResponseSimple<FundRequestFormula>> {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/fund-requests/${id}/formula`, data);
+    }
+
+    public householdPreview(organizationId: number, id: number): Promise<ResponseSimple<HouseholdPreview>> {
+        return this.apiRequest.get(`${this.prefix}/${organizationId}/fund-requests/${id}/household-preview`);
+    }
+
+    public householdApprove(
+        organizationId: number,
+        id: number,
+        data: { preview_version: string; print_requested: boolean; note?: string | null },
+    ) {
+        return this.apiRequest.patch(`${this.prefix}/${organizationId}/fund-requests/${id}/household-approve`, data);
     }
 
     public profileCopyPreview(

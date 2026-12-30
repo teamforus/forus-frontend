@@ -1014,7 +1014,18 @@
                     "apply": "اسأل"
                 },
                 "header_title": "لمحة عامة",
-                "text": "نحتاج إلى المزيد من البيانات. يرجى اتباع الخطوات التالية:"
+                "text": "نحتاج إلى المزيد من البيانات. يرجى اتباع الخطوات التالية:",
+                "completed_years_since": "عدد السنوات الكاملة منذ {{ name }}",
+                "criterion_date_above_to_max": "يجب أن يكون التاريخ في حقل «{{ name }}» بعد {{ min }} وألا يتجاوز {{ max }}.",
+                "criterion_date_any": "يمكن إدخال أي تاريخ في حقل «{{ name }}».",
+                "criterion_date_less": "يجب أن يكون التاريخ في حقل «{{ name }}» قبل {{ value }}.",
+                "criterion_date_less_or_equal": "يجب أن يكون التاريخ في حقل «{{ name }}» في يوم {{ value }} أو قبله.",
+                "criterion_date_min_to_below": "يجب أن يكون التاريخ في حقل «{{ name }}» في يوم {{ min }} أو بعده وقبل {{ max }}.",
+                "criterion_date_more": "يجب أن يكون التاريخ في حقل «{{ name }}» بعد {{ value }}.",
+                "criterion_date_more_or_equal": "يجب أن يكون التاريخ في حقل «{{ name }}» في يوم {{ value }} أو بعده.",
+                "criterion_date_range": "يجب ألا يسبق التاريخ في حقل «{{ name }}» يوم {{ min }} وألا يتجاوز يوم {{ max }}.",
+                "criterion_date_same": "يجب إدخال التاريخ {{ value }} في حقل «{{ name }}».",
+                "criterion_range": "يجب ألا يقل «{{ name }}» عن {{ min }} وألا يزيد على {{ max }}."
             },
             "record_checkbox": {
                 "children_nth": "{{value}} أعلن أن لديّ أطفالاً",
