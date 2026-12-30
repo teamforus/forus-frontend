@@ -841,7 +841,7 @@ export default function FundActivate() {
                                     <div className="text-center">
                                         <StateNavLink
                                             name={WebshopRoutes.FUNDS}
-                                            className="button button-text button-text-primary button-text-padless">
+                                            className="button button-text button-text-padless">
                                             {translate('fund_activate.cards.back')}
                                         </StateNavLink>
                                     </div>
@@ -882,7 +882,7 @@ export default function FundActivate() {
                                     <div className="text-center">
                                         <StateNavLink
                                             name={WebshopRoutes.FUNDS}
-                                            className="button button-text button-text-primary button-text-padless">
+                                            className="button button-text button-text-padless">
                                             {translate('fund_activate.cards.back')}
                                         </StateNavLink>
                                     </div>
@@ -928,7 +928,7 @@ export default function FundActivate() {
                                     <div className="text-center">
                                         <StateNavLink
                                             name={WebshopRoutes.FUNDS}
-                                            className="button button-text button-text-primary button-text-padless">
+                                            className="button button-text button-text-padless">
                                             {translate('fund_activate.cards.back')}
                                         </StateNavLink>
                                     </div>
@@ -973,7 +973,7 @@ export default function FundActivate() {
                                     <div className="text-center">
                                         <StateNavLink
                                             name={WebshopRoutes.FUNDS}
-                                            className="button button-text button-text-primary button-text-padless">
+                                            className="button button-text button-text-padless">
                                             {translate('fund_activate.cards.back')}
                                         </StateNavLink>
                                     </div>
@@ -1012,7 +1012,7 @@ export default function FundActivate() {
                                     <div className="text-center">
                                         <StateNavLink
                                             name={WebshopRoutes.FUNDS}
-                                            className="button button-text button-text-primary button-text-padless">
+                                            className="button button-text button-text-padless">
                                             {translate('fund_activate.cards.back')}
                                         </StateNavLink>
                                     </div>
@@ -1055,7 +1055,7 @@ export default function FundActivate() {
                                     <div className="text-center">
                                         <StateNavLink
                                             name={WebshopRoutes.FUNDS}
-                                            className="button button-text button-text-primary button-text-padless">
+                                            className="button button-text button-text-padless">
                                             {translate('fund_activate.cards.back')}
                                         </StateNavLink>
                                     </div>
@@ -1094,7 +1094,7 @@ export default function FundActivate() {
                                     <div className="text-center">
                                         <StateNavLink
                                             name={WebshopRoutes.FUNDS}
-                                            className="button button-text button-text-primary button-text-padless">
+                                            className="button button-text button-text-padless">
                                             {translate('fund_activate.cards.back')}
                                         </StateNavLink>
                                     </div>
@@ -1162,22 +1162,7 @@ export default function FundActivate() {
                                                     <em className="mdi mdi-information-outline" />
                                                 </div>
 
-                                                {criterion.title && criterion.title}
-
-                                                {!criterion.title &&
-                                                    translate(
-                                                        `fund_request.sign_up.pane.criterion_${
-                                                            {
-                                                                '>': 'more',
-                                                                '<': 'less',
-                                                                '=': 'same',
-                                                            }[criterion.operator]
-                                                        }`,
-                                                        {
-                                                            name: criterion?.record_type?.name,
-                                                            value: criterion?.value,
-                                                        },
-                                                    )}
+                                                {criterion.title || fundService.getCriterionTitle(criterion, translate)}
                                             </li>
                                         ))}
                                     </ul>

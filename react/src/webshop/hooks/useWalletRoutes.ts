@@ -1,8 +1,13 @@
+import type { WebshopWalletMode } from '../../dashboard/services/ConfigService';
 import useAppConfigs from './useAppConfigs';
 import { WebshopRoutes } from '../modules/state_router/RouterBuilder';
 
 export default function useWalletRoutes() {
-    switch (useAppConfigs()?.webshop_wallet_mode) {
+    return walletRoutesForMode(useAppConfigs()?.webshop_wallet_mode);
+}
+
+export function walletRoutesForMode(mode?: WebshopWalletMode) {
+    switch (mode) {
         case 'passes_only':
             return [WebshopRoutes.VOUCHER_PASSES];
         case 'both_passes_primary':

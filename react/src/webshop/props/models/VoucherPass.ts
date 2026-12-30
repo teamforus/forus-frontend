@@ -33,7 +33,6 @@ export interface VoucherPassReservation {
     state: string;
     state_locale: string;
     expired: boolean;
-    can_view_detail: boolean;
     product: {
         id: number;
         name: string;

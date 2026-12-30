@@ -185,15 +185,17 @@ export const TopNavbarDesktopMenuUser = () => {
                                 </StateNavLink>
                             )}
 
-                            <StateNavLink
-                                id="fund-requests"
-                                name={WebshopRoutes.FUND_REQUESTS}
-                                className="auth-user-menu-item"
-                                dataDusk="btnFundRequests"
-                                tabIndex={0}>
-                                <em className="mdi mdi-card-account-details-outline" />
-                                {translate('top_navbar.user_menu.fund_requests')}
-                            </StateNavLink>
+                            {(appConfigs.has_funds_accepting_requests || authIdentity?.has_fund_requests) && (
+                                <StateNavLink
+                                    id="fund-requests"
+                                    name={WebshopRoutes.FUND_REQUESTS}
+                                    className="auth-user-menu-item"
+                                    dataDusk="btnFundRequests"
+                                    tabIndex={0}>
+                                    <em className="mdi mdi-card-account-details-outline" />
+                                    {translate('top_navbar.user_menu.fund_requests')}
+                                </StateNavLink>
+                            )}
 
                             {appConfigs.has_payouts && (
                                 <StateNavLink

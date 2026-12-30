@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { ApiPaginationMetaProp } from '../../../props/ApiResponses';
+import React, { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { ApiPaginationMetaDataProp } from '../../../props/ApiResponses';
 import usePaginatorService from '../services/usePaginatorService';
 import SelectControl from '../../../components/elements/select-control/SelectControl';
 import { clickOnKeyEnter } from '../../../helpers/wcag';
@@ -15,18 +15,21 @@ export default function Paginator({
     updateFilters,
     perPageKey,
     className = '',
+    hideWhenUnneeded = false,
     loadingProvider = 'progress',
 }: {
-    meta: ApiPaginationMetaProp;
+    meta: ApiPaginationMetaDataProp;
     filters: FilterModel;
     updateFilters: FilterSetter;
     countButtons?: number;
     perPageKey?: string;
     className?: string;
+    hideWhenUnneeded?: boolean;
     loadingProvider?: 'progress';
 }) {
     const translate = useTranslate();
     const progress = useProgress();
+    const perPageLabelId = useId();
 
     const [pages, setPages] = useState([]);
     const [loadingPage, setLoadingPage] = useState(null);
@@ -40,7 +43,7 @@ export default function Paginator({
         return false;
     }, [loadingProvider, progress]);
 
-    const getPages = useCallback((meta: ApiPaginationMetaProp, countButtons = 5) => {
+    const getPages = useCallback((meta: ApiPaginationMetaDataProp, countButtons = 5) => {
         let fromPage = Math.max(1, meta.current_page - Math.round(countButtons / 2 - 1));
         const pages = [];
 
@@ -93,19 +96,29 @@ export default function Paginator({
         }
     }, [meta?.current_page, loadingPage]);
 
+    if (hideWhenUnneeded && meta.last_page <= 1 && (!perPageKey || meta.total <= perPageOptions[0].key)) {
+        return null;
+    }
+
     return (
         <div className={classNames('table-pagination', 'form', className)}>
             {meta.from && meta.to && (
                 <div className={perPageKey && 'form'}>
                     <div className="table-pagination-counter">
                         {perPageKey && (
-                            <SelectControl
-                                options={perPageOptions}
-                                propKey={'key'}
-                                allowSearch={false}
-                                value={meta.per_page}
-                                onChange={onChangePerPage}
-                            />
+                            <>
+                                <span id={perPageLabelId} className="wcag-hidden">
+                                    {translate('paginator.labels.per_page')}
+                                </span>
+                                <SelectControl
+                                    ariaLabelledby={perPageLabelId}
+                                    options={perPageOptions}
+                                    propKey={'key'}
+                                    allowSearch={false}
+                                    value={meta.per_page}
+                                    onChange={onChangePerPage}
+                                />
+                            </>
                         )}
 
                         <div className="table-pagination-counter-info">

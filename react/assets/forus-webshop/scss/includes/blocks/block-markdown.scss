@@ -129,11 +129,11 @@
                 }
 
                 &:first-child {
-                    padding-left: 25px;
+                    padding-left: 0;
                 }
 
                 &:last-child {
-                    padding-right: 25px;
+                    padding-right: 0;
                 }
             }
 
@@ -141,7 +141,7 @@
                 color: var(--markdown-text-color, #646f79);
                 padding-top: 10px;
                 padding-bottom: 10px;
-                font: 700 12px/20px var(--base-font);
+                font: 700 16px/20px var(--base-font);
 
                 * {
                     color: inherit;
@@ -152,6 +152,8 @@
             td {
                 color: var(--markdown-text-color, #444a4f);
                 font: inherit;
+                font-size: 16px;
+                padding: 10px 15px;
 
                 &::before {
                     color: var(--markdown-text-color, var(--tc-muted));

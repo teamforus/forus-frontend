@@ -220,7 +220,7 @@ export default function PreferencesEmails() {
                                                         <button
                                                             type={'button'}
                                                             disabled={emailDisabled[email.id]}
-                                                            className="button button-text button-text-primary"
+                                                            className="button button-text"
                                                             onClick={() => makePrimary(email)}
                                                             data-dusk="identityEmailListItemSetPrimary">
                                                             <em className="mdi mdi-check-circle icon-start" />
@@ -233,7 +233,7 @@ export default function PreferencesEmails() {
                                                         <button
                                                             type={'button'}
                                                             disabled={emailDisabled[email.id]}
-                                                            className="button button-text button-text-primary"
+                                                            className="button button-text"
                                                             onClick={() => resendVerification(email.id)}
                                                             data-dusk="btnResendVerificationEmail">
                                                             <em className="mdi mdi-reload icon-start" />

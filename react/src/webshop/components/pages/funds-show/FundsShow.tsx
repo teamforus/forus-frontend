@@ -6,7 +6,6 @@ import StateNavLink from '../../../modules/state_router/StateNavLink';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
 import useEnvData from '../../../hooks/useEnvData';
 import { useRecordTypeService } from '../../../../dashboard/services/RecordTypeService';
-import useAppConfigs from '../../../hooks/useAppConfigs';
 import { useVoucherService } from '../../../services/VoucherService';
 import useAuthIdentity from '../../../hooks/useAuthIdentity';
 import Voucher from '../../../../dashboard/props/models/Voucher';
@@ -31,7 +30,6 @@ export default function FundsShow() {
     const { id } = useParams();
 
     const envData = useEnvData();
-    const appConfigs = useAppConfigs();
     const authIdentity = useAuthIdentity();
 
     const setTitle = useSetTitle();
@@ -52,7 +50,7 @@ export default function FundsShow() {
     const [payouts, setPayouts] = useState<Array<PayoutTransaction>>(null);
     const [vouchers, setVouchers] = useState<Array<Voucher>>(null);
 
-    const fundMeta = useFundMeta(fund, payouts || [], vouchers || [], appConfigs);
+    const fundMeta = useFundMeta(fund, payouts || [], vouchers || []);
 
     const recordsByTypesKey = useMemo(async () => {
         return recordTypesService.list().then((res) => {

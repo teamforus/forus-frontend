@@ -118,13 +118,6 @@ export default interface Voucher extends BaseVoucher {
     product: VoucherProduct;
     product_reservation: Reservation;
     offices?: Array<Office>;
-    query_product?: {
-        reservable?: boolean;
-        price_user: string | null;
-        amount_extra: string;
-        reservable_expire_at?: string;
-        reservable_expire_at_locale?: string;
-    };
     physical_card?: PhysicalCard;
     amount?: string;
     amount_locale?: string;

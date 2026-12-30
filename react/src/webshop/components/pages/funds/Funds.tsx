@@ -110,14 +110,10 @@ export default function Funds({ pageType }: { pageType: FundsPageType }) {
     }, [authIdentity, fetchPayouts, fetchVouchers]);
 
     useEffect(() => {
-        if (!appConfigs.funds.list) {
-            return navigateState(WebshopRoutes.HOME);
-        }
-
         if (pageType === 'partners' && !showPartnersPage) {
             return navigateState(WebshopRoutes.FUNDS);
         }
-    }, [appConfigs.funds.list, navigateState, pageType, showPartnersPage]);
+    }, [navigateState, pageType, showPartnersPage]);
 
     useEffect(() => {
         if (pageType === 'partners' && !showPartnersPage) {

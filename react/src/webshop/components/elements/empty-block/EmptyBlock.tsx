@@ -59,7 +59,6 @@ export default function EmptyBlock({
                             button.type === 'secondary' && 'button-secondary',
                             button.type === 'danger' && 'button-danger',
                             button.type === 'text' && 'button-text',
-                            button.type === 'text-primary' && 'button-text-primary',
                             button.type === 'text-padless' && 'button-text-padless',
                             button.type === 'dashed' && 'button-dashed',
                             button.type === 'default-dashed' && 'button-default-dashed',

@@ -1,0 +1,118 @@
+.modal.modal-reservation-picker {
+    --showcase-item-shadow: none;
+
+    .reservation-selection-description {
+        margin: 0;
+        font: 700 14px/20px var(--base-font);
+        text-align: left;
+    }
+
+    .modal-body .reservation-overview {
+        .overview-list,
+        .overview-item,
+        .overview-item-value {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .reservation-details-title {
+            flex: 0 0 100%;
+            margin: 0;
+            font: 600 14px/21px var(--base-font);
+        }
+
+        .reservation-summary .overview-item {
+            min-width: 0;
+            padding-right: 0;
+            gap: 5px;
+
+            .overview-item-value {
+                font-weight: 400;
+            }
+
+            .reservation-summary-name {
+                display: block;
+                font: 700 16px/22px var(--base-font);
+            }
+
+            &.reservation-summary-with-image {
+                --reservation-summary-image-size: 60px;
+
+                position: relative;
+                min-height: var(--reservation-summary-image-size);
+                padding-left: calc(var(--reservation-summary-image-size) + 15px);
+
+                @media screen and (max-width: 1000px) {
+                    --reservation-summary-image-size: 48px;
+                }
+            }
+
+            .reservation-summary-image {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: var(--reservation-summary-image-size);
+                height: var(--reservation-summary-image-size);
+                border-radius: var(--border-radius);
+                object-fit: cover;
+
+                &.reservation-summary-logo {
+                    object-fit: contain;
+                    object-position: top;
+                }
+            }
+
+            &.reservation-summary-payment {
+                padding-top: 15px;
+                border-top: 1px dashed var(--border-color);
+
+                .reservation-selection-description {
+                    margin-top: 15px;
+                }
+            }
+        }
+    }
+
+    .modal-body .modal-section {
+        .reservation-details-fields {
+            display: flex;
+            flex-wrap: wrap;
+
+            > .col {
+                flex-grow: 1;
+            }
+        }
+
+        .reservation-voucher-pricing {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            font: 400 13px/20px var(--base-font);
+
+            > span {
+                display: flex;
+                justify-content: space-between;
+                gap: 12px;
+                border-bottom: 1px dashed #e5e5e5;
+            }
+
+            strong {
+                font-weight: 700;
+                text-align: right;
+            }
+        }
+
+        .modal-section-title[tabindex='-1']:focus {
+            --focus-outline: none;
+            --focus-box-shadow: none;
+        }
+
+        &.modal-section-with-tabs {
+            padding-bottom: 0;
+        }
+
+        &.reservation-picker-content {
+            gap: 14px;
+        }
+    }
+}

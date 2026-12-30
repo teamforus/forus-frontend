@@ -1997,6 +1997,7 @@ export default {
         },
         labels: {
             from: 'Van',
+            per_page: 'Aantal per pagina',
         },
     },
 

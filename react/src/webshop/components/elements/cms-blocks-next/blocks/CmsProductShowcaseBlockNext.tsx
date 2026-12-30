@@ -8,11 +8,10 @@ import ImplementationCmsBlock from '../../../../props/models/ImplementationCmsBl
 import { WebshopRoutes } from '../../../../modules/state_router/RouterBuilder';
 import { useProductService } from '../../../../services/ProductService';
 import useSetProgress from '../../../../../dashboard/hooks/useSetProgress';
-import { stringValue } from '../helpers/values';
+import { resolveContentAlignment, stringValue } from '../helpers/values';
 import { cmsSectionClassName, cmsSectionStyle } from '../helpers/section';
 
 const productCounts = [3, 6, 9, 12];
-const contentAlignments = ['left', 'center', 'right'];
 
 export default function CmsProductShowcaseBlockNext({ block }: { block: ImplementationCmsBlock }) {
     const values = block.values || {};
@@ -25,8 +24,7 @@ export default function CmsProductShowcaseBlockNext({ block }: { block: Implemen
     const productCountValue = Number(values.product_count || 6);
     const productCount = productCounts.includes(productCountValue) ? productCountValue : 6;
     const buttonText = stringValue(values.button_text);
-    const contentAlignment = stringValue(values.content_alignment) as 'left' | 'center' | 'right' | undefined;
-    const resolvedContentAlignment = contentAlignments.includes(contentAlignment) ? contentAlignment : 'left';
+    const resolvedContentAlignment = resolveContentAlignment(values.content_alignment);
 
     const [products, setProducts] = useState<Product[]>(null);
 

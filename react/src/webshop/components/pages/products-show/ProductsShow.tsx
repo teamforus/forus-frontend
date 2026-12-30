@@ -1,13 +1,12 @@
-import React, { Fragment, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Fragment, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import ProductDiscount from '../../elements/product-discount/ProductDiscount';
 import useAppConfigs from '../../../hooks/useAppConfigs';
-import { useNavigateState, useStateParams } from '../../../modules/state_router/Router';
+import { useStateParams } from '../../../modules/state_router/Router';
 import { GoogleMap } from '../../../../dashboard/components/elements/google-map/GoogleMap';
 import Provider from '../../../props/models/Provider';
 import Product from '../../../props/models/Product';
 import type { ProductOffice } from '../../../props/models/Product';
-import { useVoucherService } from '../../../services/VoucherService';
 import { useProductService } from '../../../services/ProductService';
 import { useProviderService } from '../../../services/ProviderService';
 import Markdown from '../../elements/markdown/Markdown';
@@ -15,17 +14,12 @@ import { authContext } from '../../../contexts/AuthContext';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
 import MapMarkerProviderOffice from '../../elements/map-markers/MapMarkerProviderOffice';
 import useBookmarkProductToggle from '../../../services/helpers/useBookmarkProductToggle';
-import Voucher from '../../../../dashboard/props/models/Voucher';
 import useSetTitle from '../../../hooks/useSetTitle';
 import useEnvData from '../../../hooks/useEnvData';
 import BlockShowcase from '../../elements/block-showcase/BlockShowcase';
 import useSetProgress from '../../../../dashboard/hooks/useSetProgress';
 import useLatestRequestWithProgress from '../../../../dashboard/hooks/useLatestRequestWithProgress';
 import { clickOnKeyEnter } from '../../../../dashboard/helpers/wcag';
-import Fund from '../../../props/models/Fund';
-import { useFundService } from '../../../services/FundService';
-import PayoutTransaction from '../../../../dashboard/props/models/PayoutTransaction';
-import usePayoutTransactionService from '../../../services/PayoutTransactionService';
 import Section from '../../elements/sections/Section';
 import classNames from 'classnames';
 import useProductPriceMinLocale from '../../elements/lists/products-list/hooks/useProductPriceMinLocale';
@@ -33,19 +27,15 @@ import PaneGroup from '../../elements/block-panel-group/PaneGroup';
 import PaneGroupPanel from '../../elements/block-panel-group/PaneGroupPanel';
 import BlockOrganizationOffices from '../../elements/block-organization-offices/BlockOrganizationOffices';
 import ProductFunds from './elements/ProductFunds';
+import ProductGuestActions from './elements/ProductGuestActions';
+import ProductPayoutActions from './elements/ProductPayoutActions';
+import ProductReservationActions from './elements/ProductReservationActions';
 import ProductMedia from './elements/ProductMedia';
 import ProductProps from './elements/ProductProps';
-import useStartFundRequest from '../../elements/top-navbar/desktop/hooks/useStartFundRequest';
 import StateNavLink from '../../../modules/state_router/StateNavLink';
 import RandomProductsBlock from '../home/elements/RandomProductsBlock';
 import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
-import useOpenModal from '../../../../dashboard/hooks/useOpenModal';
-import ModalVoucherPayout from '../../modals/ModalVoucherPayout';
 import useIsPayoutInfoProduct from './hooks/useIsPayoutInfoProduct';
-import useBankAccountsForPayout from '../../../hooks/useBankAccountsForPayout';
-import usePayoutButtonVouchers from '../../../hooks/usePayoutButtonVouchers';
-import useProductFundsMeta from './hooks/useProductFundsMeta';
-import useReserveProduct from './hooks/useReserveProduct';
 
 export default function ProductsShow() {
     const { id } = useParams();
@@ -54,49 +44,27 @@ export default function ProductsShow() {
     const appConfigs = useAppConfigs();
     const { identity: authIdentity, token } = useContext(authContext);
 
-    const openModal = useOpenModal();
     const setTitle = useSetTitle();
     const translate = useTranslate();
     const setProgress = useSetProgress();
-    const navigateState = useNavigateState();
-    const startFundRequest = useStartFundRequest();
     const runProductRequest = useLatestRequestWithProgress();
     const bookmarkProductToggle = useBookmarkProductToggle();
 
-    const fundService = useFundService();
     const productService = useProductService();
-    const voucherService = useVoucherService();
     const providerService = useProviderService();
-    const payoutTransactionService = usePayoutTransactionService();
 
-    const [funds, setFunds] = useState<Array<Fund>>(null);
     const [product, setProduct] = useState<Product>(null);
     const [provider, setProvider] = useState<Provider>(null);
-    const [payouts, setPayouts] = useState<Array<PayoutTransaction>>(null);
-    const [vouchers, setVouchers] = useState<Array<Voucher>>(null);
 
     const isPayoutInfoProduct = useIsPayoutInfoProduct(product, appConfigs);
-    const bankAccounts = useBankAccountsForPayout();
-    const productPayoutEligibleVouchers = usePayoutButtonVouchers(vouchers, bankAccounts, 'products');
 
     const { showBack } = useStateParams<{ showBack: boolean }>();
     const price = useProductPriceMinLocale(product);
     const fundsRef = useRef<HTMLDivElement>(null);
 
-    const reserveProduct = useReserveProduct(product);
-    const productFundsMeta = useProductFundsMeta(product, funds, vouchers, payouts);
-
-    const reservableFunds = useMemo(() => {
-        return productFundsMeta?.funds.filter((fund) => fund.meta.isReservationAvailable) || [];
-    }, [productFundsMeta?.funds]);
-
-    const onBuyNow = useCallback(() => {
-        if (reservableFunds.length === 1) {
-            return reserveProduct(reservableFunds[0]);
-        }
-
-        fundsRef?.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [reservableFunds, reserveProduct]);
+    const showFunds = useCallback(() => {
+        fundsRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, []);
 
     const toggleBookmark = useCallback(
         async (e: React.MouseEvent, product: Product) => {
@@ -107,16 +75,6 @@ export default function ProductsShow() {
         },
         [bookmarkProductToggle],
     );
-
-    const openPayoutModal = useCallback(() => {
-        openModal((modal) => (
-            <ModalVoucherPayout
-                modal={modal}
-                onCreated={() => navigateState(WebshopRoutes.PAYOUTS)}
-                vouchers={productPayoutEligibleVouchers}
-            />
-        ));
-    }, [navigateState, openModal, productPayoutEligibleVouchers]);
 
     const fetchProvider = useCallback(() => {
         if (!product?.organization_id) {
@@ -131,59 +89,20 @@ export default function ProductsShow() {
             .finally(() => setProgress(100));
     }, [product?.organization_id, setProgress, providerService]);
 
-    const fetchVouchers = useCallback(() => {
-        setProgress(0);
-
-        voucherService
-            .list({ product_id: parseInt(id), type: 'regular', state: 'active' })
-            .then((res) => setVouchers(res.data.data))
-            .finally(() => setProgress(100));
-    }, [voucherService, setProgress, id]);
-
-    const fetchPayouts = useCallback(() => {
-        setProgress(0);
-
-        payoutTransactionService
-            .list()
-            .then((res) => setPayouts(res.data.data))
-            .finally(() => setProgress(100));
-    }, [setProgress, payoutTransactionService]);
-
-    const fetchFunds = useCallback(() => {
-        if (!product?.funds.length || product.id !== parseInt(id)) {
-            setFunds(null);
-            return;
-        }
-
-        fundService
-            .list({ per_page: 100, check_criteria: 1, fund_ids: product?.funds.map((fund) => fund.id) })
-            .then((res) => setFunds(res.data.data));
-    }, [fundService, product, id]);
-
-    useEffect(() => {
-        fetchFunds();
-    }, [fetchFunds]);
-
-    useEffect(() => {
+    const reloadProduct = useCallback(() => {
         runProductRequest((config) => productService.read(parseInt(id), config), {
             onStart: () => setProduct(null),
             onSuccess: (res) => setProduct(res.data.data),
         });
-    }, [id, token, productService, runProductRequest]);
+    }, [id, productService, runProductRequest]);
+
+    useEffect(() => {
+        reloadProduct();
+    }, [reloadProduct, token]);
 
     useEffect(() => {
         fetchProvider();
     }, [fetchProvider]);
-
-    useEffect(() => {
-        if (authIdentity) {
-            fetchVouchers();
-            fetchPayouts();
-        } else {
-            setVouchers([]);
-            setPayouts([]);
-        }
-    }, [authIdentity, fetchPayouts, fetchVouchers]);
 
     useEffect(() => {
         if (product?.name && product?.organization?.name && envData?.client_key) {
@@ -208,7 +127,7 @@ export default function ProductsShow() {
                     product && { name: product.name },
                 ]
             }>
-            {product && funds && vouchers && (
+            {product && (
                 <Fragment>
                     <Section type={'product'}>
                         <div className="block block-product">
@@ -263,54 +182,25 @@ export default function ProductsShow() {
                                         <ProductDiscount discount={product.user_discount} />
                                     </div>
 
-                                    {authIdentity ? (
-                                        <Fragment>
-                                            {!isPayoutInfoProduct && (
-                                                <button
-                                                    type="button"
-                                                    className="button button-primary button-fill"
-                                                    onClick={onBuyNow}
-                                                    aria-label={translate('product.labels.buy_now')}
-                                                    aria-haspopup={reservableFunds.length === 1 ? 'dialog' : undefined}>
-                                                    {translate('product.labels.buy_now')}
-                                                </button>
-                                            )}
-
-                                            {isPayoutInfoProduct && productPayoutEligibleVouchers.length > 0 && (
-                                                <button
-                                                    type="button"
-                                                    className="button button-primary button-fill flex flex-center"
-                                                    data-dusk="openProductPayoutModal"
-                                                    onClick={() => openPayoutModal()}
-                                                    aria-label={translate('voucher.actions.transfer_to_bank')}>
-                                                    <em className="mdi mdi-cash-refund" aria-hidden="true" />
-                                                    {translate('voucher.actions.transfer_to_bank')}
-                                                </button>
-                                            )}
-                                        </Fragment>
+                                    {!authIdentity ? (
+                                        <ProductGuestActions
+                                            onShowFunds={product.funds.length ? showFunds : undefined}
+                                        />
                                     ) : (
                                         <Fragment>
-                                            <button
-                                                type="button"
-                                                className="button button-dark button-fill"
-                                                onClick={() => startFundRequest({ reset: 1 })}
-                                                aria-label={translate('product.labels.login_to_order')}>
-                                                {translate('product.labels.login_to_order')}
-                                            </button>
-
-                                            <div className="product-overview-apply">
-                                                {translate('product.labels.dont_have_voucher')}
-                                                <button
-                                                    type="button"
-                                                    className="product-overview-apply-link"
-                                                    onClick={() => {
-                                                        fundsRef?.current?.scrollIntoView({ behavior: 'smooth' });
-                                                    }}
-                                                    aria-label={translate('product.labels.request_one_now')}>
-                                                    {translate('product.labels.request_one_now')}
-                                                    <em className="mdi mdi-chevron-right" aria-hidden="true" />
-                                                </button>
-                                            </div>
+                                            {isPayoutInfoProduct ? (
+                                                <ProductPayoutActions />
+                                            ) : (
+                                                <Fragment>
+                                                    {product.funds.length > 0 && (
+                                                        <ProductReservationActions
+                                                            product={product}
+                                                            onShowFunds={showFunds}
+                                                            onProductChanged={reloadProduct}
+                                                        />
+                                                    )}
+                                                </Fragment>
+                                            )}
                                         </Fragment>
                                     )}
                                 </div>
@@ -323,14 +213,13 @@ export default function ProductsShow() {
                                     <Markdown content={product.description_html} />
                                 </PaneGroupPanel>
 
-                                <PaneGroupPanel title={translate('product.labels.choose_credit')} elRef={fundsRef}>
-                                    <ProductFunds
-                                        funds={funds}
-                                        product={product}
-                                        vouchers={vouchers}
-                                        payouts={payouts}
-                                    />
-                                </PaneGroupPanel>
+                                {product.funds.length > 0 && (
+                                    <PaneGroupPanel
+                                        title={translate('product.labels.funds_card_title')}
+                                        elRef={fundsRef}>
+                                        <ProductFunds funds={product.funds} />
+                                    </PaneGroupPanel>
+                                )}
 
                                 {provider && (
                                     <PaneGroupPanel title={translate('product.labels.provider')} openByDefault={false}>

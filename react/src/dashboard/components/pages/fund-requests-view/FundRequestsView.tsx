@@ -22,6 +22,7 @@ import ModalFundRequestAssignValidator from '../../modals/ModalFundRequestAssign
 import useEnvData from '../../../hooks/useEnvData';
 import BrpPersonCard from '../../elements/brp-person/BrpPersonCard';
 import useTranslate from '../../../hooks/useTranslate';
+import { getDateCriterionHint } from '../../../helpers/fundCriteria';
 import usePushApiError from '../../../hooks/usePushApiError';
 import ModalApproveFundRequest from '../../modals/ModalApproveFundRequest';
 import Note from '../../../props/models/Note';
@@ -134,7 +135,13 @@ export default function FundRequestsView() {
             !fundRequest.replaced &&
             activeOrganization.permissions.includes(Permission.VALIDATE_RECORDS);
 
-        fundRequest.fund.criteria = fundRequest.fund.criteria.map((criterion) => {
+        const criteria = fundRequest.fund.criteria.map((criterion) => {
+            const hint = getDateCriterionHint(criterion, translate);
+
+            if (hint) {
+                return { ...criterion, description: `${criterion.record_type.name} (${hint})` };
+            }
+
             const operators = {
                 '>': 'moet meer dan',
                 '>=': 'more or equal',
@@ -181,6 +188,7 @@ export default function FundRequestsView() {
 
         return {
             ...fundRequest,
+            fund: { ...fundRequest.fund, criteria },
 
             record_has_clarifications: records.filter((record) => record.clarifications?.length),
             record_groups: sortBy(recordGroups, 'order'),
@@ -201,7 +209,7 @@ export default function FundRequestsView() {
                 !isExpired &&
                 ((isPending && isAssigned) || canUndoDisregard || (isDisregarded && fundRequest.replaced)),
         };
-    }, [activeOrganization, authIdentity?.address, fundRequest, isValidatorsSupervisor]);
+    }, [activeOrganization, authIdentity?.address, fundRequest, isValidatorsSupervisor, translate]);
 
     const updateNotesRef = useRef<() => void>(null);
     const fetchEmailsRef = useRef<() => void>(null);
