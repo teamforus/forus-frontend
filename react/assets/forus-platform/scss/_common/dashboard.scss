@@ -118,13 +118,13 @@
 @use 'blocks/block-email-confirmed.scss';
 @use 'blocks/block-charts.scss';
 @use 'blocks/block-compact-datalist.scss';
+@use 'blocks/block-pass-summary.scss';
 @use 'blocks/block-user_emails.scss';
 
 // card-blocks
 @use 'card-blocks/card-block-table.scss';
 @use 'card-blocks/card-block-listing.scss';
 @use 'card-blocks/card-block-keyvalue.scss';
-@use 'card-blocks/card-block-fund.scss';
 @use 'card-blocks/card-block-provider.scss';
 @use 'card-blocks/card-block-notes.scss';
 @use 'card-blocks/card-block-financial.scss';
@@ -164,6 +164,7 @@
 @use 'select-controls/select-control-country-codes';
 @use 'select-controls/select-control-funds';
 @use 'select-controls/select-control-organizations';
+@use 'select-controls/select-control-products';
 @use 'select-controls/select-control-card-header';
 @use 'select-controls/select-control-filter-panel';
 

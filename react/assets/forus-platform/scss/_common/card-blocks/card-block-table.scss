@@ -1,3 +1,33 @@
 .card-block.card-block-table {
     margin: -20px;
+
+    &.card-block-table-inset {
+        margin: 0;
+
+        .table-wrapper {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: clip;
+
+            table.table {
+                tr {
+                    th:not(.table-th-actions),
+                    td {
+                        padding-inline: 10px;
+                    }
+
+                    td {
+                        padding-block: 8px;
+
+                        &.td-wrap {
+                            min-width: 140px;
+                            white-space: normal;
+                            overflow-wrap: anywhere;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
