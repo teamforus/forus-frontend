@@ -766,7 +766,6 @@ export default {
             start: 'START',
             end: 'EIND',
             break: 'Pauze',
-            not_specified: 'Niet ingevuld',
             description: 'Omschrijving',
         },
         tooltips: {
@@ -785,10 +784,6 @@ export default {
         buttons: {
             cancel: 'Annuleren',
             create: 'Bevestigen',
-            save_location: 'Vestiging opslaan',
-            add_location: 'Voeg nog een vestiging toe',
-            edit_location: 'Wijzigen',
-            delete_location: 'Verwijderen',
             add_employee: 'Toevoegen',
         },
     },
@@ -978,227 +973,68 @@ export default {
     sign_up_provider: {
         header: {
             main_header: 'Aanmelden als aanbieder',
-            go_back: 'Terug',
-            title_step_1: 'Welkom',
-            subtitle_step_1:
-                'Meld uw organisatie aan door dit formulier in te vullen. Als aanbieder plaatst u aanbod en ontvangt u betalingen. Het invullen duurt ongeveer 15 minuten.',
-            title_step_1_paragrah_1: 'Hoe werkt het?',
-            subtitle_step_1_point_1: 'Doorloop de stappen in het aanmeldformulier.',
-            subtitle_step_1_point_2: 'Hierna komt u in de beheeromgeving. Plaats hier uw aanbod.',
-            subtitle_step_1_point_3:
-                'Gebruik de Me-app om betalingen te ontvangen. Deze app downloadt u in de volgende stappen.',
-            title_step_1_paragrah_2: 'Heeft u al een account?',
-            subtitle_step_1_paragrah_2: 'of rechts bovenin om in te loggen met een bestaand account.',
-            title_step_1_paragrah_3: 'Hulp nodig?',
-            subtitle_step_1_paragrah_3: 'Klik op het vraagteken rechtsonder in beeld. Hiermee opent u de helpdesk.',
-            title_step_2: 'Benodigdheden',
-            subtitle_step_2:
-                'U gaat de me app gebruiken om betalingen te ontvangen. In de volgende stap downloadt u de app. Aan het gebruik van de app zijn geen kosten verbonden. <br/><br/>' +
-                'De Me app is beschikbaar voor Android en iOS telefoons en tablets.<br/><br/>' +
-                'U heeft nodig:<br/><br/>' +
-                '<ul>' +
-                '<li>Mobiele telefoon of tablet met camera en internet</li>' +
-                '<li>Bedrijfsgegevens van uw organisatie (contactgegevens, KvK en IBAN nummer)</li>' +
-                '</ul>',
-            title_step_3: 'Me-app downloaden',
-            subtitle_step_3: '',
-            title_step_3_mail: 'Op een later moment de Me-app installeren',
-            title_step_3_mail_mobile: 'Maak een account aan',
+            title_step_1: 'Welkom bij Forus',
+            title_step_2: 'Wat heeft u nodig?',
+            title_step_3: 'Maak een account aan',
             title_step_4: 'Kies of maak een organisatie',
             subtitle_step_4:
                 'Aan uw e-mailadres zijn de volgende organisaties gekoppeld. Kies een bestaande organisatie of voeg een nieuwe organisatie toe.',
             title_step_5: 'Maak een organisatie aan',
             subtitle_step_5:
                 'Om deel te kunnen nemen gaat u een organisatie aanmaken. Vul hieronder de gegevens van uw organisatie in. Na aanmelding ontvangt u de betalingen automatisch op uw rekening, hier hoeft u verder niets voor te doen.',
-            title_step_6: 'Voeg uw vestiging(en) toe',
-            subtitle_step_6:
-                'Heeft uw organisatie meerdere vestigingen? Dan kunt u deze toevoegen. De vestigingen worden op een kaart op de webwinkel getoond.',
             title_step_7: 'Voeg medewerkers toe',
             subtitle_step_7:
-                'Heeft u medewerkers in dienst? U kunt deze medewerkers toevoegen zodat u niet afhankelijk bent van één kassa app. De medewerkers kunnen vervolgens ook betalingen verrichten met de Me-app. U heeft een overzicht van alle transacties op uw aanbieders webomgeving.' +
+                'Heeft u medewerkers in dienst? U kunt deze medewerkers toevoegen zodat u niet afhankelijk bent van één kassa app. De medewerkers kunnen vervolgens ook betalingen verrichten met de app Forus Aanbieder. U heeft een overzicht van alle transacties op uw aanbieders webomgeving.' +
                 '<br/><br/>' +
                 'Er wordt een uitnodiging met instructies verstuurd naar de e-mailadressen die u hieronder invult. Als u geen medewerkers wilt toevoegen kunt u deze stap overslaan.',
-            title_step_8: 'Meld u aan voor de regelingen',
-            subtitle_step_8:
-                'Meld u aan voor de regelingen. Uw aanvraag wordt zo spoedig mogelijk behandeld. U ontvangt hierover per e-mail een bevestiging.',
-
-            title_step_9: 'Organisatie aangemaakt',
-            top_title_step_9: 'Uw organisatie is aangemaakt',
-            subtitle_step_9:
-                'Heeft u zich aangemeld voor een fonds? Dan ontvangt u hier een e-mail van zodra uw aanmelding is behandeld. U kunt de status van uw aanmelding ook op uw aanbieders webomgeving volgen.',
-
-            title_step_9_mobile: 'Organisatie aangemaakt',
-            top_title_step_9_mobile: 'Uw organisatie is aangemaakt',
-            subtitle_step_9_mobile:
-                'Heeft u zich aangemeld voor een fonds? Dan ontvangt u hier een e-mail van zodra uw aanmelding is behandeld. U kunt de status van uw aanmelding ook op uw aanbieders webomgeving volgen.<br><br>Om betalingen te verichten heeft u de Me-app nodig. Download de app en meld u aan met uw e-mailadres:\n',
-            download_step_9_mobile: 'Applicatie downloaden',
-
-            title_step_10: 'Test betaling',
-            subtitle_step_10:
-                'Bijna klaar! Tot slot, oefen alvast hoe een betaling tussen u en een inwoner werkt. Scan onderstaande QR-code met de app en doe een test betaling.',
-            title_step_11: 'De test betaling is gelukt!',
-            top_title_step_11: 'De test betaling is gelukt!',
-            subtitle_step_11:
-                'Op dezelfde manier kunt u betalingen van klanten ontvangen. Met deze app scant u de QR-code van de klant.<br/><br/>' +
-                'Het bedrag wordt direct naar u overgemaakt en staat binnen drie werkdagen op uw rekening.',
         },
-        meapp_header: {
-            title_step_1: 'Installeer Me',
-            subtitle_step_1:
-                'Om betalingen te ontvangen heeft u een app nodig. Een transactie doet u door een QR-code te scannen en een bedrag in te vullen.',
-            title_step_2: 'Profiel aanmaken',
-            subtitle_step_2:
-                'Een persoonlijk profiel is nodig om betalingen te ontvangen. Later is het mogelijk om meerdere medewerkers toe te voegen.',
-            title_step_3: 'Stel de app <i>Me</i> in op uw telefoon',
-            subtitle_step_3:
-                'U heeft zojuist een profiel aangemaakt, daarom kunt u klikken op: ‘Ik heb een profiel’. Het instellen van uw profiel op de mobiele applicatie gebeurt door het invullen van een autorisatie code.',
-            top_title_step_3: 'Gebruik Me',
-            top_subtitle_step_3: 'Rond de installatie af door gebruik te maken van <i>Me</i>',
-            title_step_4: 'Het is gelukt! Het profiel van de organisatie is gekoppeld aan <i>Me</i>.',
-            subtitle_step_4: '',
-            top_title_step_4: 'Gebruik Me',
-            top_subtitle_step_4: 'Rond de installatie af door gebruik te maken van <i>Me</i>',
-            title_step_5: 'Het is gelukt om een profiel aan te maken',
-            subtitle_step_5:
-                'Als u deel uit maakt van een organisatie, vraag de beheerder van uw organisatie om u toe te voegen als medewerker.',
+        general: {
+            description:
+                'Als aanbieder bij Forus kunt u uw producten, diensten en activiteiten aanbieden aan mensen met een pas, voucher of tegoed. Denk aan een stadspas, witgoedregeling, mantelzorgcompliment of kerstpakket.',
+            options_title: 'Wat kunt u als aanbieder?',
+            options_1: 'Meedoen aan regelingen van gemeenten, bedrijven en andere organisaties.',
+            options_2: 'Uw producten, diensten en activiteiten promoten.',
+            options_3: 'Passen en vouchers scannen en betalingen ontvangen.',
+            options_4: 'Uw aanbod, medewerkers, betalingen en uitbetalingen beheren.',
+            how_title: 'Hoe werkt het?',
+            how_description:
+                'Maak een account aan en meld uw organisatie aan. Daarna kunt u in de beheeromgeving uw gegevens aanvullen, uw aanbod plaatsen, medewerkers toevoegen en u aanmelden voor regelingen die bij uw organisatie passen.',
+            account_title: 'Heeft u al een account?',
+            account_link: 'Log in',
+            account_description: 'met uw bestaande account.',
+            help_title: 'Hulp nodig?',
+            help_before: 'Bekijk het',
+            help_link: 'helpcentrum',
+            help_after: 'of neem contact op met de helpdesk.',
+            phone_label: 'Telefoon',
+            email_label: 'E-mail',
+        },
+        requirements: {
+            description: 'Houd de volgende gegevens bij de hand om uw organisatie aan te melden.',
+            options_1: 'Het KvK-nummer van uw organisatie.',
+            options_2: 'De contactgegevens van uw organisatie.',
+            options_3: 'Het IBAN waarop u betalingen wilt ontvangen.',
+            scan_title: 'Passen en vouchers scannen',
+            scan_description:
+                'Na uw aanmelding kunt u de app Forus Aanbieder downloaden op uw smartphone. Met deze app kunt u passen en vouchers scannen en betalingen ontvangen.',
         },
         labels: {
-            mail: 'Persoonlijk E-mailadres',
-            mail_confirmation: 'Herhaal persoonlijk E-mailadres',
-            name: 'Voornaam',
-            lastname: 'Achternaam',
-            bank_confirmation: 'Herhaal IBAN-nummer',
-            bank: 'IBAN-nummber',
-            smartphone: 'Smartphone met camera',
-            phone_number: 'Uw Telefoonnummer',
-            email: 'Uw e-mailadres',
-            organization_email: 'E-mailadres van uw organisatie',
-            organization_iban: 'IBAN nummer van uw organisatie',
-            room: 'Kamer van Koophandel nummer',
-            vat: 'BTW-Nummer',
-            employee_emails: 'E-mailadressen van uw kassa medewerkers (optioneel)',
-            mobile_number: 'Vul uw mobiele telefoonnummer in',
             email_sent_title: 'Controleer uw e-mail',
             email_sent_description: 'We hebben een e-mail gestuurd naar',
             email_sent_description_end: 'Open de e-mail en volg de link om verder te gaan.',
         },
         buttons: {
-            go_step_2: 'Ga verder naar stap 2',
             back: 'Vorige stap',
             next: 'Volgende stap',
-            reload_qr: 'Herlaad de code.',
-            login: 'Login',
-            skip: 'Overslaan',
-            skip_to_dashboard: 'Sla over en ga naar dashboard >',
-            organization_add: 'Organisatie toevoegen',
-            go_test_screen: 'Doe een test betaling!',
             go_to_dashboard: 'Ga naar uw dashboard',
-            join: 'Aanmelden',
-            select_all: 'Selecteer alles',
-            deselect_all: 'Deselecteer alles',
-        },
-        step: {
-            step_1: 'Stap 1',
-            step_2: 'Stap 2',
-            step_3: 'Stap 3',
-            step_4: 'Stap 4',
-            step_5: 'Stap 5',
-            step_6: 'Stap 6',
-            step_7: 'Stap 7',
-        },
-        download: {
-            ios: 'Download Me voor iOS',
-            android: 'Download Me voor Android',
-            already_have_app: 'DE APP IS NU AAN HET DOWNLOADEN. / DE APP IS GEINSTALLEERD.',
-            url_text: 'Download de app <i>Me</i> op uw mobiele telefoon via de link:',
-            url_address: 'www.forus.io/DL',
-            title: 'De app installeren',
-            description:
-                "De app is beschikbaar voor iOS en Android telefoons. Vul uw telefoonnummer in om een download link via SMS te ontvangen of ga op uw telefoon naar <a href='www.forus.io/DL' target='_blank'>www.forus.io/DL</a>",
-            download_link: 'Verstuur sms',
-            no_link_received_email:
-                'Geen e-mailbericht ontvangen? Controleer het ingevulde e-mailadres of ga via uw telefoon naar',
-            no_link_received_sms:
-                'Geen SMS ontvangen? Controleer het ingevulde telefoonnummer of ga via uw telefoon naar',
-            cannot_receive_sms: 'Kunt u geen SMS ontvangen? Ga op uw telefoon of tablet naar:',
-            cannot_install_app: 'Op dit moment geen mogelijkheid om de app te installeren?',
-        },
-        filters: {
-            labels: {
-                organizations: 'Organisaties',
-                tags: 'Labels',
-            },
-            options: {
-                all_organizations: 'Alle organisaties',
-                all_labels: 'Alle labels',
-            },
-        },
-        qr_code: {
-            title: 'Scan de QR-code om verder te gaan',
-            description: [
-                '1. Open de link',
-                '2. Installeer de app',
-                '3. Open de app en meld u aan',
-                '4. Druk op QR om de scanner te openen',
-                '5. Scan de QR-code die rechts wordt weergegeven',
-            ].join('<br>'),
         },
         app_instruction: {
-            step_1: 'Open <i>Me</i>',
-            step_2: 'Ik heb al een profiel',
-            step_3: 'Inloggen met Autorisatie code',
-            no_app: 'Ik kan nu nog geen app gebruiken >',
             create_profile: 'Bevestigen',
         },
         no_app: {
-            enter_email: 'U heeft de Me-app nodig om betalingen te ontvangen.',
+            enter_email: 'Vul uw e-mailadres in',
             instructions:
-                'Op dit moment niet de app installeren? Het is mogelijk om met uw e-mailadres een account aan te maken. U installeert de Me-app op een later moment zodat u betalingen kunt ontvangen.',
-            continue_app: 'Ga toch verder met de app >',
-        },
-        app_header: {
-            title: 'Vul de code in op het invoerveld',
-            subtitle:
-                'De code is te vinden in de mobiele applicatie, volg de bovenstaande stappen op om de code te kunnen aflezen.',
-        },
-        login: {
-            title: 'Heeft u al een profiel aan gemaakt in <i>Me</i>?',
-            description:
-                'Waneer u al een profiel heeft aangemaakt, biedt de onderstaande knop de mogelijkheid om direct in te loggen op dit profiel.',
-            qr_description: 'Scan deze QR-code met de app <i>Me</i> als u al een profiel heeft aangemaakt.',
-        },
-        open_pc: {
-            title: 'Deze pagina is niet mobiel te benaderen.',
-            description: 'Aanmelden voor een fonds is alleen mogelijk via onze website op een vaste computer.',
-        },
-        sms: {
-            body: 'Download Me makkelijk via de link: https://www.forus.io/DL',
-            title: 'Download <i>Me</i> op uw mobiele telefoon',
-            description:
-                'Vul uw telefoonnummer in het onderstaande invoerveld om een sms te ontvangen met de download link.',
-            subdescription:
-                'Krijgt u geen sms dan kunt u <i>Me</i> downloaden via de link <b>www.forus.io/DL</b> op uw mobiele telefoon.',
-            sent: 'Een sms-bericht is verstuurd.',
-            sent_description:
-                'Heeft u geen bericht ontvangen? Download <i>Me</i> via de link <b>www.forus.io/DL</b> op uw mobiele telefoon.',
-            button: {
-                send: 'Versturen',
-            },
-            error: {
-                try_later: 'Probeer later nog eens.',
-            },
-        },
-        employee: {
-            labels: {
-                employee_add_header: 'Bevestig uitnodiging',
-                employee_add_message:
-                    "Wilt u medewerker met het e-mailadres <strong class='text-primary'>{{email}}</strong> uitnodigen? <br>Deze medewerker zal hier over een e-mail ontvangen.",
-                accept: 'Bevestigen',
-                cancel: 'Annuleer',
-            },
-        },
-        funds: {
-            title: 'Fondsen',
+                'Met dit e-mailadres maakt u een account aan. U ontvangt een e-mail met een link om verder te gaan.',
         },
     },
     sign_up_sponsor: {

@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import useEnvData from '../../../hooks/useEnvData';
 import useCmsPage from './hooks/useCmsPage';
 import useAssetUrl from '../../../hooks/useAssetUrl';
 import useAppConfigs from '../../../hooks/useAppConfigs';
@@ -11,7 +10,6 @@ import { shouldShowCmsPageDefaultContent } from './helpers/cmsPage';
 
 export default function ProvidersSignUp() {
     const page = useCmsPage('provider');
-    const envData = useEnvData();
     const translate = useTranslate();
     const appConfigs = useAppConfigs();
 
@@ -24,16 +22,6 @@ export default function ProvidersSignUp() {
     const providerSignUpUrl = useMemo(() => {
         return appConfigs?.fronts.url_provider_sign_up || '';
     }, [appConfigs?.fronts.url_provider_sign_up]);
-
-    const signUpUrlParams = useMemo(() => {
-        const params = envData.config?.provider_sign_up_filters || {};
-        const paramKeys = Object.keys(params);
-
-        return [
-            paramKeys.length > 0 ? '?' : '',
-            paramKeys.map((key) => encodeURIComponent(key) + '=' + encodeURIComponent(params[key])).join('&'),
-        ].join('');
-    }, [envData.config?.provider_sign_up_filters]);
 
     if (!page) {
         return null;
@@ -59,7 +47,7 @@ export default function ProvidersSignUp() {
                                         <p>
                                             <a
                                                 className="button button-primary-outline"
-                                                href={providerSignUpUrl + signUpUrlParams}
+                                                href={providerSignUpUrl}
                                                 target="_self">
                                                 {translate('provider_sign_up.button.register')}
                                                 <em className="mdi mdi-arrow-right icon-right" aria-hidden="true" />
