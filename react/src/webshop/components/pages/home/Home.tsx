@@ -20,6 +20,7 @@ import BlockProductCategories from '../../elements/block-product-categories/Bloc
 import RandomProductsBlock from './elements/RandomProductsBlock';
 import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
 import Label from '../../elements/label/Label';
+import useEmailSetupModal from './hooks/useEmailSetupModal';
 
 export default function Home() {
     const envData = useEnvData();
@@ -44,6 +45,8 @@ export default function Home() {
     const stateParams = useStateParams<{
         session_expired?: boolean;
     }>();
+
+    useEmailSetupModal();
 
     const fetchFunds = useCallback(() => {
         setProgress(0);

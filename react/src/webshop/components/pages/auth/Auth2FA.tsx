@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useState } from 'react';
 import useAuthIdentity2FAState from '../../../hooks/useAuthIdentity2FAState';
 import useAssetUrl from '../../../hooks/useAssetUrl';
 import { useNavigate } from 'react-router';
-import { getStateRouteUrl } from '../../../modules/state_router/Router';
+import { getStateRouteUrl, useStateParams } from '../../../modules/state_router/Router';
 import BlockAuth2FAInfoBox from '../../elements/block-auth-2fa-info-box/BlockAuth2FAInfoBox';
 import Modal2FASetup from '../../modals/Modal2FASetup';
 import useOpenModal from '../../../../dashboard/hooks/useOpenModal';
@@ -12,21 +12,25 @@ import useTranslate from '../../../../dashboard/hooks/useTranslate';
 import { WebshopRoutes } from '../../../modules/state_router/RouterBuilder';
 
 export default function Auth2FA() {
-    const openModal = useOpenModal();
     const assetUrl = useAssetUrl();
     const navigate = useNavigate();
+    const openModal = useOpenModal();
     const translate = useTranslate();
+    const auth2FAState = useAuthIdentity2FAState();
+    const { emailSetup, homeSearch } = useStateParams<{ emailSetup?: boolean; homeSearch?: string }>();
 
     const [step, setStep] = useState(null);
     const [paneHidden, setPaneHidden] = useState(null);
-    const auth2FAState = useAuthIdentity2FAState();
 
     const [providerTypes, setProviderTypes] =
         useState<Array<{ type: 'phone' | 'authenticator'; title: string; subtitle: string }>>(null);
 
     const goDashboard = useCallback(() => {
-        return navigate(getStateRouteUrl(WebshopRoutes.HOME));
-    }, [navigate]);
+        return navigate(
+            { pathname: getStateRouteUrl(WebshopRoutes.HOME), search: emailSetup ? homeSearch : '' },
+            { replace: emailSetup, state: { emailSetup } },
+        );
+    }, [emailSetup, homeSearch, navigate]);
 
     const hidePane = useCallback(() => {
         setPaneHidden(true);

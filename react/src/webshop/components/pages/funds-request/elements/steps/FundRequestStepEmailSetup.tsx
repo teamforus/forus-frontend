@@ -1,9 +1,7 @@
-import React, { Fragment, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, useMemo, useState } from 'react';
 import UIControlText from '../../../../../../dashboard/components/elements/forms/ui-controls/UIControlText';
 import FormError from '../../../../../../dashboard/components/elements/forms/errors/FormError';
 import Fund from '../../../../../props/models/Fund';
-import useFormBuilder from '../../../../../../dashboard/hooks/useFormBuilder';
-import { useIdentityEmailsService } from '../../../../../../dashboard/services/IdentityEmailService';
 import useTranslate from '../../../../../../dashboard/hooks/useTranslate';
 import FundRequestGoBackButton from '../FundRequestGoBackButton';
 import { clickOnKeyEnter } from '../../../../../../dashboard/helpers/wcag';
@@ -11,6 +9,7 @@ import TranslateHtml from '../../../../../../dashboard/components/elements/trans
 import EmailProviderLink from '../../../../../../dashboard/components/pages/auth/elements/EmailProviderLink';
 import useAssetUrl from '../../../../../hooks/useAssetUrl';
 import useAppConfigs from '../../../../../hooks/useAppConfigs';
+import useEmailSetup from '../../../../../hooks/useEmailSetup';
 import SignUpFooter from '../../../../elements/sign-up/SignUpFooter';
 import BindLinksInside from '../../../../elements/bind-links-inside/BindLinksInside';
 import { useStateHref } from '../../../../../modules/state_router/Router';
@@ -32,51 +31,20 @@ export default function FundRequestStepEmailSetup({
     bsnWarning: React.ReactElement;
 }) {
     const assetUrl = useAssetUrl();
-    const appConfigs = useAppConfigs();
-
     const translate = useTranslate();
-    const identityEmailsService = useIdentityEmailsService();
-
-    const termsUrl = useStateHref(WebshopRoutes.TERMS_AND_CONDITIONS);
+    const appConfigs = useAppConfigs();
     const privacyUrl = useStateHref(WebshopRoutes.PRIVACY);
+    const termsUrl = useStateHref(WebshopRoutes.TERMS_AND_CONDITIONS);
 
     const [skipEmail, setSkipEmail] = useState(false);
-    const [emailSubmitted, setEmailSubmitted] = useState(false);
-    const [disableSubmitBtn, setDisableSubmitBtn] = useState(false);
-    const emailSetupRequired = useMemo(() => fund?.email_required, [fund?.email_required]);
 
-    const hasPrivacy = useMemo(() => {
-        return appConfigs?.show_privacy_checkbox && appConfigs?.pages.privacy;
-    }, [appConfigs]);
+    const emailSetupRequired = useMemo(() => {
+        return fund?.email_required;
+    }, [fund?.email_required]);
 
-    const hasTerms = useMemo(() => {
-        return appConfigs?.show_terms_checkbox && appConfigs?.pages.terms_and_conditions;
-    }, [appConfigs]);
-
-    const emailForm = useFormBuilder<{ email: string; privacy: boolean; terms: boolean }>(
-        {
-            email: ``,
-            privacy: false,
-            terms: false,
-        },
-        (values) => {
-            identityEmailsService
-                .store(values.email, { target: `fundRequest-${fund.id}` })
-                .then(() => setEmailSubmitted(true))
-                .catch((res) => {
-                    emailForm.setErrors(res.status === 429 ? { email: [res.data.message] } : res.data.errors);
-                })
-                .finally(() => emailForm.setIsLocked(false));
-        },
+    const { emailForm, emailSubmitted, disableSubmitBtn, hasPrivacy, hasTerms } = useEmailSetup(
+        `fundRequest-${fund.id}`,
     );
-
-    useEffect(() => {
-        if ((!emailForm?.values?.privacy && hasPrivacy) || (!emailForm?.values?.terms && hasTerms)) {
-            setDisableSubmitBtn(true);
-        } else {
-            setDisableSubmitBtn(false);
-        }
-    }, [emailForm?.values?.privacy, emailForm?.values?.terms, hasPrivacy, hasTerms]);
 
     return (
         <Fragment>
