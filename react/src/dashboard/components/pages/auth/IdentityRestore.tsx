@@ -37,13 +37,7 @@ export default function IdentityRestore({ confirmation = false }: { confirmation
             }
 
             if (target[0] == targetNewSignup) {
-                navigate(
-                    getStateRouteUrl(DashboardRoutes.SIGN_UP, {
-                        organization_id: target[1] || undefined,
-                        fund_id: target[2] || undefined,
-                        tag: target[3] || undefined,
-                    }),
-                );
+                navigate(getStateRouteUrl(DashboardRoutes.SIGN_UP));
                 return true;
             }
 

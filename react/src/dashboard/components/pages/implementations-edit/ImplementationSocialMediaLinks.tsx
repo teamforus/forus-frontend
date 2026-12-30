@@ -18,6 +18,7 @@ import useFilterNext from '../../../modules/filter_next/useFilterNext';
 import { NumberParam } from 'use-query-params';
 import { useParams } from 'react-router';
 import usePushApiError from '../../../hooks/usePushApiError';
+import SocialMediaIcon from '../../elements/social-media-icon/SocialMediaIcon';
 import TableRowActions from '../../elements/tables/TableRowActions';
 import ImplementationsRootBreadcrumbs from '../implementations/elements/ImplementationsRootBreadcrumbs';
 import { DashboardRoutes } from '../../../modules/state_router/RouterBuilder';
@@ -197,7 +198,9 @@ export default function ImplementationSocialMediaLinks() {
                     {socialMedias?.data?.map((socialMedia) => (
                         <tr key={socialMedia.id}>
                             <td className="td-narrow">
-                                <div className={`td-icon text-dark mdi mdi-${socialMedia.type}`} />
+                                <div className="td-icon text-dark">
+                                    <SocialMediaIcon type={socialMedia.type} />
+                                </div>
                             </td>
                             <td>{socialMedia.type_locale}</td>
                             <td>{socialMedia.url}</td>

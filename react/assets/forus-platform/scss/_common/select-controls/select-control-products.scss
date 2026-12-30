@@ -1,0 +1,57 @@
+@use '../includes/helpers';
+
+.select-control-product {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr) fit-content(40%);
+    align-items: center;
+    gap: 10px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+
+    .select-control-product-photo {
+        display: block;
+        width: 36px;
+        height: 36px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius);
+        object-fit: cover;
+    }
+
+    .select-control-product-details {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .select-control-product-name {
+        font-weight: 600;
+        @include helpers.ellipsis_inline();
+    }
+
+    .select-control-product-id {
+        font: 700 12px/16px var(--base-font);
+        color: #646f79;
+    }
+
+    .select-control-product-price {
+        font-weight: 700;
+        text-align: right;
+    }
+}
+
+.select-control .select-control-input .select-control-search:has(.select-control-product) {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+
+    .select-control-search-placeholder {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .select-control-icon {
+        position: static;
+        height: auto;
+        padding: 0;
+    }
+}

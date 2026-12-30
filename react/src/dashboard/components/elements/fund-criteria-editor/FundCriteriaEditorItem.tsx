@@ -14,9 +14,11 @@ import CheckboxControl from '../forms/controls/CheckboxControl';
 import { uniqueId } from 'lodash';
 import useTranslate from '../../../hooks/useTranslate';
 import { currencyFormat } from '../../../helpers/string';
-import { dateFormat, dateParse } from '../../../helpers/dates';
+import { dateFormat, parseRecordDate } from '../../../helpers/dates';
 import classNames from 'classnames';
 import FormGroup from '../forms/elements/FormGroup';
+import FormPane from '../forms/elements/FormPane';
+import FormPaneContainer from '../forms/elements/FormPaneContainer';
 import FormError from '../forms/errors/FormError';
 
 type Operators = '<' | '<=' | '>' | '>=' | '!=' | '=' | '*';
@@ -27,7 +29,6 @@ export default function FundCriteriaEditorItem({
     criterion,
     isEditable,
     recordTypes,
-    setCriterion,
     onDeleteCriteria,
     saveCriterionRef = null,
     isNew = false,
@@ -39,9 +40,8 @@ export default function FundCriteriaEditorItem({
     criterion: FundCriterion;
     isEditable: boolean;
     recordTypes: Array<Partial<RecordType>>;
-    setCriterion: (criteria: Partial<FundCriterion>) => void;
     onDeleteCriteria: (criterion: Partial<FundCriterion>) => void;
-    saveCriterionRef?: React.MutableRefObject<() => Promise<boolean>>;
+    saveCriterionRef?: React.RefObject<() => Promise<FundCriterion | null>>;
     isNew: boolean;
     isEditing: boolean;
     setIsEditing: (editing: boolean) => void;
@@ -56,6 +56,10 @@ export default function FundCriteriaEditorItem({
     const [blockId] = useState<string>(uniqueId('criteria_editor_item_'));
     const [operators, setOperators] = useState<{ [key: string]: Operators }>(null);
     const [validations, setValidations] = useState<object>(null);
+
+    const [compareAsCompletedYears, setCompareAsCompletedYears] = useState(
+        criterion.compare_as_completed_years ?? false,
+    );
 
     const [recordType, setRecordType] = useState<Partial<RecordType>>(
         recordTypes?.find((type) => type.key == criterion?.record_type?.key) || recordTypes[0],
@@ -89,34 +93,34 @@ export default function FundCriteriaEditorItem({
         [fund?.id, organization?.id, fundService],
     );
 
-    const saveCriterion = useCallback((): Promise<boolean> => {
-        return new Promise((resolve) => {
-            const _criterion: Partial<FundCriterion> = {
-                id: criterion?.id,
-                operator: operators?.[recordType.key],
-                value: values?.[recordType.key],
-                min: validations?.[recordType.key]?.min,
-                max: validations?.[recordType.key]?.max,
-                label,
-                optional,
-                show_attachment: showAttachments,
-                record_type_key: recordType?.key,
-                ...criterionTexts,
-            };
+    const saveCriterion = useCallback(() => {
+        const data: FundCriterion = {
+            ...criterion,
+            operator: operators?.[recordType.key],
+            compare_as_completed_years: compareAsCompletedYears,
+            value: recordType.type === 'date' && operators?.[recordType.key] === '*' ? null : values?.[recordType.key],
+            min: validations?.[recordType.key]?.min,
+            max: validations?.[recordType.key]?.max,
+            label,
+            optional,
+            show_attachment: showAttachments,
+            record_type_key: recordType?.key,
+            record_type: recordType as RecordType,
+            ...criterionTexts,
+        };
 
-            validateCriteria({ ..._criterion })
-                .then(() => {
-                    setCriterion({ ..._criterion, record_type: { ...recordType } as RecordType });
-                    resolve(true);
-                    setErrors(null);
-                })
-                .catch((err: ResponseError) => {
-                    resolve(false);
-                    setErrors(err.data.errors);
-                });
-        });
+        return validateCriteria(data)
+            .then(() => {
+                setErrors(null);
+                return data;
+            })
+            .catch((err: ResponseError) => {
+                setErrors(err.data.errors);
+                return null;
+            });
     }, [
-        criterion?.id,
+        criterion,
+        compareAsCompletedYears,
         operators,
         recordType,
         values,
@@ -126,13 +130,13 @@ export default function FundCriteriaEditorItem({
         showAttachments,
         criterionTexts,
         validateCriteria,
-        setCriterion,
     ]);
 
     const defaultTitle = useMemo(() => {
         const currencyTypes = ['net_worth', 'base_salary', 'income_level'];
         const operator = operators?.[recordType.key] || '';
-        const value = values?.[recordType.key] || null;
+        const value = values?.[recordType.key];
+        const hasValue = operator !== '*' && (Boolean(value) || value === 0);
 
         const operatorKeys =
             recordType.operators?.reduce((obj, operator) => {
@@ -145,13 +149,14 @@ export default function FundCriteriaEditorItem({
             ? ['Nieuwe voorwaarde']
             : [
                   recordType?.name,
-                  value ? operatorKeys[operator] : null,
-                  value ? valueFormat : null,
+                  compareAsCompletedYears ? translate('components.fund_criteria_editor_item.completed_years') : null,
+                  hasValue ? operatorKeys[operator] : null,
+                  hasValue ? String(valueFormat) : null,
                   optional ? ' (optioneel)' : null,
               ];
 
         return title.filter((item) => item).join(' ');
-    }, [operators, recordType, values, isNew, optional]);
+    }, [operators, recordType, values, isNew, optional, compareAsCompletedYears, translate]);
 
     const editDescription = useCallback(
         (criterion: FundCriterion) => {
@@ -178,7 +183,16 @@ export default function FundCriteriaEditorItem({
         [onDeleteCriteria],
     );
 
+    const setBound = (bound: 'min' | 'max', value: string | number | null) => {
+        setValidations((current) => ({
+            ...current,
+            [recordType.key]: { ...current[recordType.key], [bound]: value },
+        }));
+    };
+
     const cancelCriterion = useCallback(() => {
+        setErrors(null);
+
         if (isNew) {
             removeCriterion(criterion);
         } else {
@@ -217,7 +231,9 @@ export default function FundCriteriaEditorItem({
         setValues(preparedData.values);
         setOperators(preparedData.operators);
         setValidations(preparedData.validations);
-    }, [criterion, preparedData]);
+        setCompareAsCompletedYears(criterion.compare_as_completed_years ?? false);
+        setRecordType(recordTypes.find((type) => type.key === criterion.record_type_key) || recordTypes[0]);
+    }, [criterion, preparedData, recordTypes, isEditing]);
 
     useEffect(() => {
         setCriterionTexts({
@@ -292,8 +308,8 @@ export default function FundCriteriaEditorItem({
             </div>
 
             {isEditing && (
-                <div className="criterion-body">
-                    <div className="criterion-section">
+                <FormPaneContainer className="criterion-body">
+                    <FormPane title={translate('components.fund_criteria_editor_item.criterion')}>
                         <div className="form-group">
                             <div className="row">
                                 <div className="col col-xs-12 col-sm-4">
@@ -304,7 +320,18 @@ export default function FundCriteriaEditorItem({
                                         disabled={disabled}
                                         value={recordType}
                                         allowSearch={true}
-                                        onChange={setRecordType}
+                                        onChange={(type: Partial<RecordType>) => {
+                                            if (type.key !== recordType.key) {
+                                                setRecordType(type);
+                                                setCompareAsCompletedYears(false);
+                                                setValues({ ...values, [type.key]: type.options?.[0]?.value ?? null });
+                                                setValidations({
+                                                    ...validations,
+                                                    [type.key]: { min: null, max: null },
+                                                });
+                                                setErrors(null);
+                                            }
+                                        }}
                                         options={recordTypes}
                                     />
                                     <FormError error={errors?.['criteria.0.record_type_key']} />
@@ -329,65 +356,133 @@ export default function FundCriteriaEditorItem({
                                     </div>
                                 )}
 
-                                {recordType?.operators?.length > 0 &&
-                                    operators &&
-                                    operators[recordType.key] !== '*' && (
-                                        <div className="col col-xs-12 col-sm-4">
-                                            <label className="form-label">Waarde</label>
-                                            {!['select', 'select_number', 'bool', 'date'].includes(recordType.type) &&
-                                                operators[recordType.key] != '*' && (
+                                <div className="col col-xs-12 col-sm-4">
+                                    {recordType?.operators?.length > 0 &&
+                                        operators &&
+                                        operators[recordType.key] !== '*' && (
+                                            <div className="form-group">
+                                                <label className="form-label">Waarde</label>
+                                                {!['select', 'select_number', 'bool', 'date'].includes(
+                                                    recordType.type,
+                                                ) &&
+                                                    operators[recordType.key] != '*' && (
+                                                        <input
+                                                            className={classNames(
+                                                                'form-control',
+                                                                disabled && 'disabled',
+                                                            )}
+                                                            type="text"
+                                                            placeholder="Waarde"
+                                                            defaultValue={values[recordType.key]}
+                                                            disabled={disabled}
+                                                            onChange={(e) => {
+                                                                values[recordType.key] = e.target.value;
+                                                                setValues({ ...values });
+                                                            }}
+                                                        />
+                                                    )}
+
+                                                {['select', 'select_number', 'bool'].includes(recordType.type) &&
+                                                    operators[recordType.key] != '*' && (
+                                                        <SelectControl
+                                                            className={classNames(disabled && 'disabled')}
+                                                            placeholder="Verhouding"
+                                                            allowSearch={false}
+                                                            propKey={'value'}
+                                                            value={values[recordType.key]}
+                                                            options={recordType.options}
+                                                            disabled={disabled}
+                                                            onChange={(value: string) => {
+                                                                values[recordType.key] = value;
+                                                                setValues({ ...values });
+                                                            }}
+                                                        />
+                                                    )}
+
+                                                {recordType.type === 'date' && compareAsCompletedYears && (
                                                     <input
-                                                        className={classNames('form-control', disabled && 'disabled')}
+                                                        className="form-control"
+                                                        type="number"
+                                                        min={0}
+                                                        step={1}
+                                                        placeholder={translate(
+                                                            'components.fund_criteria_editor_item.completed_years',
+                                                        )}
+                                                        disabled={disabled}
+                                                        value={values[recordType.key] ?? ''}
+                                                        onChange={(e) =>
+                                                            setValues({ ...values, [recordType.key]: e.target.value })
+                                                        }
+                                                    />
+                                                )}
+
+                                                {recordType.type === 'date' && !compareAsCompletedYears && (
+                                                    <DatePickerControl
+                                                        value={parseRecordDate(values[recordType.key])}
+                                                        placeholder={'Kies een datum'}
+                                                        disabled={disabled}
+                                                        onChange={(value: Date) => {
+                                                            setValues({
+                                                                ...values,
+                                                                [recordType.key]: dateFormat(value, 'dd-MM-yyyy'),
+                                                            });
+                                                        }}
+                                                    />
+                                                )}
+
+                                                {operators[recordType.key] == '*' && (
+                                                    <input
+                                                        className="form-control disabled"
                                                         type="text"
                                                         placeholder="Waarde"
-                                                        defaultValue={values[recordType.key]}
-                                                        disabled={disabled}
-                                                        onChange={(e) => {
-                                                            values[recordType.key] = e.target.value;
-                                                            setValues({ ...values });
-                                                        }}
+                                                        disabled={true}
                                                     />
                                                 )}
+                                                <FormError error={errors?.['criteria.0.value']} />
+                                            </div>
+                                        )}
 
-                                            {['select', 'select_number', 'bool'].includes(recordType.type) &&
-                                                operators[recordType.key] != '*' && (
-                                                    <SelectControl
-                                                        className={classNames(disabled && 'disabled')}
-                                                        placeholder="Verhouding"
-                                                        allowSearch={false}
-                                                        propKey={'value'}
-                                                        value={values[recordType.key]}
-                                                        options={recordType.options}
-                                                        disabled={disabled}
-                                                        onChange={(value: string) => {
-                                                            values[recordType.key] = value;
-                                                            setValues({ ...values });
-                                                        }}
-                                                    />
-                                                )}
-
-                                            {['date'].includes(recordType.type) && operators[recordType.key] != '*' && (
-                                                <DatePickerControl
-                                                    value={dateParse(values[recordType.key], 'dd-MM-yyyy')}
-                                                    placeholder={'Kies een datum'}
-                                                    onChange={(value: Date) => {
-                                                        values[recordType.key] = dateFormat(value, 'dd-MM-yyyy');
-                                                        setValues({ ...values });
+                                    {recordType.type === 'date' && (
+                                        <FormGroup
+                                            label={translate('components.fund_criteria_editor_item.compare_date_as')}
+                                            error={errors?.['criteria.0.compare_as_completed_years']}
+                                            input={(id) => (
+                                                <SelectControl
+                                                    id={id}
+                                                    disabled={disabled}
+                                                    allowSearch={false}
+                                                    propKey="key"
+                                                    value={compareAsCompletedYears ? 'completed_years' : 'date'}
+                                                    options={[
+                                                        {
+                                                            key: 'date',
+                                                            name: translate(
+                                                                'components.fund_criteria_editor_item.calendar_date',
+                                                            ),
+                                                        },
+                                                        {
+                                                            key: 'completed_years',
+                                                            name: translate(
+                                                                'components.fund_criteria_editor_item.completed_years',
+                                                            ),
+                                                        },
+                                                    ]}
+                                                    onChange={(mode: string) => {
+                                                        if (compareAsCompletedYears !== (mode === 'completed_years')) {
+                                                            setCompareAsCompletedYears(mode === 'completed_years');
+                                                            setValues({ ...values, [recordType.key]: null });
+                                                            setValidations({
+                                                                ...validations,
+                                                                [recordType.key]: { min: null, max: null },
+                                                            });
+                                                            setErrors(null);
+                                                        }
                                                     }}
                                                 />
                                             )}
-
-                                            {operators[recordType.key] == '*' && (
-                                                <input
-                                                    className="form-control disabled"
-                                                    type="text"
-                                                    placeholder="Waarde"
-                                                    disabled={true}
-                                                />
-                                            )}
-                                            <FormError error={errors?.['criteria.0.value']} />
-                                        </div>
+                                        />
                                     )}
+                                </div>
                             </div>
                         </div>
 
@@ -408,73 +503,68 @@ export default function FundCriteriaEditorItem({
                                 )}
                             />
                         )}
+                    </FormPane>
 
-                        {recordType?.key && (
-                            <div className="row">
-                                <div className="col flex-xs-12 form-group">
-                                    <CheckboxControl
-                                        className={classNames(disabled && 'disabled')}
-                                        id={`${blockId}_attachments`}
-                                        title={translate('components.fund_criteria_editor_item.allow_attachments')}
-                                        checked={showAttachments}
-                                        disabled={disabled}
-                                        onChange={() => setShowAttachments(!showAttachments)}
-                                    />
-                                </div>
+                    {recordType?.key && (
+                        <FormPane title={translate('components.fund_criteria_editor_item.settings')}>
+                            <CheckboxControl
+                                narrow={true}
+                                id={`${blockId}_attachments`}
+                                title={translate('components.fund_criteria_editor_item.allow_attachments')}
+                                checked={showAttachments}
+                                disabled={disabled}
+                                onChange={() => setShowAttachments(!showAttachments)}
+                            />
 
-                                <div className="col flex-xs-12 form-group">
-                                    <CheckboxControl
-                                        className={classNames('checkbox-narrow', disabled && 'disabled')}
-                                        id={`${blockId}_optional`}
-                                        checked={optional}
-                                        disabled={disabled}
-                                        title={translate('components.fund_criteria_editor_item.optional')}
-                                        onChange={() => setOptional(!optional)}
-                                    />
-                                </div>
-                            </div>
-                        )}
-                    </div>
+                            <CheckboxControl
+                                narrow={true}
+                                id={`${blockId}_optional`}
+                                checked={optional}
+                                disabled={disabled}
+                                title={translate('components.fund_criteria_editor_item.optional')}
+                                onChange={() => setOptional(!optional)}
+                            />
+                        </FormPane>
+                    )}
 
                     {recordType?.validations?.length > 0 && (
-                        <div className={'criterion-section'}>
-                            <div className="row">
-                                <div className="col col-xs-12">
-                                    <div className="criterion-subtitle">Validations</div>
-                                </div>
-                            </div>
-
+                        <FormPane title={translate('components.fund_criteria_editor_item.validation_rules')}>
                             <div className="row">
                                 <div className="col col-xs-12 col col-sm-6">
                                     {recordType.validations.includes('min') && validations && (
                                         <div className="form-group">
                                             <label className="form-label">Min</label>
-                                            {(recordType.type == 'number' || recordType.type == 'string') && (
+
+                                            {(recordType.type == 'number' ||
+                                                recordType.type == 'string' ||
+                                                compareAsCompletedYears) && (
                                                 <input
                                                     className={classNames('form-control', disabled && 'disabled')}
                                                     type="number"
                                                     placeholder="Min"
-                                                    value={validations[recordType.key]?.min || ''}
+                                                    value={validations[recordType.key]?.min ?? ''}
+                                                    min={compareAsCompletedYears ? 0 : undefined}
                                                     disabled={disabled}
                                                     onChange={(e) => {
-                                                        validations[recordType.key].min = parseInt(e.target.value);
-                                                        setValidations({ ...validations });
-                                                    }}
-                                                />
-                                            )}
-                                            {recordType.type == 'date' && (
-                                                <DatePickerControl
-                                                    value={dateParse(validations[recordType.key].min, 'dd-MM-yyyy')}
-                                                    disabled={disabled}
-                                                    onChange={(date) => {
-                                                        validations[recordType.key].min = dateFormat(
-                                                            date,
-                                                            'dd-MM-yyyy',
+                                                        const value = e.target.value;
+
+                                                        setBound(
+                                                            'min',
+                                                            compareAsCompletedYears || !value ? value : parseInt(value),
                                                         );
-                                                        setValidations({ ...validations });
                                                     }}
                                                 />
                                             )}
+
+                                            {recordType.type == 'date' && !compareAsCompletedYears && (
+                                                <DatePickerControl
+                                                    value={parseRecordDate(validations[recordType.key].min)}
+                                                    disabled={disabled}
+                                                    onChange={(date) => setBound('min', dateFormat(date, 'dd-MM-yyyy'))}
+                                                />
+                                            )}
+
+                                            <FormError error={errors?.['criteria.0.min']} />
                                         </div>
                                     )}
                                 </div>
@@ -484,32 +574,36 @@ export default function FundCriteriaEditorItem({
                                         <div className="form-group">
                                             <label className="form-label">Max</label>
 
-                                            {(recordType.type == 'number' || recordType.type == 'string') && (
+                                            {(recordType.type == 'number' ||
+                                                recordType.type == 'string' ||
+                                                compareAsCompletedYears) && (
                                                 <input
                                                     className={classNames('form-control', disabled && 'disabled')}
                                                     type="number"
                                                     placeholder="Max"
-                                                    defaultValue={validations[recordType.key]?.max || ''}
+                                                    value={validations[recordType.key]?.max ?? ''}
+                                                    min={compareAsCompletedYears ? 0 : undefined}
                                                     disabled={disabled}
                                                     onChange={(e) => {
-                                                        validations[recordType.key].max = parseInt(e.target.value);
-                                                        setValidations({ ...validations });
+                                                        const value = e.target.value;
+
+                                                        setBound(
+                                                            'max',
+                                                            compareAsCompletedYears || !value ? value : parseInt(value),
+                                                        );
                                                     }}
                                                 />
                                             )}
 
-                                            {recordType.type == 'date' && (
+                                            {recordType.type == 'date' && !compareAsCompletedYears && (
                                                 <DatePickerControl
-                                                    value={dateParse(validations[recordType.key].max, 'dd-MM-yyyy')}
-                                                    onChange={(date) => {
-                                                        validations[recordType.key].max = dateFormat(
-                                                            date,
-                                                            'dd-MM-yyyy',
-                                                        );
-                                                        setValidations({ ...validations });
-                                                    }}
+                                                    value={parseRecordDate(validations[recordType.key].max)}
+                                                    disabled={disabled}
+                                                    onChange={(date) => setBound('max', dateFormat(date, 'dd-MM-yyyy'))}
                                                 />
                                             )}
+
+                                            <FormError error={errors?.['criteria.0.max']} />
                                         </div>
                                     )}
                                 </div>
@@ -549,9 +643,9 @@ export default function FundCriteriaEditorItem({
                                     </div>
                                 )}
                             </div>
-                        </div>
+                        </FormPane>
                     )}
-                </div>
+                </FormPaneContainer>
             )}
         </div>
     );

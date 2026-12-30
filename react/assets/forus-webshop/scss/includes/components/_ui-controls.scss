@@ -242,33 +242,6 @@
             }
         }
 
-        &.ui-control-checkbox-primary {
-            padding-right: 5px;
-
-            .ui-checkbox-box {
-                background: #fbfbfb;
-                border-color: #848484;
-                width: 16px;
-                height: 16px;
-
-                .mdi {
-                    font-size: 16px;
-                    color: #ffffff;
-                }
-            }
-
-            input[type='checkbox']:checked + .ui-checkbox-label {
-                .ui-checkbox-box {
-                    background: #315efd;
-                    border-color: #315efd;
-
-                    .mdi {
-                        opacity: 1;
-                    }
-                }
-            }
-        }
-
         &.ui-control-checkbox-sm {
             padding: 5px 15px 5px 0;
 

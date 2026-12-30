@@ -29,10 +29,16 @@ export default function SelectControlOptions<T>({
     onOptionsScroll,
     isOptionSelected,
     selectedOptionId,
+    modelValue,
+    renderOption,
+    renderSelected,
     disabled,
     ariaLabelledby,
     multiline = { selected: false, options: true },
-}: SelectControlOptionsProp<T>) {
+}: SelectControlOptionsProp<T> & {
+    renderOption?: (item: T) => React.ReactNode;
+    renderSelected?: (item: T) => React.ReactNode;
+}) {
     const [controlId] = useState('select_control_' + uniqueId());
     const [menuPosition, setMenuPosition] = useState<FDPosition>('bottom');
     const input = useRef(null);
@@ -98,8 +104,9 @@ export default function SelectControlOptions<T>({
                                     selectOption={(option) => {
                                         selectOption(option);
                                         e.close();
-                                    }}
-                                />
+                                    }}>
+                                    {renderOption?.(option.raw)}
+                                </SelectControlOptionItem>
                             ))}
                         </div>
                     );
@@ -126,7 +133,11 @@ export default function SelectControlOptions<T>({
                         onClick={searchOption}
                         style={{ display: showOptions && allowSearch ? 'none' : 'flex' }}
                         aria-label={placeholderValue || placeholder}>
-                        <span className="select-control-search-placeholder">{placeholderValue || placeholder}</span>
+                        <span className="select-control-search-placeholder">
+                            {modelValue && renderSelected
+                                ? renderSelected(modelValue.raw)
+                                : placeholderValue || placeholder}
+                        </span>
                         <span className={'select-control-icon'}>
                             <em className={classNames('mdi', showOptions ? 'mdi-chevron-up' : 'mdi-chevron-down')} />
                         </span>
