@@ -16,8 +16,8 @@ export class DemoTransactionService<T = DemoTransaction> {
      */
     public prefix = '/platform/demo/transactions';
 
-    public store(): Promise<ApiResponseSingle<T>> {
-        return this.apiRequest.post(this.prefix);
+    public store(data: { organization_id?: number } = {}): Promise<ApiResponseSingle<T>> {
+        return this.apiRequest.post(this.prefix, data);
     }
 
     public update(token: string, values: object): Promise<ApiResponseSingle<T>> {
