@@ -27,6 +27,7 @@ import { useIdentityProviderAuthService } from '../../../../../dashboard/service
 import { DigiDConnection } from '../../../../services/digid/types';
 import StartOrganizations from './elements/StartOrganizations';
 import useStartDigId from '../../../../hooks/useStartDigId';
+import DecisionTree from '../../../../modules/decision_tree/DecisionTree';
 
 export default function Start() {
     const { token, signOut, setToken } = useContext(authContext);
@@ -43,39 +44,36 @@ export default function Start() {
     const privacyUrl = useStateHref(WebshopRoutes.PRIVACY);
 
     const { target } = useStateParams<{ target?: string }>();
-    const [state, setState] = useState<string>('start');
-    const [timer, setTimer] = useState(null);
-    const [loading, setLoading] = useState(false);
 
-    const [qrValue, setQrValue] = useState<{ type: 'auth_token'; value: string }>(null);
-    const [emailValue, setEmailValue] = useState(null);
-    const [tvsOrganizationId, setTvsOrganizationId] = useState<number>(null);
-    const [startDigidOnSelect, setStartDigidOnSelect] = useState(false);
-
-    const [{ reset, logout, email, digid }, setQueryParams] = useQueryParams(
+    const [{ reset, logout, email, digid, apply }, setQueryParams] = useQueryParams(
         {
             reset: BooleanParam,
             logout: BooleanParam,
             email: BooleanParam,
             digid: BooleanParam,
+            apply: BooleanParam,
         },
         {
             updateType: 'replace',
         },
     );
 
-    const { onAuthRedirect } = useAuthService();
     const digIdService = useDigiDService();
+    const { onAuthRedirect } = useAuthService();
     const identityService = useIdentityService();
     const identityProviderAuthService = useIdentityProviderAuthService();
 
+    const [timer, setTimer] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [state, setState] = useState(apply && appConfigs?.decision_tree ? 'decision_tree' : 'start');
+
+    const [emailValue, setEmailValue] = useState(null);
     const [disableSubmitBtn, setDisableSubmitBtn] = useState(false);
     const [authEmailSent, setAuthEmailSent] = useState<boolean>(false);
+    const [qrValue, setQrValue] = useState<{ type: 'auth_token'; value: string }>(null);
 
-    const signedIn = useMemo(() => !!token, [token]);
-    const authPageTitle = appConfigs?.auth_page?.title || translate('auth.title');
-    const authPageLoginTitle = appConfigs?.auth_page?.login_title || '';
-    const digidUseTvs = appConfigs?.digid_tvs;
+    const [startDigidOnSelect, setStartDigidOnSelect] = useState(false);
+    const [tvsSelection, setTvsSelection] = useState<{ organizationId: number; fundId?: number }>(null);
 
     const authOptions = useMemo(() => {
         const options = appConfigs?.auth_page?.login_options || [];
@@ -91,6 +89,8 @@ export default function Start() {
             });
     }, [appConfigs?.auth_page?.login_options, appConfigs?.digid]);
 
+    const digidUseTvs = appConfigs?.digid_tvs;
+
     const tvsActive = useMemo(() => {
         return !!digidUseTvs && authOptions.includes('digid');
     }, [authOptions, digidUseTvs]);
@@ -100,15 +100,12 @@ export default function Start() {
     }, [appConfigs?.digid_tvs_organizations, tvsActive]);
 
     const tvsOrganization = useMemo(() => {
-        if (tvsOrganizations.length === 1) {
+        if (!tvsSelection && tvsOrganizations.length === 1) {
             return tvsOrganizations[0];
         }
 
-        return tvsOrganizations.find((organization) => organization.id === tvsOrganizationId) || null;
-    }, [tvsOrganizationId, tvsOrganizations]);
-
-    const hasOrganizationStep = tvsOrganizations.length > 1;
-    const showOrganizations = state === 'start' && hasOrganizationStep && !tvsOrganization;
+        return tvsOrganizations.find((organization) => organization.id === tvsSelection?.organizationId) || null;
+    }, [tvsSelection, tvsOrganizations]);
 
     const hasEmailOnlyAuth = useMemo(() => {
         return authOptions.length === 1 && authOptions[0] === 'email';
@@ -129,6 +126,19 @@ export default function Start() {
     const showTerms = useMemo(() => {
         return appConfigs?.show_terms_checkbox && appConfigs?.pages.terms_and_conditions && state === 'email';
     }, [appConfigs, state]);
+
+    const signedIn = !!token;
+    const decisionTree = state === 'decision_tree' ? appConfigs?.decision_tree : null;
+    const hasOrganizationStep = tvsOrganizations.length > 1;
+    const showOrganizations = state === 'start' && hasOrganizationStep && !tvsOrganization;
+    const showOptions = state === 'start' ? !showOrganizations : !!decisionTree && !!tvsSelection;
+
+    const authPageLoginTitle = appConfigs?.auth_page?.login_title || '';
+
+    const authPageTitle =
+        decisionTree && !tvsSelection
+            ? translate('block_decision_tree.open_application_link')
+            : appConfigs?.auth_page?.title || translate('auth.title');
 
     const authForm = useFormBuilder(
         {
@@ -200,15 +210,19 @@ export default function Start() {
         }
 
         if (tvsOrganization) {
-            return startDigId({ transport: 'tvs', organization_id: tvsOrganization.id });
+            return startDigId({
+                transport: 'tvs',
+                organization_id: tvsOrganization.id,
+                application_fund_id: decisionTree ? tvsSelection?.fundId : undefined,
+            });
         }
 
-        setTvsOrganizationId(null);
-    }, [digidUseTvs, startDigId, tvsOrganization]);
+        setTvsSelection(null);
+    }, [digidUseTvs, startDigId, tvsOrganization, decisionTree, tvsSelection]);
 
     const selectOrganization = useCallback(
         (organizationId: number) => {
-            setTvsOrganizationId(organizationId);
+            setTvsSelection({ organizationId });
 
             if (startDigidOnSelect) {
                 setStartDigidOnSelect(false);
@@ -283,7 +297,7 @@ export default function Start() {
                 if (tvsOrganizations.length === 1) {
                     void startDigId({ transport: 'tvs', organization_id: tvsOrganizations[0].id });
                 } else if (tvsOrganizations.length > 1) {
-                    setTvsOrganizationId(null);
+                    setTvsSelection(null);
                     setStartDigidOnSelect(true);
                 }
             } else {
@@ -291,7 +305,10 @@ export default function Start() {
             }
         }
 
-        if (!digid && email && authOptions.includes('email')) {
+        if (!digid && apply && appConfigs.decision_tree) {
+            setTvsSelection(null);
+            setState('decision_tree');
+        } else if (!digid && (email || apply) && authOptions.includes('email')) {
             setAuthEmailSent(false);
             authFormReset();
             setState('email');
@@ -299,14 +316,15 @@ export default function Start() {
 
         if (reset) {
             setAuthEmailSent(false);
-            setTvsOrganizationId(null);
+            setTvsSelection(null);
             setStartDigidOnSelect(false);
             setState('start');
         }
 
-        setQueryParams({ logout: null, email: null, digid: null, reset: null });
+        setQueryParams({ logout: null, email: null, digid: null, reset: null, apply: null });
     }, [
         appConfigs,
+        apply,
         reset,
         logout,
         email,
@@ -483,19 +501,26 @@ export default function Start() {
             {!signedIn && (
                 <header className="section section-auth">
                     <div className="wrapper">
-                        {state === 'start' && !showOrganizations && (
+                        {decisionTree && (
+                            <DecisionTree data={decisionTree} hidden={!!tvsSelection} onApply={setTvsSelection} />
+                        )}
+
+                        {showOptions && (
                             <StartOptions
                                 title={authPageTitle}
-                                organizationName={tvsOrganization?.name}
-                                loginTitle={authPageLoginTitle}
-                                authOptions={authOptions}
+                                organizationName={decisionTree ? undefined : tvsOrganization?.name}
+                                loginTitle={decisionTree ? tvsOrganization?.name : authPageLoginTitle}
+                                authOptions={decisionTree ? ['digid'] : authOptions}
+                                digidDescription={
+                                    decisionTree ? translate('block_decision_tree.digid_description') : undefined
+                                }
                                 loading={loading}
                                 authInfo={authInfo}
                                 onEmail={showEmail}
                                 onQr={showQr}
                                 onDigid={onDigid}
                                 onEntra={startEntra}
-                                onBack={hasOrganizationStep ? () => setTvsOrganizationId(null) : null}
+                                onBack={decisionTree || hasOrganizationStep ? () => setTvsSelection(null) : null}
                             />
                         )}
 

@@ -11,6 +11,7 @@ export default function StartOptions({
     organizationName,
     loginTitle,
     authOptions,
+    digidDescription,
     loading,
     authInfo,
     onEmail,
@@ -23,6 +24,7 @@ export default function StartOptions({
     organizationName?: string;
     loginTitle: string;
     authOptions: Array<AuthPageLoginOption>;
+    digidDescription?: string;
     loading: boolean;
     authInfo: React.ReactNode;
     onEmail: () => void;
@@ -49,7 +51,7 @@ export default function StartOptions({
                 digid: {
                     icon: '/assets/img/icon-auth/icon-auth-digid.svg',
                     title: translate('auth.options.digid.title'),
-                    description: translate('auth.options.digid.description'),
+                    description: digidDescription ?? translate('auth.options.digid.description'),
                     titleDusk: null,
                     descriptionDusk: null,
                     onClick: onDigid,
@@ -101,7 +103,7 @@ export default function StartOptions({
                 </div>
             );
         },
-        [assetUrl, onDigid, onEmail, onEntra, onQr, translate],
+        [assetUrl, digidDescription, onDigid, onEmail, onEntra, onQr, translate],
     );
 
     return (

@@ -1,10 +1,10 @@
-import React, { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import React, { Fragment, useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
 import useEnvData from '../../../hooks/useEnvData';
 import useAppConfigs from '../../../hooks/useAppConfigs';
 import { useDigiDService } from '../../../services/DigiDService';
-import { useNavigateState } from '../../../modules/state_router/Router';
+import { useNavigateState, useStateParams } from '../../../modules/state_router/Router';
 import FundsListItemModel from '../../../services/types/FundsListItemModel';
 import { ResponseError } from '../../../../dashboard/props/ApiResponses';
 import usePushInfo from '../../../../dashboard/hooks/usePushInfo';
@@ -50,15 +50,20 @@ import isFundDigIdAvailable from '../../../helpers/isFundDigIdAvailable';
 
 export default function FundActivate() {
     const { id } = useParams();
-    const assetUrl = useAssetUrl();
-    const setProgress = useSetProgress();
-    const translate = useTranslate();
+    const { from } = useStateParams<{ from?: string }>();
 
-    const [state, setState] = useState('');
+    const [digidResponse, setDigidResponse] = useQueryParams({
+        digid_error: StringParam,
+        digid_success: StringParam,
+    });
 
     const envData = useEnvData();
     const appConfigs = useAppConfigs();
     const authIdentity = useAuthIdentity();
+
+    const assetUrl = useAssetUrl();
+    const translate = useTranslate();
+    const setProgress = useSetProgress();
 
     const fundService = useFundService();
     const digIdService = useDigiDService();
@@ -76,15 +81,19 @@ export default function FundActivate() {
     const fetchAuthIdentity = useFetchAuthIdentity();
     const startAuthentication = useStartDigId();
 
-    const [digidResponse, setDigidResponse] = useQueryParams({
-        digid_error: StringParam,
-        digid_success: StringParam,
-    });
-
-    const digidUseTvs = appConfigs?.digid_tvs;
+    const [state, setState] = useState('');
     const [fund, setFund] = useState<FundsListItemModel>(null);
-    const [payouts, setPayouts] = useState<Array<PayoutTransaction>>(null);
     const [vouchers, setVouchers] = useState<Array<Voucher>>(null);
+    const [payouts, setPayouts] = useState<Array<PayoutTransaction>>(null);
+
+    const [fundRequest, setFundRequest] = useState<FundRequest>(null);
+    const [fundRequests, setFundRequests] = useState<Array<FundRequest>>(null);
+
+    const [fetchingData, setFetchingData] = useState(false);
+    const [criteriaChecked, setCriteriaChecked] = useState(false);
+    const [criteriaCheckedWarning, setCriteriaCheckedWarning] = useState(false);
+
+    const resumed = useRef(false);
 
     const payoutsActive = useMemo(() => {
         return payouts?.filter((payout) => payout.fund.id === fund?.id && !payout.expired);
@@ -94,14 +103,32 @@ export default function FundActivate() {
         return vouchers?.filter((voucher) => voucher.fund.id === fund?.id && !voucher.expired);
     }, [fund?.id, vouchers]);
 
-    const [criteriaChecked, setCriteriaChecked] = useState(false);
-    const [criteriaCheckedWarning, setCriteriaCheckedWarning] = useState(false);
+    const options = useMemo(() => {
+        if (!fund) {
+            return [];
+        }
 
-    const [fundRequests, setFundRequests] = useState<Array<FundRequest>>(null);
-    const [fundRequest, setFundRequest] = useState<FundRequest>(null);
-    const [options, setOptions] = useState(null);
+        const options = [];
+        const digidAvailable = isFundDigIdAvailable(appConfigs, fund.organization?.tvs_configured);
 
-    const [fetchingData, setFetchingData] = useState(false);
+        if (fund.allow_prevalidations) {
+            options.push('code');
+        }
+
+        if (digidAvailable) {
+            options.push('digid');
+        }
+
+        if (!digidAvailable && !appConfigs.digid_mandatory && fund.allow_fund_requests) {
+            options.push('request');
+        }
+
+        return options;
+    }, [appConfigs, fund]);
+
+    const digidUseTvs = appConfigs?.digid_tvs;
+    const resumeWithDigiD =
+        from === WebshopRoutes.AUTH_LINK && digidUseTvs && options.length === 1 && options[0] === 'digid';
 
     const getTimeToSkipDigid = useCallback(
         (identity: Identity, fund: Fund, witOffset = true) => {
@@ -217,7 +244,7 @@ export default function FundActivate() {
 
             setFetchingData(true);
 
-            identityService.identity().then((res) => {
+            const identityCheck = identityService.identity().then((res) => {
                 const identity = res.data;
                 const timeToSkipBsn = getTimeToSkipDigid(identity, fund);
 
@@ -286,6 +313,13 @@ export default function FundActivate() {
                     })
                     .finally(() => setFetchingData(false));
             });
+
+            if (resumeWithDigiD) {
+                identityCheck.catch(() => {
+                    setFetchingData(false);
+                    setState('select');
+                });
+            }
         },
         [
             translate,
@@ -298,6 +332,7 @@ export default function FundActivate() {
             navigateState,
             openModal,
             pushDanger,
+            resumeWithDigiD,
             setDigidResponse,
             startBsnVerification,
         ],
@@ -404,19 +439,6 @@ export default function FundActivate() {
             .finally(() => setProgress(100));
     }, [authIdentity, fund, setProgress, voucherService]);
 
-    const fetchPayouts = useCallback(() => {
-        if (!authIdentity || !fund) {
-            return setPayouts(null);
-        }
-
-        setProgress(0);
-
-        payoutTransactionService
-            .list()
-            .then((res) => setPayouts(res.data.data))
-            .finally(() => setProgress(100));
-    }, [authIdentity, fund, setProgress, payoutTransactionService]);
-
     const fetchFundRequests = useCallback(() => {
         if (!authIdentity || !fund) {
             return setFundRequests(null);
@@ -434,32 +456,22 @@ export default function FundActivate() {
             .finally(() => setProgress(100));
     }, [authIdentity, fund, fundRequestService, id, navigateState, pushDanger, setProgress, translate]);
 
-    const getAvailableOptions = useCallback(
-        (fund: Fund) => {
-            const options = [];
-            const digidAvailable = isFundDigIdAvailable(appConfigs, fund.organization?.tvs_configured);
+    const onPayoutsError = useEffectEvent(() => {
+        if (resumeWithDigiD && !resumed.current) {
+            navigateState(WebshopRoutes.FUND_ACTIVATE, { id: fund.id }, {}, { replace: true });
+        }
+    });
 
-            if (fund.allow_prevalidations) {
-                options.push('code');
-            }
-
-            if (digidAvailable) {
-                options.push('digid');
-            }
-
-            if (!digidAvailable && !appConfigs.digid_mandatory && fund.allow_fund_requests) {
-                options.push('request');
-            }
-
-            return options;
-        },
-        [appConfigs],
-    );
+    const resumeApplication = useEffectEvent(() => {
+        if (resumeWithDigiD && !resumed.current) {
+            resumed.current = true;
+            navigateState(WebshopRoutes.FUND_ACTIVATE, { id: fund.id }, {}, { replace: true });
+            selectDigiDOption(fund);
+        }
+    });
 
     const initState = useCallback(
         (fund: Fund) => {
-            const options = getAvailableOptions(fund);
-
             // The fund is already taken by identity partner
             if (fund.taken_by_partner_voucher) {
                 return setState('taken_by_partner_voucher');
@@ -481,10 +493,11 @@ export default function FundActivate() {
                 return setState(options[0]);
             }
 
-            setOptions(options);
-            setState('select');
+            if (!resumeWithDigiD && !resumed.current) {
+                setState('select');
+            }
         },
-        [getAvailableOptions, navigateState],
+        [options, navigateState, resumeWithDigiD],
     );
 
     useEffect(() => {
@@ -493,9 +506,35 @@ export default function FundActivate() {
     }, [fetchFund, id]);
 
     useEffect(() => {
-        fetchPayouts();
+        if (!authIdentity || !fund) {
+            return setPayouts(null);
+        }
+
+        let active = true;
+        setProgress(0);
+
+        payoutTransactionService
+            .list()
+            .then((res) => {
+                if (active) {
+                    setPayouts(res.data.data);
+                }
+            })
+            .catch(() => {
+                if (active) {
+                    onPayoutsError();
+                }
+            })
+            .finally(() => setProgress(100));
+
+        return () => {
+            active = false;
+        };
+    }, [authIdentity, fund, setProgress, payoutTransactionService]);
+
+    useEffect(() => {
         fetchVouchers();
-    }, [fetchPayouts, fetchVouchers]);
+    }, [fetchVouchers]);
 
     useEffect(() => {
         fetchAuthIdentity().then();
@@ -553,8 +592,10 @@ export default function FundActivate() {
 
         // All the criteria are meet, request the voucher
         if (fund.criteria.filter((criterion) => !criterion.is_valid).length == 0) {
-            applyFund(fund);
+            return applyFund(fund);
         }
+
+        resumeApplication();
     }, [applyFund, fund, navigateState, vouchersActive, fundRequests, payoutsActive]);
 
     useInterval(() => {

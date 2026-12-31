@@ -5,6 +5,7 @@ import navbar from './nl/components/navbar.mjs';
 import buttons from './nl/components/buttons.mjs';
 import read_speaker from './nl/components/read_speaker.mjs';
 import cookie_banner from './nl/components/cookie_banner.mjs';
+import block_decision_tree from './nl/components/decision_tree.mjs';
 import pincode_control from './nl/components/pincode_control.mjs';
 import top_navbar from './nl/layout/top_navbar.mjs';
 
@@ -92,7 +93,6 @@ import maps from './nl/directives/google-map.mjs';
 import profile_menu from './nl/directives/profile-menu.mjs';
 import top_navbar_search from './nl/directives/top-navbar-search.mjs';
 import paginator from './nl/directives/paginator.mjs';
-import block_decision_tree from './nl/directives/block-decision-tree.mjs';
 
 // blocks
 import block_exception from './nl/blocks/block-exception.mjs';

@@ -4,6 +4,7 @@ import ApiRequestService from './ApiRequestService';
 import Announcement from '../props/models/Announcement';
 import Media from '../props/models/Media';
 import ImplementationPage from '../../webshop/props/models/ImplementationPage';
+import type { DecisionTreePayload } from '../../webshop/modules/decision_tree/types';
 import Language from '../props/models/Language';
 
 export type AuthPageLoginOption = 'email' | 'digid' | 'qr' | 'entra';
@@ -144,6 +145,7 @@ export type AppConfigProp = {
     has_provider_sign_up?: boolean;
     has_funds_accepting_requests?: boolean;
     announcements: Array<Announcement>;
+    decision_tree?: DecisionTreePayload | null;
     auth_page?: {
         title: string;
         login_title: string;
