@@ -84,6 +84,7 @@
 @use 'blocks/block-email-log-preview.scss';
 @use 'blocks/block-approve-fund-request.scss';
 @use 'blocks/block-provider-products-required.scss';
+@use 'blocks/block-provider-checklist.scss';
 @use 'blocks/block-push-notifications.scss';
 @use 'blocks/block-inline-copy.scss';
 @use 'blocks/block-inline-edit.scss';
@@ -158,6 +159,7 @@
 @use 'modals/modal-voucher-transaction.scss';
 @use 'modals/modal-pin-code.scss';
 @use 'modals/modal-provider-products-required.scss';
+@use 'modals/modal-provider-app-download.scss';
 @use 'modals/modal-bulk-upload.scss';
 
 // Select controls

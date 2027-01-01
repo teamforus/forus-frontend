@@ -6,6 +6,7 @@ import Fund from '../props/models/Fund';
 import Organization from '../props/models/Organization';
 import Tag from '../props/models/Tag';
 import Implementation from '../props/models/Implementation';
+import ProviderChecklist from '../props/models/ProviderChecklist';
 import { ConfigurableTableColumn } from '../components/pages/vouchers/hooks/useConfigurableTable';
 
 export class ProviderFundService<T = FundProvider> {
@@ -49,6 +50,10 @@ export class ProviderFundService<T = FundProvider> {
         }
     > {
         return this.apiRequest.get(`${this.prefix}/${organizationId}/provider/funds-available`, data, config);
+    }
+
+    public readChecklist(organizationId: number): Promise<ApiResponseSingle<ProviderChecklist>> {
+        return this.apiRequest.get(`${this.prefix}/${organizationId}/provider/checklist`);
     }
 
     public listFundsProviderProductsRequired(organizationId: number, query: object = {}): Promise<ApiResponse<Fund>> {

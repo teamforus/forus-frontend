@@ -1,0 +1,45 @@
+.modal.modal-provider-app-download {
+    .modal-window {
+        width: 540px;
+    }
+
+    .app-download {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+
+        .app-download-title {
+            color: #282b39;
+            font: 600 14px/20px var(--base-font);
+            margin: 0 0 10px;
+        }
+
+        .app-download-description {
+            color: #404040;
+            font: 400 13px/18px var(--base-font);
+            margin: 0 0 15px;
+        }
+
+        .block.block-app_links {
+            margin: 0 0 25px;
+        }
+
+        .block.block-qr-code {
+            width: 200px;
+
+            .qr_code {
+                width: 100%;
+                height: 100%;
+                background: #fff;
+                padding: 10px;
+                border: 1px solid var(--border-color);
+
+                img,
+                canvas {
+                    width: 100%;
+                }
+            }
+        }
+    }
+}

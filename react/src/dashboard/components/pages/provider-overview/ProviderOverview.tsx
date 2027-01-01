@@ -12,6 +12,8 @@ import StateNavLink from '../../../modules/state_router/StateNavLink';
 import useAppConfigs from '../../../hooks/useAppConfigs';
 import { hasPermission } from '../../../helpers/utils';
 import ProductsRequiredNotification from './elements/ProductsRequiredNotification';
+import ProviderChecklistCard from './elements/ProviderChecklistCard';
+import ProviderChecklist from '../../../props/models/ProviderChecklist';
 import { Permission } from '../../../props/models/Organization';
 import { DashboardRoutes } from '../../../modules/state_router/RouterBuilder';
 import classNames from 'classnames';
@@ -32,6 +34,9 @@ export default function ProviderOverview() {
     const [productsTotal, setProductsTotal] = useState(null);
     const [employeesTotal, setEmployeesTotal] = useState(null);
     const [transactionsTotal, setTransactionsTotal] = useState(null);
+    const [checklist, setChecklist] = useState<ProviderChecklist>(null);
+
+    const showChecklist = checklist?.total > 0;
 
     const productHardLimitReached = useMemo(() => {
         return appConfigs?.products_hard_limit > 0 && productsTotal >= appConfigs?.products_hard_limit;
@@ -49,10 +54,15 @@ export default function ProviderOverview() {
         );
     }, []);
 
+    const fetchChecklist = useCallback(() => {
+        return providerFundService.readChecklist(activeOrganization.id).then((res) => setChecklist(res.data.data));
+    }, [activeOrganization.id, providerFundService]);
+
     useEffect(() => {
         setProgress(0);
 
         Promise.all([
+            fetchChecklist(),
             providerFundService.listFunds(activeOrganization.id).then((res) => {
                 setFundsTotal(res.data.data.filter(isActive).length);
             }),
@@ -75,6 +85,7 @@ export default function ProviderOverview() {
         transactionService,
         employeeService,
         productService,
+        fetchChecklist,
         setProgress,
         isActive,
         envData,
@@ -86,6 +97,15 @@ export default function ProviderOverview() {
 
     return (
         <Fragment>
+            {showChecklist && (
+                <div className="card">
+                    <div className="card-section">
+                        <div className="card-title">Overzicht</div>
+                        <div className="card-subtitle">Welkom. Werk de checklist af om de organisatie te starten.</div>
+                    </div>
+                </div>
+            )}
+
             <div className="provider-overview" data-dusk="providerOverview">
                 <div className="block block-charts" data-dusk="fundsTitle">
                     <div className="chart-row">
@@ -192,6 +212,16 @@ export default function ProviderOverview() {
                     </div>
                 </div>
             </div>
+
+            {showChecklist && (
+                <ProviderChecklistCard
+                    key={activeOrganization.id}
+                    checklist={checklist}
+                    organization={activeOrganization}
+                    productHardLimitReached={productHardLimitReached}
+                    onChange={fetchChecklist}
+                />
+            )}
 
             <ProductsRequiredNotification organization={activeOrganization} />
         </Fragment>
