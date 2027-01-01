@@ -54,7 +54,7 @@
     "sass": "^1.77",
     "sass-loader": "^17.0.0",
     "style-loader": "^4.0.0",
-    "ts-loader": "^9.2.6",
+    "ts-loader": "^10.0.1",
     "typescript": "6.0",
     "typescript-eslint": "^8.58.2",
     "webpack": "^5.105.0",
