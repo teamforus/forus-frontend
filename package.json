@@ -75,7 +75,7 @@
     "clean-webpack-plugin": "^4.0.0",
     "date-fns": "^4.1.0",
     "deepl-node": "^1.15.0",
-    "diff": "^9.0.0",
+    "diff": "^10.0.1",
     "dompurify": "^3.5.0",
     "easyqrcodejs": "^4.4.13",
     "file-saver": "^2.0.5",
