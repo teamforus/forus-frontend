@@ -24,6 +24,7 @@ export default function AuthLink() {
     const [query] = useQueryParams({
         token: StringParam,
         target: StringParam,
+        transport: StringParam,
     });
 
     const [callbackError] = useState(() => consumeIdentityProviderHandoff('entra_error'));
@@ -62,6 +63,10 @@ export default function AuthLink() {
             .then((res) => {
                 setToken(res.data.access_token);
 
+                if (!exchangeToken && query.transport === 'tvs' && query.target === 'home') {
+                    return navigateState(WebshopRoutes.HOME, {}, {}, { replace: true, state: { emailSetup: true } });
+                }
+
                 if (!handleAuthTarget(query.target)) {
                     onAuthRedirect().then();
                 }
@@ -93,6 +98,7 @@ export default function AuthLink() {
         pushDanger,
         query?.target,
         query?.token,
+        query?.transport,
         translate,
         setToken,
         sessionUid,
