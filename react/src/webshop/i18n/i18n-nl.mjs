@@ -60,6 +60,7 @@ import me from './nl/pages/me.mjs';
 import pre_check from './nl/pages/pre_check.mjs';
 
 import popup_auth from './nl/modals/modal-auth.mjs';
+import modal_email_setup from './nl/modals/modal-email-setup.mjs';
 import open_in_me from './nl/modals/modal-open-in-me.mjs';
 import modal_physical_card from './nl/modals/modal_physical_card.mjs';
 import expired_identity from './nl/modals/modal-expired-identity-proxy.mjs';
@@ -512,6 +513,7 @@ export default {
 
     // MODALS
     popup_auth: popup_auth,
+    modal_email_setup: modal_email_setup,
     open_in_me: open_in_me,
     modal_physical_card: modal_physical_card,
     expired_identity: expired_identity,

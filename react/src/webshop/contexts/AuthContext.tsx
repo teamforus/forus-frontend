@@ -14,6 +14,7 @@ import useTranslate from '../../dashboard/hooks/useTranslate';
 import { WebshopRoutes } from '../modules/state_router/RouterBuilder';
 import useAuthToken from '../../dashboard/hooks/useAuthToken';
 import useIdentityState from '../../dashboard/hooks/useIdentityState';
+import useEmailSetupRequest from '../hooks/useEmailSetupRequest';
 
 interface AuthMemoProps {
     token?: string;
@@ -36,16 +37,19 @@ const authContext = createContext<AuthMemoProps>(null);
 const { Provider } = authContext;
 
 const AuthProvider = ({ children }: { children: React.ReactElement }) => {
+    const openModal = useOpenModal();
+    const translate = useTranslate();
     const appConfigs = useAppConfigs();
     const { route } = useStateRoutes();
-    const translate = useTranslate();
-    const [token, setToken] = useAuthToken();
-    const identityService = useIdentityService();
     const setProgress = useSetProgress();
-    const openModal = useOpenModal();
     const navigateState = useNavigateState();
+    const [token, setToken] = useAuthToken();
+    const emailSetup = useEmailSetupRequest();
+
+    const identityService = useIdentityService();
 
     const last401ErrorThreshold = useState<number>(10000)[0];
+
     const last401ErrorTime = useRef<number | null>(null);
 
     const { identity, setIdentity, identity2FAState, setIdentity2FAState, fetchIdentity2FA, updateIdentity } =
@@ -129,7 +133,16 @@ const AuthProvider = ({ children }: { children: React.ReactElement }) => {
                 if (route?.state?.name !== WebshopRoutes.AUTH_2FA) {
                     setIdentity(null);
                     fetchIdentity2FA().then();
-                    navigateState(WebshopRoutes.AUTH_2FA);
+
+                    navigateState(
+                        WebshopRoutes.AUTH_2FA,
+                        {},
+                        {},
+                        {
+                            replace: emailSetup,
+                            state: emailSetup ? { emailSetup, homeSearch: route.location.search } : null,
+                        },
+                    );
                 }
 
                 return;
@@ -155,6 +168,8 @@ const AuthProvider = ({ children }: { children: React.ReactElement }) => {
         setProgress,
         updateIdentity,
         last401ErrorThreshold,
+        emailSetup,
+        route.location.search,
     ]);
 
     return (
