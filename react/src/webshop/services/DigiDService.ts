@@ -22,7 +22,12 @@ export class DigiDService {
     }
 
     public startAuthRestore(connection: DigiDConnection) {
-        return this.start(connection, { request: 'auth' });
+        return this.start(connection, {
+            request: 'auth',
+            ...(connection.transport === 'tvs' && connection.application_fund_id
+                ? { application_fund_id: connection.application_fund_id }
+                : {}),
+        });
     }
 }
 

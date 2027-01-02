@@ -5,6 +5,7 @@ import navbar from './nl/components/navbar.mjs';
 import buttons from './nl/components/buttons.mjs';
 import read_speaker from './nl/components/read_speaker.mjs';
 import cookie_banner from './nl/components/cookie_banner.mjs';
+import block_decision_tree from './nl/components/decision_tree.mjs';
 import pincode_control from './nl/components/pincode_control.mjs';
 import top_navbar from './nl/layout/top_navbar.mjs';
 
@@ -541,6 +542,7 @@ export default {
     block_funds: block_funds,
     block_notifications: block_notifications,
     block_providers: block_providers,
+    block_decision_tree: block_decision_tree,
     empty_block: empty_block,
     fund_criterion: fund_criterion,
     maps: maps,

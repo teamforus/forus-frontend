@@ -1,6 +1,8 @@
 export type DigiDTransport = 'digid' | 'tvs';
 
-export type DigiDConnection = { transport: 'digid' } | { transport: 'tvs'; organization_id: number };
+export type DigiDConnection =
+    | { transport: 'digid' }
+    | { transport: 'tvs'; organization_id: number; application_fund_id?: number };
 
 export type DigiDStartResponse = {
     session_uid: string;

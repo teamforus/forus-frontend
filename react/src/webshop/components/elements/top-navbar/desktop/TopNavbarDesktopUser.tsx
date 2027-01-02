@@ -25,7 +25,7 @@ export const TopNavbarDesktopUser = () => {
                         {envData.config.flags.showStartButton && (
                             <button
                                 className="button button-primary-outline"
-                                onClick={() => startFundRequest({ email: 1 })}
+                                onClick={() => startFundRequest({ apply: 1 })}
                                 aria-label={translate(
                                     'top_navbar.start_button.' + envData.client_key,
                                     null,

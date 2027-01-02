@@ -24,7 +24,7 @@ export default function TopNavbarMobileButtons() {
             {envData.config.flags.showStartButton && (
                 <button
                     className="navbar-mobile-auth-button button button-primary-outline"
-                    onClick={() => startFundRequestMobile({ email: 1 })}
+                    onClick={() => startFundRequestMobile({ apply: 1 })}
                     aria-label={translate('top_navbar.start_button.' + envData.client_key, null, 'top_navbar.start')}
                     role="button">
                     <em className="mdi mdi-plus-circle icon-start" />

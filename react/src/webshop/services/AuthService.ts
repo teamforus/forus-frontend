@@ -62,6 +62,17 @@ export function useAuthService() {
 
             const target = rawTarget ? rawTarget.split('-') : null;
 
+            if (target?.length === 2 && target[0] === 'fundActivate' && /^[1-9]\d*$/.test(target[1])) {
+                navigateState(
+                    WebshopRoutes.FUND_ACTIVATE,
+                    { id: target[1] },
+                    {},
+                    { state: { from: WebshopRoutes.AUTH_LINK } },
+                );
+
+                return true;
+            }
+
             if (target && target[0] == 'fundRequest') {
                 if (target[1]) {
                     navigateState(
