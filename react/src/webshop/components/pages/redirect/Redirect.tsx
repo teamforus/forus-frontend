@@ -15,18 +15,18 @@ export default function Redirect() {
     const pushDanger = usePushDanger();
     const pushSuccess = usePushSuccess();
     const navigateState = useNavigateState();
-
-    const { handleAuthTarget } = useAuthService();
-    const identityEmailsService = useIdentityEmailsService();
-
-    const { hasToken } = useContext(authContext);
-    const [resolved, setResolved] = useState(false);
+    const { hasToken, updateIdentity } = useContext(authContext);
 
     const [{ target, email_confirmation, email_confirmation_token }] = useQueryParams({
         target: StringParam,
         email_confirmation: BooleanParam,
         email_confirmation_token: StringParam,
     });
+
+    const { handleAuthTarget } = useAuthService();
+    const identityEmailsService = useIdentityEmailsService();
+
+    const [resolved, setResolved] = useState(false);
 
     useEffect(() => {
         if (resolved) {
@@ -47,8 +47,10 @@ export default function Redirect() {
 
             identityEmailsService
                 .confirmVerification(email_confirmation_token)
-                .then(() => {
-                    setResolved(true);
+                .then(async () => {
+                    if (target === 'home') {
+                        await updateIdentity();
+                    }
 
                     pushSuccess(
                         translate('push.email_verification_success.title'),
@@ -56,7 +58,6 @@ export default function Redirect() {
                     );
 
                     if (!target || !handleAuthTarget(target)) {
-                        setResolved(true);
                         navigateState(WebshopRoutes.IDENTITY_EMAILS, {}, {});
                     }
                 })
@@ -67,6 +68,7 @@ export default function Redirect() {
                     );
                     navigateState(WebshopRoutes.HOME, {}, {});
                 });
+
             return;
         }
 
@@ -83,6 +85,7 @@ export default function Redirect() {
         handleAuthTarget,
         navigateState,
         identityEmailsService,
+        updateIdentity,
         pushSuccess,
         pushDanger,
         hasToken,

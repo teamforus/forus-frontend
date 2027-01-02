@@ -6,7 +6,7 @@ import { mainContext } from '../../../contexts/MainContext';
 import { DashboardRoutes } from '../../../modules/state_router/RouterBuilder';
 
 export default function OrganizationsView() {
-    const { id } = useParams();
+    const { organizationId: id } = useParams();
     const { fetchOrganizations, setOrganizations, setActiveOrganization } = useContext(mainContext);
     const organizationService = useOrganizationService();
     const navigateState = useNavigateState();

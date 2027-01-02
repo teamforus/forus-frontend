@@ -115,6 +115,10 @@
         background: none;
         border: none;
 
+        &.button-text-muted {
+            color: var(--tc-muted);
+        }
+
         &:hover {
             box-shadow: none;
             color: #646f79;

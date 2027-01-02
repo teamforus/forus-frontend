@@ -1,0 +1,26 @@
+.modal.modal-email-setup {
+    .ui-control.ui-control-checkbox {
+        display: inline-flex;
+        width: fit-content;
+
+        .ui-checkbox-label {
+            font-weight: 600;
+
+            .ui-checkbox-box {
+                border-color: var(--form-control-border-color);
+            }
+
+            a {
+                font: inherit;
+                color: var(--color-primary-light);
+                text-decoration: underline;
+                transition: color 0.4s;
+
+                &:hover {
+                    color: var(--tc);
+                    text-decoration: none;
+                }
+            }
+        }
+    }
+}

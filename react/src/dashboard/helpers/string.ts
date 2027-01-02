@@ -1,5 +1,4 @@
 import { truncate } from 'lodash';
-import { parsePhoneNumber } from 'libphonenumber-js';
 
 export const strLimit = (str: string, length = 25) => {
     if (typeof str !== 'string') {
@@ -40,25 +39,6 @@ export const fileSize = (size: number): string => {
     }
 
     return parseFloat(val.toFixed(2)) + ' ' + ['B', 'kB', 'MB', 'GB', 'TB'][i];
-};
-
-export const phoneNumberFormat = (phoneNumber = '') => {
-    try {
-        if (typeof phoneNumber != 'string' || phoneNumber.length < 3) {
-            return phoneNumber;
-        }
-
-        const parser = parsePhoneNumber(phoneNumber);
-        let number = '';
-
-        for (let i = 0; i < phoneNumber.length / 3; i++) {
-            number += ' ' + phoneNumber.slice(i * 3, i * 3 + 3);
-        }
-
-        return parser.isValid() ? parser.formatInternational() : number;
-    } catch {
-        return phoneNumber;
-    }
 };
 
 export function splitTextIntoLines(text: string, maxSymbolsPerLine: number, maxLines: number): string[] {
