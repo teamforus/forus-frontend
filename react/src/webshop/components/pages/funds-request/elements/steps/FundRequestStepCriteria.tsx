@@ -1,11 +1,11 @@
-import React, { Fragment, useCallback, useMemo, useState } from 'react';
+import React, { Fragment, SubmitEvent, useMemo, useState } from 'react';
 import Fund from '../../../../../props/models/Fund';
 import useTranslate from '../../../../../../dashboard/hooks/useTranslate';
 import { LocalCriterion, Prefills } from '../../FundRequest';
 import RecordType from '../../../../../../dashboard/props/models/RecordType';
-import { ResponseError } from '../../../../../../dashboard/props/ApiResponses';
+import { ResponseError, ResponseErrorData } from '../../../../../../dashboard/props/ApiResponses';
 import { useFundRequestService } from '../../../../../services/FundRequestService';
-import { uniq } from 'lodash';
+import getCriterionErrors from '../../helpers/getCriterionErrors';
 import useSetProgress from '../../../../../../dashboard/hooks/useSetProgress';
 import SignUpFooter from '../../../../elements/sign-up/SignUpFooter';
 import FundRequestStepCriterion from './FundRequestStepCriterion';
@@ -31,6 +31,7 @@ export default function FundRequestStepCriteria({
     uploaderTemplate,
     formDataBuild,
     setCriterion,
+    setStepErrors,
     groups,
     prefills,
 }: {
@@ -49,6 +50,7 @@ export default function FundRequestStepCriteria({
     setSubmitInProgress: React.Dispatch<React.SetStateAction<boolean>>;
     formDataBuild: (criteria: Array<LocalCriterion>) => object;
     setCriterion: (index: number, update: Partial<LocalCriterion>) => void;
+    setStepErrors: (errors: Record<number, ResponseErrorData>) => void;
     groups: Array<FundCriteriaGroup & { criteria: Array<LocalCriterion> }>;
     prefills: Prefills;
 }) {
@@ -57,7 +59,7 @@ export default function FundRequestStepCriteria({
 
     const fundRequestService = useFundRequestService();
 
-    const [errors, setErrors] = useState({});
+    const [errors, setErrors] = useState<ResponseErrorData>({});
 
     const hasPrefills = useMemo(() => {
         return (
@@ -68,101 +70,60 @@ export default function FundRequestStepCriteria({
         );
     }, [criteria, groups]);
 
-    // Submit or Validate record criteria
-    const validateCriteria = useCallback(
-        async (criteria: Array<LocalCriterion>): Promise<false | { [key: string]: string | string[] }> => {
-            if (submitInProgress) {
-                return;
-            }
+    const validateStepCriteria = (event: SubmitEvent) => {
+        event.preventDefault();
 
-            setSubmitInProgress(true);
+        if (submitInProgress) {
+            return;
+        }
 
-            return fundRequestService
-                .storeValidate(fund.id, formDataBuild(criteria))
-                .then((): false => false)
-                .catch((err: ResponseError) => err.data.errors)
-                .finally(() => setSubmitInProgress(false));
-        },
-        [formDataBuild, fund.id, fundRequestService, setSubmitInProgress, submitInProgress],
-    );
+        const items = [...criteria, ...groups.flatMap((group) => group.criteria)];
 
-    // Submit criteria record
-    const validateStepCriteria = useCallback(
-        (criteria: Array<LocalCriterion>, groups: Array<FundCriteriaGroup & { criteria: Array<LocalCriterion> }>) => {
-            const items: Array<LocalCriterion> = [
-                ...criteria,
-                ...groups.reduce((list, group) => [...list, ...group.criteria], []),
-            ];
-            setProgress(0);
+        setSubmitInProgress(true);
+        setProgress(0);
 
-            validateCriteria(items)
-                .then((errors) => {
-                    const indexes = uniq(
-                        Object.keys(errors || {})
-                            .filter((err) => err.startsWith('records.'))
-                            .map((errorKey) => parseInt(errorKey.split('.')[1])),
-                    );
+        fundRequestService
+            .storeValidate(fund.id, formDataBuild(items))
+            .then((): ResponseErrorData => ({}))
+            .catch((err: ResponseError) => err.data?.errors || { records: [err.data?.message] })
+            .then((errors) => {
+                const byId = getCriterionErrors(items, errors);
+                const hasErrors = Object.keys(errors).some(
+                    (key) =>
+                        key === 'criteria' ||
+                        key === 'records' ||
+                        key.startsWith('records.') ||
+                        key.startsWith('criteria_groups.'),
+                );
 
-                    const groupIndexes = uniq(
-                        Object.keys(errors || {})
-                            .filter((err) => err.startsWith('criteria_groups.'))
-                            .map((errorKey) => parseInt(errorKey.split('.')[1])),
-                    );
+                items.forEach(({ id }) => {
+                    byId[id] ??= {};
+                });
 
-                    if (indexes.length === 0 && groupIndexes.length === 0) {
-                        items.forEach((item) => setCriterion(item.id, { errors: {} }));
-                        setErrors({});
-                        return onNextStep();
-                    }
+                setStepErrors(byId);
+                setErrors(hasErrors ? errors : {});
 
-                    const errorsList: Array<{ id: number; errors: { [key: string]: string | string[] } }> =
-                        indexes.reduce((list, index) => {
-                            const errorsPrefix = `records.${index}.`;
-
-                            const errorsList = Object.keys(errors).reduce((errorsList, errorKey) => {
-                                if (!errorKey.startsWith(errorsPrefix)) {
-                                    return { ...errorsList };
-                                }
-
-                                return {
-                                    ...errorsList,
-                                    [errorKey.substring(errorsPrefix.length)]: errors[errorKey],
-                                };
-                            }, {});
-
-                            return [...list, { id: items[index].id, errors: errorsList }];
-                        }, []);
-
-                    items.forEach((item) => {
-                        setCriterion(item.id, {
-                            errors: errorsList.find((errItem) => errItem.id == item.id)?.errors || {},
-                        });
-                    });
-
-                    setErrors(errors);
-                })
-                .catch((err: ResponseError) => {
-                    console.error(err);
-                    setErrors({});
-                })
-                .finally(() => setProgress(100));
-        },
-        [onNextStep, setProgress, setCriterion, validateCriteria, setErrors],
-    );
+                if (!hasErrors) {
+                    return onNextStep();
+                }
+            })
+            .catch(() => setErrors({}))
+            .finally(() => {
+                setSubmitInProgress(false);
+                setProgress(100);
+            });
+    };
 
     return (
         <Fragment>
             {progress}
 
-            <form
-                className="sign_up-pane"
-                onSubmit={(e) => {
-                    e.preventDefault();
-                    validateStepCriteria(criteria, groups);
-                }}>
+            <form className="sign_up-pane" onSubmit={validateStepCriteria}>
                 <h2 className="sign_up-pane-header">{title}</h2>
 
                 <div className="sign_up-pane-body sign_up-pane-content">
+                    <FormError error={errors['criteria'] || errors['records']} />
+
                     {hasPrefills && (
                         <Fragment>
                             <div className="sign_up-pane-heading sign_up-pane-heading-lg">
@@ -193,7 +154,9 @@ export default function FundRequestStepCriteria({
                                     </div>
                                 )}
                             </div>
-                            <FormError error={errors['criteria_groups.' + group.id]} />
+                            <FormError
+                                error={errors['criteria_groups.' + group.id] || group.criteria[0]?.errors?.group}
+                            />
 
                             {group.criteria.filter((criterion) => criterion.fill_type === 'prefill').length > 0 && (
                                 <div className="preview-item-panel">

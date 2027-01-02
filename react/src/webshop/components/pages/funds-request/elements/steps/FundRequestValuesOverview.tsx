@@ -10,6 +10,7 @@ import Markdown from '../../../../elements/markdown/Markdown';
 import FundRequestCriteriaPartner from './criteria/FundRequestCriteriaPartner';
 import FundRequestCriteriaChildren from './criteria/FundRequestCriteriaChildren';
 import RecordType from '../../../../../../dashboard/props/models/RecordType';
+import isHouseholdCheckbox from '../../helpers/isHouseholdCheckbox';
 
 export default function FundRequestValuesOverview({
     fund,
@@ -68,16 +69,18 @@ export default function FundRequestValuesOverview({
             }
 
             if (criterion.record_type.type === 'bool' && criterion.record_type.control_type === 'checkbox') {
+                const defaultToNo = !fund.allow_fund_request_household_profiles || isHouseholdCheckbox(criterion);
+
                 return (
                     criterion.record_type?.options?.find((item) => item?.value === criterion.input_value)?.name ||
                     criterion.input_value ||
-                    translate('fund_request.options.no')
+                    (defaultToNo ? translate('fund_request.options.no') : '')
                 );
             }
 
             return criterion.input_value;
         },
-        [translate],
+        [fund.allow_fund_request_household_profiles, translate],
     );
 
     return (
@@ -130,6 +133,7 @@ export default function FundRequestValuesOverview({
                                                             .map((criterion) => (
                                                                 <div
                                                                     className="preview-item-values-item"
+                                                                    data-dusk={`fundRequestOverview${criterion.id}`}
                                                                     key={criterion.id}>
                                                                     <div className="preview-item-values-item-label">
                                                                         {criterion.title || criterion.title_default}

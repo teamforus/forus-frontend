@@ -13,6 +13,7 @@ export default function useFundMetaBuilder() {
         const payoutsList = payouts.filter((payout) => payout.fund.id == fund.id);
 
         const isApplicable =
+            !fund.allow_fund_request_household_profiles &&
             !fund.received &&
             fund.criteria.length > 0 &&
             fund.criteria.filter((criterion) => !criterion.is_valid).length == 0;

@@ -33,7 +33,7 @@ export default function FundFormsView() {
     const fetchFundForm = useCallback(() => {
         setProgress(0);
 
-        fundFormService
+        return fundFormService
             .read(activeOrganization.id, parseInt(id))
             .then((res) => setFundForm(res.data.data))
             .finally(() => setProgress(100));
@@ -59,7 +59,7 @@ export default function FundFormsView() {
                 fund={fundForm.fund}
                 setFund={(fund) => {
                     setFundForm({ ...fundForm, fund: { ...fundForm.fund, ...fund } });
-                    fetchFundForm();
+                    return fetchFundForm();
                 }}
                 recordTypes={recordTypes}
                 organization={activeOrganization}

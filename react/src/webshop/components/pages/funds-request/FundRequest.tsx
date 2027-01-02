@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState, SubmitEvent } from 'react';
 import Fund from '../../../props/models/Fund';
 import { useFundRequestService } from '../../../services/FundRequestService';
-import { ResponseError } from '../../../../dashboard/props/ApiResponses';
+import { ResponseError, ResponseErrorData } from '../../../../dashboard/props/ApiResponses';
 import usePushSuccess from '../../../../dashboard/hooks/usePushSuccess';
 import { useNavigateState, useStateParams } from '../../../modules/state_router/Router';
 import useTranslate from '../../../../dashboard/hooks/useTranslate';
@@ -35,6 +35,7 @@ import useSetProgress from '../../../../dashboard/hooks/useSetProgress';
 import BlockLoader from '../../elements/block-loader/BlockLoader';
 import FundCriteriaStep from '../../../../dashboard/props/models/FundCriteriaStep';
 import FundRequestStepCriteria from './elements/steps/FundRequestStepCriteria';
+import getCriterionErrors from './helpers/getCriterionErrors';
 import useShouldRequestRecord from './hooks/useShouldRequestRecord';
 import FundCriterion from '../../../../dashboard/props/models/FundCriterion';
 import { orderBy, sortBy } from 'lodash';
@@ -46,6 +47,7 @@ import FundRequestPersonBsnApiWarning from './elements/FundRequestPersonBsnApiWa
 import useFundApply from '../../../hooks/useFundApply';
 import useStartDigId from '../../../hooks/useStartDigId';
 import isFundDigIdAvailable from '../../../helpers/isFundDigIdAvailable';
+import { isHouseholdBsnKey, normalizeBsn } from '../../../../dashboard/helpers/string';
 
 export type LocalCriterion = FundCriterion & {
     input_value?: string;
@@ -163,17 +165,16 @@ export default function FundRequest() {
         [recordTypesByKey],
     );
 
-    const hasPersonBsnApi = useMemo(
-        () =>
-            bsnIsKnown &&
-            fund &&
-            authIdentity &&
-            fund.allow_fund_request_prefill &&
-            fund.organization.has_person_bsn_api,
-        [authIdentity, bsnIsKnown, fund],
-    );
+    const usesHouseholdProfiles = fund?.allow_fund_request_household_profiles;
+
+    const hasPersonBsnApi =
+        !usesHouseholdProfiles &&
+        bsnIsKnown &&
+        fund?.allow_fund_request_prefill &&
+        fund.organization.has_person_bsn_api;
 
     const confirmCriteriaOnly =
+        !usesHouseholdProfiles &&
         fund?.auto_validation &&
         !fund.criteria.some((criterion) => criterion.record_type.type === 'date' || hasDateDependency(criterion));
 
@@ -181,6 +182,7 @@ export default function FundRequest() {
         recordTypesByKey,
         pendingCriteria,
         fund?.effective_reference_date,
+        usesHouseholdProfiles,
     );
 
     const criteriaSteps = useMemo<Array<FundCriteriaStepLocal>>(() => {
@@ -282,6 +284,10 @@ export default function FundRequest() {
                 records: criteria.map((criterion) => {
                     const { id, value, operator, input_value = '', files_uid = [] } = criterion;
 
+                    if (isHouseholdBsnKey(criterion.record_type_key)) {
+                        return { files: files_uid, value: normalizeBsn(input_value), fund_criterion_id: id };
+                    }
+
                     const makeValue =
                         {
                             '*': () => value,
@@ -314,6 +320,39 @@ export default function FundRequest() {
         showSuccessPush: false,
     });
 
+    const showHouseholdErrors = useCallback(
+        (submitted: LocalCriterion[], errors: ResponseErrorData) => {
+            const byId = getCriterionErrors(submitted, errors);
+            const hasError = (item: LocalCriterion) => !!byId[item.id];
+
+            const invalidStep = criteriaSteps.find(({ criteria, groups }) => {
+                return (
+                    criteria.some(hasError) ||
+                    groups.some((group) => errors[`criteria_groups.${group.id}`] || group.criteria.some(hasError))
+                );
+            });
+
+            if (!invalidStep) {
+                return false;
+            }
+
+            for (const group of invalidStep.groups) {
+                const messages = errors[`criteria_groups.${group.id}`];
+
+                if (messages) {
+                    const id = group.criteria[0].id;
+                    byId[id] = { ...byId[id], group: messages };
+                }
+            }
+
+            setPendingCriteria((items) => items.map((item) => ({ ...item, errors: byId[item.id] })));
+            setStepByName(invalidStep.uid);
+
+            return true;
+        },
+        [criteriaSteps, setStepByName],
+    );
+
     const submitRequest = useCallback(() => {
         if (submitInProgress) {
             return;
@@ -321,8 +360,10 @@ export default function FundRequest() {
 
         setSubmitInProgress(true);
 
+        const submitted = pendingCriteria.filter(shouldRequestRecord);
+
         fundRequestService
-            .store(fund.id, formDataBuild(pendingCriteria.filter((criterion) => shouldRequestRecord(criterion))))
+            .store(fund.id, formDataBuild(submitted))
             .then((res) => {
                 const active_vouchers = res.data.data.active_vouchers;
 
@@ -332,7 +373,7 @@ export default function FundRequest() {
                         : navigateState(WebshopRoutes.VOUCHER, active_vouchers[0]);
                 }
 
-                if (fund.auto_validation) {
+                if (!usesHouseholdProfiles && fund.auto_validation) {
                     return applyFund(fund);
                 }
 
@@ -341,24 +382,35 @@ export default function FundRequest() {
                 setFinishError(false);
             })
             .catch((err: ResponseError) => {
-                setFinishError(true);
-                setErrorReason(err.data.message);
-                setSubmitInProgress(false);
-                setContactInformationError(err.data?.errors?.contact_information);
+                const errors = err.status === 422 ? err.data?.errors : null;
 
-                if (err.status === 422 && err.data.errors.contact_information) {
+                setSubmitInProgress(false);
+                setContactInformationError(errors?.contact_information);
+
+                if (errors?.contact_information) {
                     return setStepByName('contact_information');
                 }
 
+                if (usesHouseholdProfiles && errors && showHouseholdErrors(submitted, errors)) {
+                    return;
+                }
+
+                const reason =
+                    usesHouseholdProfiles && (errors?.records?.[0] || errors?.criteria?.[0] || errors?.fund?.[0]);
+
+                setFinishError(true);
+                setErrorReason(reason || err.data?.message);
                 setStepByName('done');
             });
     }, [
         applyFund,
         formDataBuild,
         fund,
+        usesHouseholdProfiles,
         fundRequestService,
         pendingCriteria,
         setStepByName,
+        showHouseholdErrors,
         submitInProgress,
         shouldRequestRecord,
         navigateState,
@@ -406,14 +458,13 @@ export default function FundRequest() {
 
         const hideOverview = confirmCriteriaOnly && !shouldAddContactInfo;
         const criteriaStepsList = criteriaSteps.map((step) => step.uid);
+        const usesPhysicalCards = fund.fund_request_physical_card_enable && fund.fund_request_physical_card_type_id;
 
         const criteriaStepsKeys = [
             confirmCriteriaOnly ? 'confirm_criteria' : null,
             ...(confirmCriteriaOnly ? [] : criteriaStepsList),
             shouldAddContactInfo ? 'contact_information' : null,
-            fund.fund_request_physical_card_enable && fund.fund_request_physical_card_type_id
-                ? 'physical_card_request_address'
-                : null,
+            !usesHouseholdProfiles && usesPhysicalCards ? 'physical_card_request_address' : null,
             hideOverview ? null : 'application_overview',
         ].filter((step) => step);
 
@@ -426,7 +477,7 @@ export default function FundRequest() {
 
         setSteps(steps);
         setCriteriaStepKeys(criteriaStepsKeys);
-    }, [emailSetupShow, fund, criteriaSteps, shouldAddContactInfo, confirmCriteriaOnly]);
+    }, [emailSetupShow, fund, criteriaSteps, shouldAddContactInfo, confirmCriteriaOnly, usesHouseholdProfiles]);
 
     const getFirstActiveFundVoucher = useCallback((fund: Fund, vouchers: Array<Voucher>) => {
         return vouchers.find((voucher) => !voucher.expired && voucher.fund.id === fund.id);
@@ -445,7 +496,7 @@ export default function FundRequest() {
     }, [setStepByName, steps, submitRequest]);
 
     const submitContactInformation = useCallback(
-        (e: React.FormEvent) => {
+        (e: SubmitEvent) => {
             e?.preventDefault();
             e?.stopPropagation();
 
@@ -460,7 +511,9 @@ export default function FundRequest() {
 
     const fundRequestIsAvailable = useCallback(
         (fund: Fund) => {
-            return fund.allow_fund_requests && (!digidMandatory || (digidMandatory && bsnIsKnown));
+            const requiresBsn = digidMandatory || fund.allow_fund_request_household_profiles;
+
+            return fund.allow_fund_requests && (!requiresBsn || bsnIsKnown);
         },
         [bsnIsKnown, digidMandatory],
     );
@@ -588,6 +641,7 @@ export default function FundRequest() {
         const voucher = getFirstActiveFundVoucher(fund, vouchers);
         const pendingRequests = fundRequests.filter((request) => request.state === 'pending');
         const invalidCriteria = fund.criteria.filter((criterion) => !criterion.is_valid);
+
         const pendingCriteria = fund.criteria
             .filter((criterion) => !criterion.is_valid || !criterion.has_record || hasDateDependency(criterion))
             .map((criterion) => ({ ...criterion, requested: true }));
@@ -612,13 +666,12 @@ export default function FundRequest() {
             return goToActivationComponent();
         }
 
-        // The fund is already taken by identity partner
-        if (fund.taken_by_partner || pendingRequests?.length > 0) {
+        if (fund.household_unavailable || fund.taken_by_partner || pendingRequests?.length > 0) {
             return goToActivationComponent();
         }
 
         // All the criteria are meet, request the voucher
-        if (invalidCriteria.length == 0) {
+        if (!usesHouseholdProfiles && invalidCriteria.length === 0) {
             return goToActivationComponent();
         }
 
@@ -641,6 +694,7 @@ export default function FundRequest() {
         fund,
         fundRequestIsAvailable,
         fundRequests,
+        usesHouseholdProfiles,
         hasDateDependency,
         recordTypesByKey,
         getFirstActiveFundVoucher,
@@ -760,6 +814,13 @@ export default function FundRequest() {
                                             setPendingCriteria((criteria) =>
                                                 criteria.map((item) =>
                                                     item.id === id ? { ...item, ...update } : item,
+                                                ),
+                                            );
+                                        }}
+                                        setStepErrors={(errors) => {
+                                            setPendingCriteria((criteria) =>
+                                                criteria.map((item) =>
+                                                    item.id in errors ? { ...item, errors: errors[item.id] } : item,
                                                 ),
                                             );
                                         }}

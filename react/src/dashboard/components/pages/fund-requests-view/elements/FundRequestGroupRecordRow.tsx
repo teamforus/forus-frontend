@@ -9,6 +9,7 @@ import ModalFundRequestClarificationEdit from '../../../modals/fund-request-clar
 import useOpenModal from '../../../../hooks/useOpenModal';
 import usePushSuccess from '../../../../hooks/usePushSuccess';
 import Organization from '../../../../props/models/Organization';
+import { isBsnKey } from '../../../../helpers/string';
 import ModalFundRequestRecordEdit from '../../../modals/record-edit/ModalFundRequestRecordEdit';
 import ModalNotification from '../../../modals/ModalNotification';
 import useTranslate from '../../../../hooks/useTranslate';
@@ -38,6 +39,17 @@ export default function FundRequestGroupRecordRow({
     const openModal = useOpenModal();
     const pushSuccess = usePushSuccess();
     const translate = useTranslate();
+
+    const isBsn = isBsnKey(record.record_type_key);
+    const canManage = fundRequest.is_assigned && !fundRequest.expired;
+    const canManageClarifications = canManage && !isBsn;
+
+    const canEdit =
+        canManage &&
+        organization.allow_fund_request_record_edit &&
+        fundRequest.state === 'pending' &&
+        fundRequest.can_validate_records &&
+        (!isBsn || organization.bsn_enabled);
 
     const recordHasCriterion = useMemo(() => {
         return (
@@ -216,12 +228,12 @@ export default function FundRequestGroupRecordRow({
                 </td>
 
                 <td className="td-narrow text-right">
-                    {fundRequest.is_assigned && !fundRequest.expired ? (
+                    {canEdit || (canManageClarifications && recordHasCriterion) ? (
                         <TableRowActions
                             dataDusk={`fundRequestRecordMenuBtn${record.id}`}
                             content={(e) => (
                                 <div className="dropdown dropdown-actions">
-                                    {recordHasCriterion && (
+                                    {canManageClarifications && recordHasCriterion && (
                                         <>
                                             {pendingClarification ? (
                                                 <div
@@ -246,7 +258,7 @@ export default function FundRequestGroupRecordRow({
                                             )}
                                         </>
                                     )}
-                                    {organization.allow_fund_request_record_edit && (
+                                    {canEdit && (
                                         <div
                                             className="dropdown-item"
                                             onClick={() => {
@@ -272,7 +284,7 @@ export default function FundRequestGroupRecordRow({
                     <td className="collapse-content" colSpan={7}>
                         <FundRequestRecordTabs
                             fundRequestRecord={record}
-                            canManageClarifications={fundRequest.is_assigned && !fundRequest.expired}
+                            canManageClarifications={canManageClarifications}
                             expired={fundRequest.expired}
                             editClarification={(clarification) => clarifyRecord(record, clarification)}
                             closeClarification={(clarification) => closeClarification(clarification)}

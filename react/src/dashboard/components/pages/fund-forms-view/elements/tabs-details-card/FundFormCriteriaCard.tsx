@@ -14,7 +14,7 @@ export default function FundFormCriteriaCard({
     recordTypes,
 }: {
     fund: Fund;
-    setFund: React.Dispatch<React.SetStateAction<Fund>>;
+    setFund: (fund: Fund) => Promise<void>;
     recordTypes: Array<RecordType>;
 }) {
     const pushSuccess = usePushSuccess();
@@ -27,11 +27,11 @@ export default function FundFormCriteriaCard({
         (criteria: Array<FundCriterion>) => {
             setProgress(0);
 
-            fundService
+            return fundService
                 .updateCriteria(fund.organization_id, fund.id, criteria)
                 .then((res) => {
-                    setFund({ ...fund, criteria: res.data.data.criteria });
                     pushSuccess('Opgeslagen!');
+                    return setFund({ ...fund, criteria: res.data.data.criteria });
                 })
                 .catch(pushApiError)
                 .finally(() => setProgress(100));
@@ -46,7 +46,6 @@ export default function FundFormCriteriaCard({
                 organization={fund.organization}
                 criteria={fund.criteria}
                 recordTypes={recordTypes}
-                setCriteria={(criteria) => setFund({ ...fund, criteria })}
                 onSaveCriteria={saveCriteria}
             />
         </div>

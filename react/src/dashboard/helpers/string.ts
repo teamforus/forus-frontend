@@ -79,6 +79,14 @@ export function splitTextIntoLines(text: string, maxSymbolsPerLine: number, maxL
     return lines;
 }
 
+export const isHouseholdBsnKey = (key: string): boolean => {
+    return key === 'household_partner_bsn' || /^household_child_[1-9][0-9]*_bsn$/.test(key);
+};
+
+export const isBsnKey = (key: string): boolean => {
+    return key === 'bsn' || key === 'partner_bsn' || isHouseholdBsnKey(key);
+};
+
 export const normalizeBsn = (bsn?: string | null): string | null => {
     const value = bsn?.trim() || null;
 

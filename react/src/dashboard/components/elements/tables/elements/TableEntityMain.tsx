@@ -5,6 +5,7 @@ import useAssetUrl from '../../../../hooks/useAssetUrl';
 import classNames from 'classnames';
 
 export default function TableEntityMain({
+    size = 'default',
     media = false,
     mediaAlt = '',
     mediaSize = 'sm',
@@ -18,8 +19,10 @@ export default function TableEntityMain({
     subtitleProperties,
     collapsed = null,
     collapsedClicked = null,
+    collapseLabel = title,
     collapsePlaceholder = false,
 }: {
+    size?: 'default' | 'lg';
     media?: Media | false;
     mediaAlt?: string;
     mediaSize?: 'sm' | 'md';
@@ -33,6 +36,7 @@ export default function TableEntityMain({
     subtitleProperties?: Array<{ label: string; value: string | number }>;
     collapsed?: boolean;
     collapsedClicked?: (e: React.MouseEvent) => void;
+    collapseLabel?: string;
     collapsePlaceholder?: boolean;
 }) {
     const assetUrl = useAssetUrl();
@@ -59,19 +63,18 @@ export default function TableEntityMain({
     }, [subtitle]);
 
     return (
-        <div className="td-entity-main">
-            {(collapsed !== null || collapsePlaceholder) && (
-                <div className="td-entity-main-collapse" onClick={collapsed !== null ? collapsedClicked : undefined}>
-                    {collapsed !== null ? (
-                        collapsed ? (
-                            <em className="mdi mdi-menu-right" />
-                        ) : (
-                            <em className="mdi mdi-menu-down" />
-                        )
-                    ) : (
-                        <em className="mdi"> </em>
-                    )}
-                </div>
+        <div className={classNames('td-entity-main', size === 'lg' && 'td-entity-main-lg')}>
+            {collapsed !== null ? (
+                <button
+                    type="button"
+                    className="td-entity-main-collapse"
+                    aria-label={collapseLabel}
+                    aria-expanded={!collapsed}
+                    onClick={collapsedClicked}>
+                    <em className={classNames('mdi', collapsed ? 'mdi-menu-right' : 'mdi-menu-down')} />
+                </button>
+            ) : (
+                collapsePlaceholder && <span className="td-entity-main-collapse" aria-hidden="true" />
             )}
 
             {media !== false && (

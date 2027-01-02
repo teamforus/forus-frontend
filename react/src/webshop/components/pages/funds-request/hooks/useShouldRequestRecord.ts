@@ -5,16 +5,17 @@ import { parseRecordDate } from '../../../../../dashboard/helpers/dates';
 import { differenceInYears, isAfter, isBefore, isEqual } from 'date-fns';
 import RecordType from '../../../../../dashboard/props/models/RecordType';
 import { LocalCriterion } from '../FundRequest';
+import isHouseholdCheckbox from '../helpers/isHouseholdCheckbox';
 
 export default function useShouldRequestRecord(
     recordTypesByKey: { [key: string]: RecordType },
     criteria: LocalCriterion[],
     referenceDate: string,
+    usesHouseholdProfiles: boolean,
 ) {
     const shouldRequestByRule = useCallback(
         (rule: FundCriterionRule, source?: LocalCriterion) => {
             const recordType = recordTypesByKey?.[rule?.record_type_key];
-            const value = source?.input_value ?? '';
             const compareAsCompletedYears = rule.compare_as_completed_years;
 
             if (compareAsCompletedYears && (recordType?.type !== 'date' || !/^\d+$/.test(rule.value))) {
@@ -23,6 +24,18 @@ export default function useShouldRequestRecord(
 
             if (!recordType) {
                 return true;
+            }
+
+            let value = source?.input_value ?? '';
+
+            if (source && String(value).trim() === '') {
+                if (usesHouseholdProfiles && isHouseholdCheckbox(source)) {
+                    value = 'Nee';
+                } else if (usesHouseholdProfiles && source.record_type_key === 'household_children_count') {
+                    value = '0';
+                } else {
+                    return false;
+                }
             }
 
             if (['bool', 'iban', 'email', 'select', 'string'].includes(recordType.type)) {
@@ -106,7 +119,7 @@ export default function useShouldRequestRecord(
                 }
             }
         },
-        [recordTypesByKey, referenceDate],
+        [recordTypesByKey, referenceDate, usesHouseholdProfiles],
     );
 
     return useMemo(() => {

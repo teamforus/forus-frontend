@@ -261,7 +261,7 @@
                 }
 
                 &:first-child {
-                    padding-left: 20px;
+                    padding-left: var(--table-first-cell-padding, 20px);
                 }
 
                 &:last-child {
@@ -406,16 +406,32 @@
 
                     .td-entity-main-collapse {
                         display: flex;
-                        font-size: 24px;
+                        flex: 0 0 24px;
                         flex-direction: column;
                         justify-content: center;
+                        height: 21px;
                         margin-right: -10px;
                         margin-left: -10px;
+                        padding: 0;
+                        border: 0;
+                        background: none;
+                        color: inherit;
+                        font: inherit;
+                        font-size: 24px;
 
                         .mdi {
                             display: flex;
                             width: 24px;
                             height: 21px;
+                        }
+
+                        &:enabled {
+                            cursor: pointer;
+                        }
+
+                        &:enabled:hover,
+                        &:focus-visible {
+                            color: var(--color-primary);
                         }
                     }
 
@@ -460,6 +476,10 @@
                             width: 1px;
                             background: #d4d9dd;
                         }
+                    }
+
+                    &.td-entity-main-lg {
+                        min-height: 30px;
                     }
                 }
 
@@ -560,7 +580,7 @@
                 }
 
                 &:first-child {
-                    padding-left: 20px;
+                    padding-left: var(--table-first-cell-padding, 20px);
                 }
 
                 &:last-child {
@@ -577,6 +597,19 @@
 
                 &.td-paddless {
                     padding: 0;
+                }
+
+                &.td-nested {
+                    --table-first-cell-padding: 40px;
+                    padding: 0;
+
+                    .td-nested {
+                        --table-first-cell-padding: 60px;
+
+                        .td-nested {
+                            --table-first-cell-padding: 80px;
+                        }
+                    }
                 }
             }
 
@@ -650,6 +683,12 @@
 
         &.table-fixed {
             table-layout: fixed;
+        }
+
+        &.table-nowrap-headers {
+            th {
+                white-space: nowrap;
+            }
         }
 
         &.table-align-top {

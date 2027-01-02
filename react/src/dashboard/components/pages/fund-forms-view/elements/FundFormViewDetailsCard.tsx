@@ -16,7 +16,7 @@ export default function FundFormViewDetailsCard({
     organization,
 }: {
     fund: Fund;
-    setFund: React.Dispatch<React.SetStateAction<Fund>>;
+    setFund: (fund: Fund) => Promise<void>;
     recordTypes: Array<RecordType>;
     organization: Organization;
 }) {

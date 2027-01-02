@@ -1,4 +1,4 @@
-import React, { FormEvent, Fragment } from 'react';
+import React, { SubmitEvent, Fragment } from 'react';
 import useTranslate from '../../../../../../dashboard/hooks/useTranslate';
 import FormError from '../../../../../../dashboard/components/elements/forms/errors/FormError';
 import Fund from '../../../../../props/models/Fund';
@@ -23,7 +23,7 @@ export default function FundRequestStepContactInformation({
     setContactInformation: React.Dispatch<React.SetStateAction<string>>;
     shouldAddContactInfoRequired: boolean;
     contactInformationError: string | string[];
-    onSubmitContactInformation: (e: FormEvent) => void;
+    onSubmitContactInformation: (e: SubmitEvent) => void;
 }) {
     const translate = useTranslate();
 

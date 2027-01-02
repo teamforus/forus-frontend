@@ -993,7 +993,18 @@
                     "apply": "Sor"
                 },
                 "header_title": "Genel Bakış",
-                "text": "Biraz daha veriye ihtiyacımız var. Lütfen aşağıdaki adımları uygulayın:"
+                "text": "Biraz daha veriye ihtiyacımız var. Lütfen aşağıdaki adımları uygulayın:",
+                "completed_years_since": "“{{ name }}” alanındaki tarihten bu yana geçen tam yıl sayısı",
+                "criterion_date_above_to_max": "“{{ name }}” alanındaki tarih {{ min }} tarihinden sonra olmalı ve {{ max }} tarihini geçmemelidir.",
+                "criterion_date_any": "“{{ name }}” alanına herhangi bir tarih girebilirsiniz.",
+                "criterion_date_less": "“{{ name }}” alanındaki tarih {{ value }} tarihinden önce olmalıdır.",
+                "criterion_date_less_or_equal": "“{{ name }}” alanındaki tarih en geç {{ value }} olmalıdır.",
+                "criterion_date_min_to_below": "“{{ name }}” alanındaki tarih {{ min }} tarihinde veya sonrasında, ancak {{ max }} tarihinden önce olmalıdır.",
+                "criterion_date_more": "“{{ name }}” alanındaki tarih {{ value }} tarihinden sonra olmalıdır.",
+                "criterion_date_more_or_equal": "“{{ name }}” alanındaki tarih en erken {{ value }} olmalıdır.",
+                "criterion_date_range": "“{{ name }}” alanına {{ min }} ile {{ max }} arasında bir tarih girin. Her iki tarih de dahildir.",
+                "criterion_date_same": "“{{ name }}” alanına {{ value }} tarihini girin.",
+                "criterion_range": "{{ name }} en az {{ min }}, en fazla {{ max }} olmalıdır."
             },
             "record_checkbox": {
                 "children_nth": "{{value}} Çocuklarım olduğunu beyan ederim",

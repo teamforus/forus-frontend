@@ -1,13 +1,13 @@
 import React from 'react';
-import { ModalState } from '../../../modules/modals/context/ModalContext';
-import Organization from '../../../props/models/Organization';
-import FundRequest from '../../../props/models/FundRequest';
-import { ResponseError } from '../../../props/ApiResponses';
-import { useFundRequestValidatorService } from '../../../services/FundRequestValidatorService';
-import useTranslate from '../../../hooks/useTranslate';
-import useFundRequestProfileCopy from '../../../hooks/fund-requests/useFundRequestProfileCopy';
-import ModalNotification from '../ModalNotification';
-import CheckboxControl from '../../elements/forms/controls/CheckboxControl';
+import { ModalState } from '../../../../modules/modals/context/ModalContext';
+import Organization from '../../../../props/models/Organization';
+import FundRequest from '../../../../props/models/FundRequest';
+import { ResponseError } from '../../../../props/ApiResponses';
+import { useFundRequestValidatorService } from '../../../../services/FundRequestValidatorService';
+import useTranslate from '../../../../hooks/useTranslate';
+import useFundRequestProfileCopy from '../../../../hooks/fund-requests/useFundRequestProfileCopy';
+import ModalNotification from '../../../modals/ModalNotification';
+import CheckboxControl from '../../../elements/forms/controls/CheckboxControl';
 import FundRequestProfileCopyPreview from './elements/FundRequestProfileCopyPreview';
 
 export default function ModalFundRequestApproveConfirmation({

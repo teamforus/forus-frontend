@@ -26,10 +26,9 @@ import { dateFormat, dateParse } from '../../../helpers/dates';
 import useAppConfigs from '../../../hooks/useAppConfigs';
 import FundFormulaProduct from '../../../props/models/FundFormulaProduct';
 import useFundFormulaProducts from '../../../hooks/sponsor-products/useFundFormulaProducts';
-import { parseInt, sortBy, uniqueId } from 'lodash';
+import { omit, parseInt, sortBy, uniqueId } from 'lodash';
 import { useRecordTypeService } from '../../../services/RecordTypeService';
 import { useEmployeeService } from '../../../services/EmployeeService';
-import FundCriterion from '../../../props/models/FundCriterion';
 import FundConfigContactInfoEditor from './elements/FundConfigContactInfoEditor';
 import { useNavigateState } from '../../../modules/state_router/Router';
 import MultiSelectControl from '../../elements/forms/controls/MultiSelectControl';
@@ -189,7 +188,6 @@ export default function OrganizationsFundsEdit() {
         default_validator_employee_id?: number;
         auto_requests_validation?: boolean;
         allow_provider_sign_up?: boolean;
-        criteria?: Array<Partial<FundCriterion>>;
         notification_amount?: string | null;
         tag_ids?: Array<number>;
         email_required?: boolean;
@@ -209,7 +207,6 @@ export default function OrganizationsFundsEdit() {
             start_date: dateFormat(addDays(new Date(), 6)),
             end_date: dateFormat(addYears(new Date(), 1)),
             formula_products: [] as Array<FundFormulaProduct>,
-            criteria: [],
             default_validator_employee_id: null,
             application_method: 'application_form',
             request_btn_text: applicationMethodsByKey['application_form']?.default_button_text,
@@ -414,9 +411,8 @@ export default function OrganizationsFundsEdit() {
 
     useEffect(() => {
         if (fund) {
-            delete fund.organization;
             updateForm({
-                ...fund,
+                ...omit(fund, ['organization', 'criteria']),
                 tag_ids: Array.isArray(fund.tags) ? fund.tags.map((tag) => tag.id) : [],
                 application_method: getApplicationMethodKey(),
             });

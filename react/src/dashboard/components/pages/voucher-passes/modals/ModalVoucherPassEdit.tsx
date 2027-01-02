@@ -45,6 +45,14 @@ export default function ModalVoucherPassEdit({
 
     const allowed = canManage && organization?.id === pass.organization_id;
 
+    const editableFields = pass.can_change_recipient
+        ? (['external_id', 'target_bsn', 'print_label'] as const)
+        : (['external_id', 'print_label'] as const);
+
+    const readOnlyFields = pass.can_change_recipient
+        ? (['owner_bsn', 'code'] as const)
+        : (['owner_bsn', 'target_bsn', 'code'] as const);
+
     const form = useFormBuilder<VoucherPassInput>(
         {
             external_id: pass.external_id || '',
@@ -68,7 +76,7 @@ export default function ModalVoucherPassEdit({
                 .update(pass.organization_id, pass.id, {
                     ...values,
                     owner_bsn: pass.owner_bsn,
-                    target_bsn: normalizeBsn(values.target_bsn.trim()),
+                    target_bsn: pass.can_change_recipient ? normalizeBsn(values.target_bsn.trim()) : pass.target_bsn,
                     external_id: pass.external_id ?? (values.external_id.trim() || null),
                     print_label: values.print_label.trim(),
                 })
@@ -151,7 +159,7 @@ export default function ModalVoucherPassEdit({
             {configuration && (
                 <div className="flex flex-vertical flex-gap">
                     <FormPane title={translate('voucher_passes.details')}>
-                        {(['external_id', 'target_bsn', 'print_label'] as const).map((field) => (
+                        {editableFields.map((field: string) => (
                             <FormGroup
                                 key={field}
                                 label={translate(`voucher_passes.fields.${field}`)}
@@ -235,7 +243,7 @@ export default function ModalVoucherPassEdit({
                     </FormPane>
 
                     <FormPane title={translate('voucher_passes.read_only')}>
-                        {(['owner_bsn', 'code'] as const).map((field) => (
+                        {readOnlyFields.map((field: string) => (
                             <FormGroup
                                 key={field}
                                 label={translate(`voucher_passes.fields.${field}`)}

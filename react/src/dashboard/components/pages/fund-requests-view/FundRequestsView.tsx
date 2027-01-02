@@ -23,8 +23,8 @@ import useEnvData from '../../../hooks/useEnvData';
 import BrpPersonCard from '../../elements/brp-person/BrpPersonCard';
 import useTranslate from '../../../hooks/useTranslate';
 import { getDateCriterionHint } from '../../../helpers/fundCriteria';
+import { hasPermission } from '../../../helpers/utils';
 import usePushApiError from '../../../hooks/usePushApiError';
-import ModalApproveFundRequest from '../../modals/ModalApproveFundRequest';
 import Note from '../../../props/models/Note';
 import FundRequestStateLabel from '../../elements/resource-states/FundRequestStateLabel';
 import KeyValueItem from '../../elements/key-value/KeyValueItem';
@@ -42,7 +42,10 @@ import RequestMissedRecords from './elements/RequestMissedRecords';
 import ModalFundRequestApproveMissedRecords from '../../modals/approve-missed-records/ModalFundRequestApproveMissedRecords';
 import useRequestMissedRecords from '../../../hooks/useRequestMissedRecords';
 import useSponsorIdentitiesService from '../../../services/SponsorIdentitesService';
-import ModalFundRequestApproveConfirmation from '../../modals/fund-request-approve/ModalFundRequestApproveConfirmation';
+import ModalFundRequestApproveConfirmation from './modals/ModalFundRequestApproveConfirmation';
+import ModalFundRequestApproveForm from './modals/ModalFundRequestApproveForm';
+import ModalFundRequestApproveHousehold from './modals/ModalFundRequestApproveHousehold';
+import HouseholdMembersTable from './elements/household/HouseholdMembersTable';
 
 export type FundRequestRecordLocal = FundRequestRecord & { hasContent: boolean; group_id?: number };
 
@@ -61,6 +64,7 @@ export type FundRequestLocal = FundRequest & {
     is_assignable: boolean;
     is_assignable_as_supervisor: boolean;
     is_assigned: boolean;
+    can_validate_records: boolean;
     can_add_partner_bsn: boolean;
     can_resign: boolean;
     can_resign_as_supervisor: boolean;
@@ -90,6 +94,8 @@ export default function FundRequestsView() {
     const [uncollapsedRecordGroups, setUncollapsedRecordGroups] = useState<Array<number>>([]);
 
     const { hasWarningMissedRecords, hasInfoMissedRecords } = useRequestMissedRecords(fundRequest);
+
+    const canValidateRecords = hasPermission(activeOrganization, Permission.VALIDATE_RECORDS);
 
     const fund = useMemo(() => {
         return fundRequest?.fund;
@@ -129,11 +135,7 @@ export default function FundRequestsView() {
         const isAssigned = employee?.identity_address === authIdentity?.address;
         const hasPartnerBSN = recordTypes.includes('partner_bsn');
 
-        const canUndoDisregard =
-            isAssigned &&
-            isDisregarded &&
-            !fundRequest.replaced &&
-            activeOrganization.permissions.includes(Permission.VALIDATE_RECORDS);
+        const canUndoDisregard = isAssigned && isDisregarded && !fundRequest.replaced && canValidateRecords;
 
         const criteria = fundRequest.fund.criteria.map((criterion) => {
             const hint = getDateCriterionHint(criterion, translate);
@@ -201,7 +203,14 @@ export default function FundRequestsView() {
             is_assignable_as_supervisor: !employee && isPending && hasAssignableEmployees && isValidatorsSupervisor,
 
             is_assigned: isAssigned,
-            can_add_partner_bsn: activeOrganization.bsn_enabled && isPending && isAssigned && !hasPartnerBSN,
+            can_validate_records: canValidateRecords,
+            can_add_partner_bsn:
+                activeOrganization?.bsn_enabled &&
+                canValidateRecords &&
+                isPending &&
+                isAssigned &&
+                !fundRequest.is_household &&
+                !hasPartnerBSN,
 
             can_resign: isPending && isAssigned,
             can_resign_as_supervisor: isPending && employee && isValidatorsSupervisor,
@@ -209,7 +218,7 @@ export default function FundRequestsView() {
                 !isExpired &&
                 ((isPending && isAssigned) || canUndoDisregard || (isDisregarded && fundRequest.replaced)),
         };
-    }, [activeOrganization, authIdentity?.address, fundRequest, isValidatorsSupervisor, translate]);
+    }, [activeOrganization, authIdentity?.address, canValidateRecords, fundRequest, isValidatorsSupervisor, translate]);
 
     const updateNotesRef = useRef<() => void>(null);
     const fetchEmailsRef = useRef<() => void>(null);
@@ -252,6 +261,20 @@ export default function FundRequestsView() {
             return;
         }
 
+        if (fundRequest.is_household) {
+            return openModal(
+                (modal) => (
+                    <ModalFundRequestApproveHousehold
+                        modal={modal}
+                        organizationId={activeOrganization.id}
+                        requestId={fundRequest.id}
+                        onDone={reloadRequest}
+                    />
+                ),
+                { closeOnNavigate: true },
+            );
+        }
+
         if (!enableCustomConfirmationModal) {
             return openModal((modal) => (
                 <ModalFundRequestApproveConfirmation
@@ -270,7 +293,7 @@ export default function FundRequestsView() {
             .formula(activeOrganization.id, fundRequest?.id)
             .then((res) => {
                 openModal((modal) => (
-                    <ModalApproveFundRequest
+                    <ModalFundRequestApproveForm
                         modal={modal}
                         formula={res.data}
                         fundRequest={fundRequest}
@@ -701,10 +724,15 @@ export default function FundRequestsView() {
                                     <button
                                         className="button button-primary"
                                         onClick={requestApprove}
-                                        disabled={hasWarningMissedRecords && !fundRequest?.missing_records_approved}
+                                        disabled={
+                                            !canValidateRecords ||
+                                            (hasWarningMissedRecords && !fundRequest.missing_records_approved)
+                                        }
                                         data-dusk="fundRequestApproveBtn">
                                         <em className="mdi mdi-check icon-start" />
-                                        {translate('validation_requests.buttons.accept_all')}
+                                        {fundRequest.is_household
+                                            ? translate('validation_request_details.household.review')
+                                            : translate('validation_requests.buttons.accept_all')}
                                     </button>
                                 )}
 
@@ -749,6 +777,22 @@ export default function FundRequestsView() {
                     </div>
                 )}
             </div>
+
+            {fundRequest.household_outcomes && (
+                <div className="card" data-dusk="householdHistory">
+                    <div className="card-header">
+                        <div className="card-title">{translate('validation_request_details.household.history')}</div>
+                    </div>
+
+                    <div className="card-section">
+                        <div className="card-block card-block-table">
+                            <div className="table-wrapper table-wrapper-scroll">
+                                <HouseholdMembersTable members={fundRequest.household_outcomes} />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            )}
 
             {activeOrganization.has_person_bsn_api && fundRequestMeta.bsn && fundRequestMeta.is_assigned && (
                 <BrpPersonCard fetchPerson={fetchBrpPerson} />

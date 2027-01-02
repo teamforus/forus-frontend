@@ -44,6 +44,66 @@ export interface FundRequestRecordGroup {
     record_ids: Array<number>;
 }
 
+export type HouseholdVoucher = {
+    type: 'main' | 'separate' | 'product';
+    product_name?: string;
+    quantity: number;
+    amount: number;
+    amount_locale: string;
+    total_amount: number;
+    total_amount_locale: string;
+    expire_at: string;
+    expire_at_locale: string;
+};
+
+export type HouseholdOutcome = {
+    fund_id: number;
+    fund_name: string;
+    reference_date: string;
+    reference_date_locale: string;
+} & (
+    | {
+          status: 'eligible' | 'created';
+          reason: null;
+          vouchers: HouseholdVoucher[];
+          voucher_count: number;
+          total_amount: number;
+          total_amount_locale: string;
+      }
+    | {
+          status: 'skipped';
+          reason: 'existing_voucher' | 'cannot_receive' | 'unmet_criteria' | 'no_matching_formula' | 'no_units';
+      }
+);
+
+export type HouseholdProfileRecord = Omit<FundRequestProfileCopyPreview['records'][number], 'action'> & {
+    action: 'add' | 'update' | 'clear' | 'unchanged';
+};
+
+export type HouseholdMember = {
+    slot: 'applicant' | 'partner' | `child_${number}`;
+    profile: {
+        name: string;
+        is_new: boolean;
+        records: HouseholdProfileRecord[];
+    } | null;
+    outcomes: HouseholdOutcome[];
+    passes: string[];
+    print_requested: boolean | null;
+};
+
+export type HouseholdPreview = {
+    preview_version: string;
+    members: HouseholdMember[];
+    pass_count: number;
+    delivery: {
+        recipient: string;
+        address: string;
+        postal_code: string;
+        city: string;
+    } | null;
+};
+
 export interface FundRequestMissedRecord {
     id: number;
     group: string;
@@ -89,4 +149,6 @@ export default interface FundRequest {
     missed_records?: Array<FundRequestMissedRecord>;
     missing_records_approved?: boolean;
     expired?: boolean;
+    is_household?: boolean;
+    household_outcomes?: HouseholdMember[];
 }

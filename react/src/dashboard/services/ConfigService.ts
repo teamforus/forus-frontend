@@ -31,7 +31,6 @@ export type AppConfigProp = {
             mustAcceptProducts: boolean;
             allowPrevalidations: boolean;
             allowValidationRequests: boolean;
-            criteria: boolean;
             formula_products: boolean;
         };
         products: {
